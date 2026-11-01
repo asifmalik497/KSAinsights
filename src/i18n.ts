@@ -10,13 +10,14 @@ const resources = {
         home: 'Home',
         faq: 'SAUDI BUSINESS FAQ',
         blog: 'Blog',
-        services: 'Guides',
+        services: 'Market Insights',
         about: 'About',
         contact: 'Contact',
-        expatHub: 'EXPAT HUB',
+        expatHub: 'EXPAT PORTAL',
         consultancy: 'CONSULTANCY',
         news: 'News',
         higherEducation: 'Education in KSA',
+        aiCertifications: 'AI-900 Prep',
         guides: 'Guides',
         login: 'Login',
         categories: {
@@ -29,6 +30,7 @@ const resources = {
           lifestyle: 'Lifestyle',
           community: 'Community',
           fashion: 'Fashion',
+          education: 'Education',
         }
       },
       common: {
@@ -220,7 +222,7 @@ const resources = {
         }
       },
       expatHub: {
-        title: 'Expat Intelligence Hub',
+        title: 'Expat Portal',
         subtitle: 'Your comprehensive guide to living, working, and investing in Saudi Arabia.',
         regulatoryFeed: 'Live Regulatory Feed',
         spaSource: 'This data is pulled directly from the Saudi Press Agency (SPA) and HRSD to ensure 100% accuracy for our expats.',
@@ -472,11 +474,29 @@ const resources = {
         subtitle: 'Intelligence-driven reporting on Saudi Arabia\'s most critical market movements.',
         searchPlaceholder: 'Search strategic alerts...',
         categories: {
-          all: 'All intelligence',
+          all: 'All Intelligence',
+          ministries: 'Ministries & Regulators',
+          business: 'Business & Investment',
+          vision2030: 'Vision 2030 & Giga Projects',
+          residency: 'Residency, Visas & Labor',
+          education: 'Education & Admissions',
+          tech: 'Tech, AI & Telecom',
           regulatory: 'Regulatory',
           energy: 'Energy',
-          finance: 'Finance',
-          residency: 'Residency'
+          finance: 'Finance'
+        },
+        filters: {
+          searchPlaceholder: 'Search news, decrees, ministries, or keywords...',
+          allMinistries: 'All Ministries & Authorities',
+          filterByMinistry: 'Filter by Ministry',
+          allImpacts: 'All Impacts',
+          highImpact: 'High Impact',
+          mediumImpact: 'Medium Impact',
+          lowImpact: 'Low Impact',
+          reset: 'Reset Filters',
+          showingResults: 'Showing {{count}} of {{total}} intelligence updates',
+          noResultsTitle: 'No Matching Updates Found',
+          noResultsDesc: 'Try adjusting your search query, selecting another category, or resetting active filters.'
         },
         impact: {
           high: 'High Impact',
@@ -507,10 +527,11 @@ const resources = {
         services: 'الخدمات',
         about: 'من نحن',
         contact: 'اتصل بنا',
-        expatHub: 'مركز الوافدين',
+        expatHub: 'بوابة الوافدين',
         consultancy: 'الاستشارات',
         news: 'الأخبار',
         higherEducation: 'التعليم في السعودية',
+        aiCertifications: 'تحضير AI-900',
         guides: 'الأدلة الإرشادية',
         login: 'دخول',
         categories: {
@@ -523,6 +544,7 @@ const resources = {
           lifestyle: 'نمط الحياة',
           community: 'المجتمع',
           fashion: 'الأزياء',
+          education: 'التعليم',
         }
       },
       common: {
@@ -714,7 +736,7 @@ const resources = {
         }
       },
       expatHub: {
-        title: 'مركز استخبارات الوافدين',
+        title: 'بوابة الوافدين',
         subtitle: 'دليلك الشامل للعيش والعمل والاستثمار في المملكة العربية السعودية.',
         regulatoryFeed: 'تحديثات الأنظمة المباشرة',
         spaSource: 'يتم سحب هذه البيانات مباشرة من وكالة الأنباء السعودية ووزارة الموارد البشرية لضمان الدقة.',
@@ -966,11 +988,29 @@ const resources = {
         subtitle: 'تقارير مدفوعة بالبيانات حول أهم تحركات السوق في المملكة العربية السعودية.',
         searchPlaceholder: 'البحث في التنبيهات الاستراتيجية...',
         categories: {
-          all: 'جميع المعلومات',
+          all: 'كافة الأخبار والقرارات',
+          ministries: 'الوزارات والهيئات الحكومية',
+          business: 'الأعمال والاستثمار',
+          vision2030: 'رؤية 2030 والمشاريع الكبرى',
+          residency: 'الإقامة والتأشيرات والعمل',
+          education: 'التعليم والقبول الجامعي',
+          tech: 'التقنية والذكاء الاصطناعي',
           regulatory: 'تنظيمي',
           energy: 'طاقة',
-          finance: 'مالية',
-          residency: 'إقامة'
+          finance: 'مالية'
+        },
+        filters: {
+          searchPlaceholder: 'ابحث في القرارات، الوزارات، الأنظمة، أو الكلمات المفتاحية...',
+          allMinistries: 'كافة الوزارات والهيئات',
+          filterByMinistry: 'تصفية حسب الوزارة',
+          allImpacts: 'كافة مستويات الأثر',
+          highImpact: 'أثر مرتفع',
+          mediumImpact: 'أثر متوسط',
+          lowImpact: 'أثر اعتيادي',
+          reset: 'إعادة ضبط التصفية',
+          showingResults: 'عرض {{count}} من إجمالي {{total}} تحديثاً استخبارياً',
+          noResultsTitle: 'لم يتم العثور على تحديثات مطابقة',
+          noResultsDesc: 'جرّب تعديل كلمات البحث، أو اختيار تصنيف آخر، أو إعادة ضبط المرشحات.'
         },
         impact: {
           high: 'تأثير مرتفع',
@@ -1001,10 +1041,11 @@ const resources = {
         services: 'سروسز',
         about: 'ہمارے بارے میں',
         contact: 'رابطہ کریں',
-        expatHub: 'ایکسپٹ ہب',
+        expatHub: 'تارکینِ وطن پورٹل',
         consultancy: 'کنسلٹنسی',
         news: 'خبریں',
         higherEducation: 'سعودی عرب میں تعلیم',
+        aiCertifications: 'AI-900 تیاری',
         guides: 'رہنما کتب',
         login: 'لاگ ان',
         categories: {
@@ -1017,6 +1058,7 @@ const resources = {
           lifestyle: 'طرز زندگی',
           community: 'کمیونٹی',
           fashion: 'فیشن',
+          education: 'تعلیم',
         }
       },
       common: {
@@ -1208,7 +1250,7 @@ const resources = {
         }
       },
       expatHub: {
-        title: 'ایکسپٹ انٹیلیجنس ہب',
+        title: 'تارکینِ وطن پورٹل',
         subtitle: 'سعودی عرب میں رہنے، کام کرنے اور سرمایہ کاری کرنے کے لیے آپ کی جامع گائیڈ۔',
         regulatoryFeed: 'لائیو ریگولیٹری اپ ڈیٹس',
         spaSource: 'درستگی کو یقینی بنانے کے لیے یہ ڈیٹا براہ راست SPA اور HRSD سے لیا گیا ہے۔',
@@ -1460,11 +1502,29 @@ const resources = {
         subtitle: 'سعودی عرب کی اہم ترین مارکیٹ نقل و حرکت پر مبنی رپورٹس۔',
         searchPlaceholder: 'اسٹریٹجک الرٹس تلاش کریں...',
         categories: {
-          all: 'تمام معلومات',
+          all: 'تمام اہم الرٹس و فیصلے',
+          ministries: 'سرکاری وزارتیں و ریگولیٹرز',
+          business: 'کاروبار و سرمایہ کاری',
+          vision2030: 'ویژن 2030 و میگا پراجیکٹس',
+          residency: 'اقامہ، ویزا اور لیبر',
+          education: 'تعلیم و داخلہ جات',
+          tech: 'ٹیکنالوجی اور اے آئی',
           regulatory: 'ریگولیٹری',
           energy: 'توانائی',
-          finance: 'مالیہ',
-          residency: 'رہائش'
+          finance: 'مالیہ'
+        },
+        filters: {
+          searchPlaceholder: 'سرکاری فیصلوں، وزارتوں، ویزا قوانین یا مطلوبہ الفاظ سے تلاش کریں...',
+          allMinistries: 'تمام سرکاری وزارتیں',
+          filterByMinistry: 'وزارت کے لحاظ سے فلٹر',
+          allImpacts: 'تمام درجات',
+          highImpact: 'اعلی اثر',
+          mediumImpact: 'درمیانہ اثر',
+          lowImpact: 'معمولی اثر',
+          reset: 'فلٹرز ری سیٹ کریں',
+          showingResults: 'کل {{total}} میں سے {{count}} اپ ڈیٹس دکھائی جا رہی ہیں',
+          noResultsTitle: 'کوئی متعلقہ الرٹ نہیں ملا',
+          noResultsDesc: 'اپنے سرچ الفاظ تبدیل کریں، مختلف کیٹیگری منتخب کریں، یا تمام فلٹرز ری سیٹ کریں۔'
         },
         impact: {
           high: 'اعلی اثر',
@@ -1497,7 +1557,8 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      order: ['querystring', 'localStorage', 'navigator'],
+      lookupQuerystring: 'lng',
       caches: ['localStorage'],
     }
   });

@@ -1,17 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, Calendar, User, ArrowRight, X, ChevronLeft, ChevronRight, Mic, MicOff, Loader2 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { collection, query, orderBy, onSnapshot } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, isQuotaError, setQuotaExceeded, isQuotaExceeded } from '../firebase';
 import { blogPosts as staticPosts } from '../data/posts';
 import { useDevice } from '../contexts/DeviceContext';
 import { BlogPost } from '../types';
-import { useSearchParams, useParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useParams, useNavigate, Link } from 'react-router-dom';
 import { getLanguage, cn, findPostById } from '../lib/utils';
 import SEO from '../components/SEO';
+import { AirShowInteractiveViewer } from '../components/AirShowInteractiveViewer';
+import { AirShowLiveTelecastHub } from '../components/AirShowLiveTelecastHub';
+import { QiwaLaborInteractiveHub } from '../components/QiwaLaborInteractiveHub';
 
 const Blog: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -19,28 +22,30 @@ const Blog: React.FC = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [isListening, setIsListening] = useState(false);
   const [dynamicPosts, setDynamicPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const allPosts = [...dynamicPosts, ...staticPosts.filter(sp => !dynamicPosts.some(dp => dp.id === sp.id))];
+  // Memoize all combined posts to prevent recreation on every render and guarantee unique IDs
+  const allPosts = useMemo(() => {
+    const combined = [...dynamicPosts, ...staticPosts.filter(sp => !dynamicPosts.some(dp => dp.id === sp.id))];
+    const seen = new Set<string>();
+    return combined.filter((p, i) => {
+      const postId = p.id || `post-${i}`;
+      if (seen.has(postId)) return false;
+      seen.add(postId);
+      return true;
+    });
+  }, [dynamicPosts]);
 
-  // Handle post selection from URL or state
-  useEffect(() => {
-    if (id && allPosts.length > 0) {
-      const post = findPostById(allPosts, id);
-      if (post) {
-        setSelectedPost(post);
-      }
-    } else if (!id) {
-      setSelectedPost(null);
-    }
+  // Derive selected post cleanly from URL param and catalog without setState in useEffect
+  const selectedPost = useMemo(() => {
+    if (!id || allPosts.length === 0) return null;
+    return findPostById(allPosts, id) || null;
   }, [id, allPosts]);
 
   const handlePostClick = (post: BlogPost) => {
-    setSelectedPost(post);
     navigate(`/blog/${post.id}`);
   };
 
@@ -62,6 +67,10 @@ const Blog: React.FC = () => {
   const isRTL = currentLang === 'ar' || currentLang === 'ur';
 
   useEffect(() => {
+    if (isQuotaExceeded()) {
+      setLoading(false);
+      return;
+    }
     const q = query(collection(db, 'blog_posts'));
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const posts = snapshot.docs.map(doc => {
@@ -82,7 +91,11 @@ const Blog: React.FC = () => {
       setDynamicPosts(posts);
       setLoading(false);
     }, (error) => {
-      console.error("Error fetching dynamic posts:", error);
+      if (isQuotaError(error)) {
+        setQuotaExceeded(true);
+      } else {
+        console.warn("Notice: Dynamic posts subscription update:", error?.message || error);
+      }
       setLoading(false);
     });
 
@@ -105,6 +118,22 @@ const Blog: React.FC = () => {
     }
   };
 
+  const getPostKeywords = (post: BlogPost): string => {
+    if (post.keywords) {
+      if (Array.isArray(post.keywords)) {
+        return post.keywords.join(', ');
+      }
+      const p = post.keywords as { ur?: string[]; ar?: string[]; en?: string[] };
+      const currentList = p[currentLang as 'ur' | 'ar' | 'en'] || [];
+      const arList = p.ar || [];
+      const urList = p.ur || [];
+      const enList = p.en || [];
+      const combined = Array.from(new Set([...currentList, ...arList, ...urList, ...enList]));
+      return combined.join(', ');
+    }
+    return `${post.title?.[currentLang] || ''}, ${post.title?.ar || ''}, ${post.title?.en || ''}, ${post.title?.ur || ''}, KSA Insights, Saudi Vision 2030`;
+  };
+
   // JSON-LD for Selected Post
   const getPostJsonLd = (post: BlogPost) => {
     const titleText = post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || (typeof post.title === 'string' ? post.title : '');
@@ -116,6 +145,7 @@ const Blog: React.FC = () => {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": titleText,
+        "keywords": getPostKeywords(post),
         "image": post.images || [],
         "datePublished": post.date,
         "dateModified": post.date, // Assuming same for now
@@ -164,7 +194,18 @@ const Blog: React.FC = () => {
             "item": window.location.origin + "/blog/" + post.id
           }
         ]
-      }
+      },
+      ...((post.id === 'ksa-national-defence-day-air-shows-2026' || post.id === 'riyadh-jeddah-96-national-day-events-discounts-guide') ? [{
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": titleText,
+        "description": excerptText,
+        "thumbnailUrl": post.images?.[0] ? (window.location.origin + post.images[0]) : "",
+        "uploadDate": "2026-09-19T10:00:00+03:00",
+        "duration": "PT36S",
+        "contentUrl": window.location.origin + "/blog/" + post.id,
+        "embedUrl": window.location.origin + "/blog/" + post.id
+      }] : [])
     ];
   };
   
@@ -203,17 +244,11 @@ const Blog: React.FC = () => {
     recognition.start();
   };
   
-  const categoryParam = searchParams.get('category') || 'All';
-  const [activeCategory, setActiveCategory] = useState(categoryParam);
+  const activeCategory = searchParams.get('category') || 'All';
 
-  const categories = ['All', 'Geopolitics & Security', 'Legal & Residency', 'Vision 2030', 'Market Insights', 'Fintech', 'Tourism', 'Business', 'Environment', 'Sports', 'Society', 'Logistics', 'Lifestyle'];
-
-  useEffect(() => {
-    setActiveCategory(categoryParam);
-  }, [categoryParam]);
+  const categories = ['All', 'Education', 'Geopolitics & Security', 'Legal & Residency', 'Vision 2030', 'Market Insights', 'Fintech', 'Tourism', 'Business', 'Environment', 'Sports', 'Society', 'Logistics', 'Lifestyle'];
 
   const handleCategoryChange = (cat: string) => {
-    setActiveCategory(cat);
     if (cat === 'All') {
       searchParams.delete('category');
     } else {
@@ -265,6 +300,7 @@ const Blog: React.FC = () => {
           description={selectedPost.excerpt?.[currentLang] || selectedPost.excerpt?.en || selectedPost.excerpt?.ar || selectedPost.excerpt?.ur || ''}
           ogImage={selectedPost.images?.[0] || 'https://picsum.photos/seed/ksa-blog/1200/630'}
           ogType="article"
+          keywords={getPostKeywords(selectedPost)}
           jsonLd={getPostJsonLd(selectedPost)}
         />
       ) : (
@@ -368,51 +404,58 @@ const Blog: React.FC = () => {
             isDesktop ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-2"
           )}>
             {filteredPosts.map((post, idx) => (
-            <motion.article
-              key={`blog-post-${post.id}-${idx}`}
+            <motion.div
+              key={post.id ? `blog-post-${post.id}-${idx}` : `blog-post-${idx}`}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: idx * 0.1 }}
-              className="bg-white rounded-[2.5rem] overflow-hidden premium-shadow border border-gray-100 flex flex-col group cursor-pointer hover:-translate-y-2 transition-all duration-500"
-              onClick={() => handlePostClick(post)}
             >
-              <div className="relative h-80 overflow-hidden">
-                <img 
-                  src={post.images?.[0] || 'https://picsum.photos/seed/ksa-blog/1200/800'} 
-                  alt={post.title?.[currentLang] || post.title?.en || ''} 
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute top-6 left-6 gold-gradient text-primary px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] shadow-xl">
-                  {post.category}
-                </div>
-              </div>
-              <div className="p-10 flex-grow flex flex-col">
-                <div className="flex items-center gap-6 text-gray-400 text-[10px] mb-6 font-bold uppercase tracking-[0.2em]">
-                  <span className="flex items-center gap-2"><Calendar size={14} className="text-secondary" /> {post.date}</span>
-                  <span className="flex items-center gap-2"><User size={14} className="text-secondary" /> {post.author}</span>
-                </div>
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-6 leading-tight group-hover:text-secondary transition-colors">
-                  {post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || ''}
-                </h2>
-                <p className="text-gray-500 mb-8 line-clamp-3 leading-relaxed font-light">
-                  {post.excerpt?.[currentLang] || post.excerpt?.en || post.excerpt?.ar || post.excerpt?.ur || ''}
-                </p>
-                <div className="mt-auto pt-8 border-t border-gray-50 flex justify-between items-center">
-                  <span className="text-secondary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
-                    {t('blog.readMore')}
-                    <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform rtl:rotate-180" />
-                  </span>
-                  <div className="flex -space-x-3 rtl:space-x-reverse">
-                    {(post.images || []).slice(1, 4).map((img, i) => (
-                      <div key={`preview-img-${i}`} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden premium-shadow">
-                        <img src={img} alt="Preview" className="w-full h-full object-cover" />
-                      </div>
-                    ))}
+              <Link
+                to={`/blog/${post.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePostClick(post);
+                }}
+                className="bg-white rounded-[2.5rem] overflow-hidden premium-shadow border border-gray-100 flex flex-col group cursor-pointer hover:-translate-y-2 transition-all duration-500 h-full text-start"
+              >
+                <div className="relative h-80 overflow-hidden">
+                  <img 
+                    src={post.images?.[0] || 'https://picsum.photos/seed/ksa-blog/1200/800'} 
+                    alt={post.title?.[currentLang] || post.title?.en || ''} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute top-6 left-6 gold-gradient text-primary px-5 py-2 rounded-full text-[10px] font-bold uppercase tracking-[0.2em] shadow-xl">
+                    {post.category}
                   </div>
                 </div>
-              </div>
-            </motion.article>
+                <div className="p-10 flex-grow flex flex-col">
+                  <div className="flex items-center gap-6 text-gray-400 text-[10px] mb-6 font-bold uppercase tracking-[0.2em]">
+                    <span className="flex items-center gap-2"><Calendar size={14} className="text-secondary" /> {post.date}</span>
+                    <span className="flex items-center gap-2"><User size={14} className="text-secondary" /> {post.author}</span>
+                  </div>
+                  <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-6 leading-tight group-hover:text-secondary transition-colors">
+                    {post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || ''}
+                  </h2>
+                  <p className="text-gray-500 mb-8 line-clamp-3 leading-relaxed font-light">
+                    {post.excerpt?.[currentLang] || post.excerpt?.en || post.excerpt?.ar || post.excerpt?.ur || ''}
+                  </p>
+                  <div className="mt-auto pt-8 border-t border-gray-50 flex justify-between items-center">
+                    <span className="text-secondary font-bold text-xs uppercase tracking-widest flex items-center gap-2 group/btn">
+                      {t('blog.readMore')}
+                      <ArrowRight size={18} className="group-hover/btn:translate-x-1 transition-transform rtl:rotate-180" />
+                    </span>
+                    <div className="flex -space-x-3 rtl:space-x-reverse">
+                      {(post.images || []).slice(1, 4).map((img, i) => (
+                        <div key={`preview-img-${i}`} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden premium-shadow">
+                          <img src={img} alt="Preview" className="w-full h-full object-cover" />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       )}
@@ -487,6 +530,17 @@ const Blog: React.FC = () => {
                         {selectedPost.title?.[currentLang] || selectedPost.title?.en || selectedPost.title?.ar || selectedPost.title?.ur || ''}
                       </h2>
 
+                      {(selectedPost.id === 'ksa-national-defence-day-air-shows-2026' || selectedPost.id === 'riyadh-jeddah-96-national-day-events-discounts-guide') && (
+                        <>
+                          <AirShowLiveTelecastHub />
+                          <AirShowInteractiveViewer heroImage={selectedPost.images?.[0]} />
+                        </>
+                      )}
+
+                      {selectedPost.id === 'complete-qiwa-labor-law-iqama-guide-2026' && (
+                        <QiwaLaborInteractiveHub />
+                      )}
+
                       <div className={cn(
                         "prose prose-xl max-w-none text-gray-600 leading-relaxed font-light dark:prose-invert",
                         "first-letter:text-8xl first-letter:font-serif first-letter:font-bold first-letter:text-primary first-letter:mr-6 first-letter:float-left first-letter:leading-[0.85] rtl:first-letter:float-right rtl:first-letter:ml-6 rtl:first-letter:mr-0 drop-cap"
@@ -508,24 +562,24 @@ const Blog: React.FC = () => {
                                 />
                               ),
                               table: ({ node, ...props }) => (
-                                <div className="overflow-x-auto my-16 rounded-2xl border border-gray-100 shadow-2xl bg-white/50 backdrop-blur-sm p-4 ring-1 ring-black/5">
-                                  <table {...props} className="min-w-full divide-y divide-gray-100" />
+                                <div className="overflow-x-auto my-12 rounded-2xl border border-emerald-900/10 shadow-xl bg-gradient-to-b from-white to-emerald-50/20 p-2 ring-1 ring-black/5">
+                                  <table {...props} className="min-w-full text-sm border-collapse" />
                                 </div>
                               ),
                               thead: ({ node, ...props }) => (
-                                <thead {...props} className="bg-gray-50/80" />
+                                <thead {...props} className="bg-primary text-white rounded-t-xl" />
                               ),
                               th: ({ node, ...props }) => (
-                                <th {...props} className="px-8 py-5 text-left rtl:text-right text-xs font-bold text-primary uppercase tracking-[0.25em]" />
+                                <th {...props} className="px-6 py-4 text-left rtl:text-right text-xs font-bold text-secondary uppercase tracking-[0.2em] border-b border-emerald-800" />
                               ),
                               td: ({ node, ...props }) => (
-                                <td {...props} className="px-8 py-5 text-sm text-gray-600 border-t border-gray-50 font-light" />
+                                <td {...props} className="px-6 py-4 text-sm text-gray-700 border-b border-gray-100/80 font-normal" />
                               ),
                               tr: ({ node, ...props }) => (
-                                <tr {...props} className="hover:bg-emerald-50/20 transition-colors" />
+                                <tr {...props} className="hover:bg-emerald-50/40 transition-colors even:bg-gray-50/50" />
                               ),
                               blockquote: ({ node, ...props }) => (
-                                <blockquote {...props} className="relative p-12 my-16 bg-emerald-950/[0.02] border-l-0 rounded-3xl overflow-hidden before:content-['»'] before:absolute before:-top-4 before:left-4 before:text-[120px] before:text-secondary/10 before:font-serif italic text-2xl font-serif text-primary/80 leading-relaxed">
+                                <blockquote {...props} className="relative p-8 md:p-10 my-12 bg-gradient-to-br from-emerald-900/[0.04] via-amber-500/[0.03] to-transparent border-l-4 border-secondary rtl:border-l-0 rtl:border-r-4 rounded-3xl overflow-hidden shadow-sm text-lg md:text-xl font-sans text-gray-800 leading-relaxed ring-1 ring-black/5">
                                   {props.children}
                                 </blockquote>
                               ),

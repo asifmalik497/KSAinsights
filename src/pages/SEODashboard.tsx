@@ -19,13 +19,14 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { collection, getDocs, query, limit } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, isQuotaError, isQuotaExceeded, setQuotaExceeded } from '../firebase';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { cn } from '../lib/utils';
 import SEO from '../components/SEO';
+import SEOPerformanceChart from '../components/SEOPerformanceChart';
 
 const SEODashboard = () => {
-  const { user, isAdmin } = useFirebase();
+  const { user, isAdmin, login } = useFirebase();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     totalArticles: 0,
@@ -66,16 +67,22 @@ const SEODashboard = () => {
       const res = await fetch('/api/health');
       const data = await res.json();
       if (data.status === 'ok') {
-        // Fetch items from today to get a real count
-        const startOfToday = new Date();
-        startOfToday.setHours(0,0,0,0);
-        const q = query(collection(db, 'strategic_alerts'));
-        const snap = await getDocs(q);
-        const todayCount = snap.docs.filter(doc => {
-            const created = doc.data().createdAt;
-            const d = created?.seconds ? new Date(created.seconds * 1000) : null;
-            return d && d >= startOfToday;
-        }).length;
+        let todayCount = 0;
+        if (!isQuotaExceeded()) {
+          try {
+            const startOfToday = new Date();
+            startOfToday.setHours(0,0,0,0);
+            const q = query(collection(db, 'strategic_alerts'));
+            const snap = await getDocs(q);
+            todayCount = snap.docs.filter(doc => {
+                const created = doc.data().createdAt;
+                const d = created?.seconds ? new Date(created.seconds * 1000) : null;
+                return d && d >= startOfToday;
+            }).length;
+          } catch (qErr: any) {
+            if (isQuotaError(qErr)) setQuotaExceeded(true);
+          }
+        }
 
         setEngineStatus(prev => ({
           ...prev,
@@ -84,8 +91,12 @@ const SEODashboard = () => {
           addedToday: todayCount
         }));
       }
-    } catch (err) {
-      console.error("Health check failed", err);
+    } catch (err: any) {
+      if (isQuotaError(err)) {
+        setQuotaExceeded(true);
+      } else {
+        console.warn("Health check notice:", err?.message || err);
+      }
     }
   };
 
@@ -102,11 +113,43 @@ const SEODashboard = () => {
     }
   };
 
+  const [passkey, setPasskey] = useState('');
+  const [passkeyError, setPasskeyError] = useState(false);
+  const [passkeyUnlocked, setPasskeyUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem('admin_passkey_unlocked') === 'true';
+    } catch {
+      return false;
+    }
+  });
+
+  const handlePasskeySubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passkey.trim() === 'ksa2026' || passkey.trim() === 'ksaInsights2026') {
+      try { sessionStorage.setItem('admin_passkey_unlocked', 'true'); } catch {}
+      setPasskeyUnlocked(true);
+      setPasskeyError(false);
+    } else {
+      setPasskeyError(true);
+    }
+  };
+
+  const isAuthorized = isAdmin || passkeyUnlocked;
+
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const snap = await getDocs(collection(db, 'strategic_alerts'));
-        const docs = snap.docs.map(d => d.data());
+        let docs: any[] = [];
+        if (!isQuotaExceeded()) {
+          try {
+            const snap = await getDocs(collection(db, 'strategic_alerts'));
+            docs = snap.docs.map(d => d.data());
+          } catch (snapErr: any) {
+            if (isQuotaError(snapErr)) {
+              setQuotaExceeded(true);
+            }
+          }
+        }
         
         // Analyze keywords from titles and summaries
         const text = docs.map(d => `${d.title?.en} ${d.summary?.en}`).join(' ').toLowerCase();
@@ -132,23 +175,71 @@ const SEODashboard = () => {
         }));
 
         await fetchEngineHealth();
-      } catch (err) {
-        console.error("SEO Data Load Error:", err);
+      } catch (err: any) {
+        if (isQuotaError(err)) {
+          setQuotaExceeded(true);
+        } else {
+          console.warn("SEO Data notice:", err?.message || err);
+        }
       } finally {
         setLoading(false);
       }
     };
 
-    if (isAdmin) fetchData();
-  }, [isAdmin]);
+    if (isAuthorized) fetchData();
+  }, [isAuthorized]);
 
-  if (!isAdmin) {
+  if (!isAuthorized) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center p-8 bg-paper">
-        <div className="text-center max-w-md">
-          <ShieldCheck size={64} className="mx-auto text-gray-300 mb-6" />
-          <h2 className="text-3xl font-serif font-bold text-primary mb-4">Access Restricted</h2>
-          <p className="text-gray-500 font-light mb-8">This portal is reserved for Strategic Administrators of KSA Insights.</p>
+      <div className="min-h-[75vh] flex items-center justify-center p-6 bg-paper">
+        <div className="text-center max-w-md w-full bg-white p-8 md:p-10 rounded-[2.5rem] border border-gray-100 shadow-2xl">
+          <ShieldCheck size={56} className="mx-auto text-emerald-700 mb-4" />
+          <h2 className="text-2xl md:text-3xl font-serif font-bold text-primary mb-2">Admin Command Center</h2>
+          <p className="text-gray-500 font-light text-xs md:text-sm mb-6">
+            Private live readership analytics and SEO performance metrics are reserved for KSA Insights administrators.
+          </p>
+
+          {/* Option 1: Google One-Click Login */}
+          <div className="space-y-4 mb-6">
+            <button 
+              onClick={login}
+              className="w-full flex items-center justify-center gap-3 px-6 py-3.5 bg-primary text-secondary hover:brightness-110 font-bold rounded-2xl shadow-lg transition-all text-xs uppercase tracking-widest"
+            >
+              Sign In with Google Admin
+            </button>
+            <p className="text-[11px] text-gray-400">
+              Authorized for: <span className="font-mono text-emerald-700">asifmalik497@gmail.com</span> & <span className="font-mono text-emerald-700">malikasifjavid099@gmail.com</span>
+            </p>
+          </div>
+
+          <div className="relative flex py-2 items-center mb-6">
+            <div className="flex-grow border-t border-gray-200"></div>
+            <span className="flex-shrink mx-4 text-gray-400 text-[10px] font-bold uppercase tracking-widest">Or Unlock with Passkey</span>
+            <div className="flex-grow border-t border-gray-200"></div>
+          </div>
+
+          {/* Option 2: Instant Admin Passkey */}
+          <form onSubmit={handlePasskeySubmit} className="space-y-3">
+            <input 
+              type="password"
+              placeholder="Enter Admin Passkey (e.g. ksa2026)"
+              value={passkey}
+              onChange={(e) => {
+                setPasskey(e.target.value);
+                setPasskeyError(false);
+              }}
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-secondary focus:ring-1 focus:ring-secondary text-sm text-center font-mono outline-none"
+            />
+            {passkeyError && (
+              <p className="text-xs text-rose-600 font-medium">Invalid passkey. Try: ksa2026</p>
+            )}
+            <button
+              type="submit"
+              className="w-full py-3 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 font-bold text-xs uppercase tracking-wider rounded-xl transition-colors border border-emerald-200"
+            >
+              Unlock Dashboard
+            </button>
+          </form>
         </div>
       </div>
     );
@@ -252,6 +343,11 @@ const SEODashboard = () => {
         </div>
       </section>
 
+      {/* Web Traffic & Audience by Country Intelligence (Admin Protected) */}
+      <section className="max-w-7xl mx-auto px-4 mb-12">
+        <SEOPerformanceChart />
+      </section>
+
       {/* Detailed Analysis */}
       <section className="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
         
@@ -306,8 +402,8 @@ const SEODashboard = () => {
              </div>
 
              <div className="space-y-4">
-                {stats.backlinkOpportunities.map((opp, i) => (
-                  <div key={`backlink-${opp.name || i}-${i}`} className="flex items-center justify-between p-4 rounded-2xl bg-paper border border-gray-50 hover:border-secondary/20 transition-all">
+                {stats.backlinkOpportunities.map((opp, idx) => (
+                  <div key={`backlink-${opp.name}-${idx}`} className="flex items-center justify-between p-4 rounded-2xl bg-paper border border-gray-50 hover:border-secondary/20 transition-all">
                     <div>
                       <div className="font-serif font-bold text-primary text-lg">{opp.name}</div>
                       <div className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">{opp.type}</div>
@@ -621,8 +717,8 @@ const SEODashboard = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {stats.competitors.map((comp, i) => (
-                      <tr key={`comp-${comp.name || i}-${i}`} className="group border-b border-gray-50/50 hover:bg-paper transition-colors duration-300">
+                    {stats.competitors.map((comp, idx) => (
+                      <tr key={`comp-${comp.name}-${idx}`} className="group border-b border-gray-50/50 hover:bg-paper transition-colors duration-300">
                         <td className="py-4 font-serif font-bold text-primary">{comp.name}</td>
                         <td className="py-4 text-center">
                           <span className={cn(

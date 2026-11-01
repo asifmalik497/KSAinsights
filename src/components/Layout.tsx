@@ -1,21 +1,39 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
-import { Globe, Menu, X, ChevronRight, ChevronDown, MapPin, Shield, ArrowRight, Calendar, User } from 'lucide-react';
+import { 
+  Globe, Menu, X, ChevronRight, ChevronDown, MapPin, Shield, ArrowRight, Calendar, User, BarChart2
+} from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ReactMarkdown from 'react-markdown';
 import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db, isQuotaError, isQuotaExceeded, setQuotaExceeded } from '../firebase';
 import { cn, getLanguage, findPostById } from '../lib/utils';
 import { useDevice } from '../contexts/DeviceContext';
 import { useFirebase } from '../contexts/FirebaseContext';
 import { blogPosts } from '../data/posts';
 import { BlogPost } from '../types';
+import { FALLBACK_ALERTS } from '../data/fallbackAlerts';
 import CookieConsent from './CookieConsent';
 import Logo from './Logo';
 import SupportWidget from './SupportWidget';
 import Breadcrumbs from './Breadcrumbs';
 
+// Top breaking entries from src/data/fallbackAlerts.ts (prioritizing fresh October 2026 alerts)
+const FALLBACK_TICKER_NEWS = FALLBACK_ALERTS
+  .slice(0, 15)
+  .map(alert => ({
+    en: alert.title?.en || 'Strategic Alert',
+    ar: alert.title?.ar || alert.title?.en || 'تنبيه استراتيجي',
+    ur: alert.title?.ur || alert.title?.en || 'Strategic Alert',
+    summary_en: alert.summary?.en || '',
+    summary_ar: alert.summary?.ar || '',
+    summary_ur: alert.summary?.ur || alert.summary?.en || '',
+    source: `${alert.source} (${alert.date})`,
+    postId: alert.id
+  }));
+
+// Original default breaking news alerts
 const DEFAULT_BREAKING_NEWS = [
   { 
     en: 'Hajj 2026: Ministry of Hajj opens final registration phase', 
@@ -169,6 +187,29 @@ const DEFAULT_BREAKING_NEWS = [
   }
 ];
 
+// Helper to assemble breaking news combining latest fallback alerts and original default news
+const getCombinedBreakingNews = () => {
+  const seenIds = new Set<string>();
+  const combined: any[] = [];
+  const rawList = [...FALLBACK_TICKER_NEWS, ...DEFAULT_BREAKING_NEWS];
+  for (let idx = 0; idx < rawList.length; idx++) {
+    const item = rawList[idx];
+    const baseId = item.postId || `breaking-${idx}`;
+    let uniqueId = baseId;
+    if (seenIds.has(uniqueId)) {
+      uniqueId = `${baseId}-${idx}`;
+    }
+    seenIds.add(uniqueId);
+    if (!combined.some(c => c.en.toLowerCase().trim() === item.en.toLowerCase().trim())) {
+      combined.push({
+        ...item,
+        postId: uniqueId
+      });
+    }
+  }
+  return combined;
+};
+
 interface LayoutProps {
   children: React.ReactNode;
 }
@@ -186,73 +227,33 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const [showFullAnalysis, setShowFullAnalysis] = React.useState(false);
   const location = useLocation();
 
-  const [breakingNews, setBreakingNews] = React.useState<any[]>(DEFAULT_BREAKING_NEWS);
+  const [breakingNews, setBreakingNews] = React.useState<any[]>(getCombinedBreakingNews);
   const [allBlogPosts, setAllBlogPosts] = React.useState<BlogPost[]>(blogPosts);
 
   useEffect(() => {
-    const qBlog = query(collection(db, 'blog_posts'));
-    const unsubscribeBlog = onSnapshot(qBlog, (snapshot) => {
-      const posts = snapshot.docs.map(doc => {
-        const data = doc.data();
-        return {
-          ...data,
-          id: data.id || doc.id,
-        };
-      }) as BlogPost[];
-      const combined = [...posts, ...blogPosts.filter(sp => !posts.some(dp => dp.id === sp.id))];
-      setAllBlogPosts(combined);
-    }, (err) => {
-      console.warn('Could not sync dynamic blog posts in layout:', err);
-    });
-    return () => unsubscribeBlog();
-  }, []);
+    // 1. Immediately initialize with latest fallback ticker news (fresh October 2026 alerts)
+    const initialNews = getCombinedBreakingNews().slice(0, 20);
+    setBreakingNews(initialNews);
 
-  useEffect(() => {
-    // Sync with live AI Strategic Alerts from Intelligence Engine & News Parsers
-    const q = query(
-      collection(db, 'strategic_alerts'),
-      orderBy('createdAt', 'desc'),
-      limit(20)
-    );
-
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      let alerts: any[] = [];
-      if (!snapshot.empty) {
-        alerts = snapshot.docs.map(doc => {
-          const data = doc.data();
-          return {
-            en: data.title?.en || data.title_en || 'Strategic Alert',
-            ar: data.title?.ar || data.title_ar || 'تنبيه استراتيجي',
-            ur: data.title?.ur || data.title_ur || data.title?.en || 'Strategic Alert',
-            summary_en: data.summary?.en || data.summary_en || '',
-            summary_ar: data.summary?.ar || data.summary_ar || '',
-            summary_ur: data.summary?.ur || data.summary_ur || data.summary?.en || '',
-            source: data.source || 'Intelligence Engine',
-            postId: doc.id
-          };
-        });
-      }
-
-      // Prioritize parsed/streamed strategic alerts from official sources
-      let finalNews = [...alerts];
-
-      if (finalNews.length < 15) {
-        const remainingNeeded = 15 - finalNews.length;
-        // Fill remaining slots with standard parsed default news that aren't already represented
-        const padding = DEFAULT_BREAKING_NEWS
-          .filter(d => !finalNews.some(f => f.en === d.en || f.postId === d.postId))
-          .slice(0, remainingNeeded);
-        finalNews = [...finalNews, ...padding];
-      }
-      
-      // Final safety cap/slice
-      setBreakingNews(finalNews.slice(0, 15));
-    }, (error) => {
-      console.error("[Ticker] Live Sync Failed, falling back to default parsed news:", error);
-      setBreakingNews(DEFAULT_BREAKING_NEWS.slice(0, 15));
-    });
-
-    return () => unsubscribe();
+    // 2. Fetch server-cached live generated alerts from /api/news/ticker
+    fetch('/api/news/ticker')
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && Array.isArray(data.ticker) && data.ticker.length > 0) {
+          setBreakingNews(prev => {
+            const merged = [...data.ticker];
+            for (const item of prev) {
+              if (!merged.some(m => m.en.toLowerCase().trim() === item.en.toLowerCase().trim())) {
+                merged.push(item);
+              }
+            }
+            return merged.slice(0, 20);
+          });
+        }
+      })
+      .catch(err => {
+        console.warn("[Ticker] Server ticker fetch notice:", err?.message || err);
+      });
   }, []);
 
   const fullPost = selectedNews ? (
@@ -294,22 +295,20 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   const navItems = [
     { name: t('nav.home'), path: '/' },
-    { name: t('nav.higherEducation'), path: '/higher-education' },
-    { name: t('nav.news'), path: '/news' },
-    { name: t('nav.guides'), path: '/guides' },
+    { name: t('nav.higherEducation'), path: '/higher-education', badge: 'New' },
+    { name: t('nav.news'), path: '/news', badge: 'Live' },
+    { name: t('nav.guides'), path: '/guides', badge: 'Hub' },
     { name: t('nav.faq'), path: '/faq' },
     { name: t('nav.blog'), path: '/blog' },
-    { name: t('nav.services'), path: '/services' },
     { name: t('nav.expatHub'), path: '/expat-hub' },
-    { name: t('nav.about'), path: '/about' },
+    { name: t('nav.services'), path: '/services' },
     { name: t('nav.consultancy'), path: '/consultancy' },
+    { name: t('nav.about'), path: '/about' },
   ];
 
-  const adminNavItems = isUserAdmin ? [
-    { name: '🔥 Strategic Control Panel', path: '/admin/seo' },
-  ] : [];
-
-  const allNavItems = [...navItems, ...adminNavItems];
+  if (isUserAdmin) {
+    navItems.push({ name: '🔥 SEO', path: '/admin/seo' });
+  }
 
   return (
     <div className="min-h-screen flex flex-col font-sans" dir="ltr">
@@ -447,7 +446,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="flex items-center shrink-0">
               {breakingNews.map((news, i) => (
                 <button 
-                  key={`ticker-1-${news.postId || i}-${i}`} 
+                  key={`ticker-a-${news.postId || 'news'}-${i}`} 
                   onClick={() => setSelectedNews(news)}
                   className="mx-20 text-[11px] font-bold uppercase tracking-[0.15em] hover:text-secondary transition-colors inline-flex items-center gap-4 cursor-pointer group/item"
                 >
@@ -461,7 +460,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="flex items-center shrink-0">
               {breakingNews.map((news, i) => (
                 <button 
-                  key={`ticker-2-${news.postId || i}-${i}`} 
+                  key={`ticker-b-${news.postId || 'news'}-${i}`} 
                   onClick={() => setSelectedNews(news)}
                   className="mx-20 text-[11px] font-bold uppercase tracking-[0.15em] hover:text-secondary transition-colors inline-flex items-center gap-4 cursor-pointer group/item"
                 >
@@ -498,9 +497,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
           {/* Desktop Navigation */}
           {isDesktop && (
             <div className="flex items-center gap-1.5 xl:gap-3 ms-1 xl:ms-2">
-              {allNavItems.map((item, idx) => (
+              {navItems.map((item) => (
                 <Link
-                  key={`desktop-nav-${item.path}-${idx}`}
+                  key={`desktop-nav-${item.path}`}
                   to={item.path}
                   className={cn(
                     "text-[10px] xl:text-[11px] font-bold transition-all hover:text-secondary whitespace-nowrap uppercase tracking-widest relative group/nav",
@@ -518,6 +517,20 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
               <div className="flex items-center gap-2 ml-2 pl-2 border-l border-gray-100">
                 {user ? (
                   <div className="flex items-center gap-3">
+                    {/* Admin-Only SEO Performance Chart Button */}
+                    {isUserAdmin && (
+                      <Link
+                        to="/admin/seo"
+                        id="admin-seo-chart-btn"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-secondary/10 border border-secondary/30 text-primary text-[10px] font-black uppercase tracking-widest hover:bg-secondary hover:text-primary transition-all premium-shadow group"
+                        title="Executive SEO Performance Chart & Analytics"
+                      >
+                        <BarChart2 size={13} className="text-secondary group-hover:text-primary transition-colors shrink-0" />
+                        <span className="hidden xl:inline">SEO Chart</span>
+                        <span className="xl:hidden">SEO</span>
+                      </Link>
+                    )}
+
                     <div className="text-right">
                       <p className="text-xs font-black text-primary truncate max-w-[100px] uppercase tracking-wider">{profile?.displayName || user.displayName}</p>
                       <Link to="/admin/seo" className="text-[10px] font-bold text-secondary uppercase tracking-widest hover:underline block">
@@ -552,50 +565,88 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </div>
           )}
 
-          {/* Mobile Menu Toggle */}
-          {isMobile && (
+          {/* Mobile Menu Button */}
+          {!isDesktop && (
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="w-14 h-14 bg-paper rounded-2xl flex items-center justify-center text-primary hover:text-secondary transition-all premium-shadow"
+              className="w-10 h-10 sm:w-12 sm:h-12 bg-paper rounded-xl flex items-center justify-center text-primary hover:text-secondary hover:bg-secondary/5 transition-all premium-shadow border border-gray-100"
             >
-              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           )}
         </nav>
 
-        {/* Mobile Slide-over Menu */}
+        {/* Mobile Navigation */}
         <AnimatePresence>
-          {isMobile && isMenuOpen && (
+          {!isDesktop && isMenuOpen && (
             <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 250 }}
-              className="fixed inset-0 z-[60] bg-white pt-32 px-8 flex flex-col gap-8 overflow-y-auto"
-              dir="ltr"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="border-b border-gray-100 bg-white/95 backdrop-blur-md px-4 py-6 space-y-4"
             >
-              <div className="flex flex-col gap-8" dir={isRTL ? 'rtl' : 'ltr'}>
-                {allNavItems.map((item, idx) => (
+              <div className="flex flex-col space-y-3">
+                {navItems.map((item) => (
                   <Link
-                    key={`mobile-nav-${item.path}-${idx}`}
+                    key={`mobile-nav-${item.path}`}
                     to={item.path}
                     onClick={() => setIsMenuOpen(false)}
                     className={cn(
-                      "text-3xl font-serif font-bold transition-colors flex items-center justify-between group",
-                      location.pathname === item.path ? "text-secondary" : "text-primary"
+                      "text-base font-medium transition-colors hover:text-secondary p-2 rounded-lg",
+                      location.pathname === item.path ? "bg-cream text-secondary font-bold" : "text-primary"
                     )}
                   >
                     {item.name}
-                    <ChevronRight size={24} className={cn("text-secondary group-hover:translate-x-2 transition-transform", isRTL && "rotate-180 group-hover:-translate-x-2")} />
                   </Link>
                 ))}
-                <Link 
-                  to="/contact" 
-                  onClick={() => setIsMenuOpen(false)}
-                  className="mt-auto mb-16 gold-gradient text-primary p-8 rounded-3xl text-center font-bold text-2xl premium-shadow uppercase tracking-widest"
-                >
-                  {t('nav.contact')}
-                </Link>
+                
+                <div className="pt-4 border-t border-gray-100 flex flex-col gap-3">
+                  {user ? (
+                    <>
+                      <div className="flex items-center justify-between p-2 bg-cream rounded-xl">
+                        <div>
+                          <p className="text-xs font-bold text-primary">{profile?.displayName || user.displayName}</p>
+                          <span className="text-[10px] text-secondary font-bold uppercase">{isUserAdmin ? 'Admin' : 'Investor'}</span>
+                        </div>
+                        <button 
+                          onClick={logout}
+                          className="text-xs font-bold text-red-500 hover:text-red-700"
+                        >
+                          Logout
+                        </button>
+                      </div>
+
+                      {/* Admin-Only Mobile SEO Performance Chart Button */}
+                      {isUserAdmin && (
+                        <Link
+                          to="/admin/seo"
+                          id="mobile-admin-seo-chart-btn"
+                          onClick={() => setIsMenuOpen(false)}
+                          className="w-full py-2.5 px-4 rounded-xl bg-secondary/15 border border-secondary/40 text-primary text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 premium-shadow"
+                        >
+                          <BarChart2 size={15} className="text-secondary" />
+                          SEO Performance Chart
+                        </Link>
+                      )}
+                    </>
+                  ) : (
+                    <button 
+                      onClick={login}
+                      className="w-full py-3 rounded-xl bg-primary text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2"
+                    >
+                      <User size={16} className="text-secondary" />
+                      {t('nav.login') || 'Login'}
+                    </button>
+                  )}
+                  
+                  <Link 
+                    to="/contact" 
+                    onClick={() => setIsMenuOpen(false)}
+                    className="w-full gold-gradient text-primary py-3 rounded-xl text-xs font-bold uppercase tracking-wider text-center"
+                  >
+                    {t('nav.contact')}
+                  </Link>
+                </div>
               </div>
             </motion.div>
           )}
@@ -812,6 +863,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <h4 className="font-serif font-bold text-xl mb-10 text-gold-gradient">Research</h4>
             <ul className="space-y-6 text-white/60 font-light text-sm">
               <li><Link to="/higher-education" className="hover:text-secondary transition-colors flex items-center gap-2 group"><ChevronRight size={14} className="text-secondary/40 group-hover:translate-x-1 transition-transform" /> {t('nav.higherEducation')}</Link></li>
+              <li><Link to="/certifications/ai-900" className="hover:text-secondary transition-colors flex items-center gap-2 group"><ChevronRight size={14} className="text-secondary/40 group-hover:translate-x-1 transition-transform" /> {currentLang === 'ar' ? 'شهادة AI-900 ودعم هدف' : currentLang === 'ur' ? 'مائیکروسافٹ AI-900 و ہدف فنڈ' : 'Microsoft AI-900 & HRDF Hub'}</Link></li>
               <li><Link to="/blog" className="hover:text-secondary transition-colors flex items-center gap-2 group"><ChevronRight size={14} className="text-secondary/40 group-hover:translate-x-1 transition-transform" /> {t('nav.blog')}</Link></li>
               <li><Link to="/guides" className="hover:text-secondary transition-colors flex items-center gap-2 group"><ChevronRight size={14} className="text-secondary/40 group-hover:translate-x-1 transition-transform" /> {t('nav.guides')}</Link></li>
               <li><Link to="/services" className="hover:text-secondary transition-colors flex items-center gap-2 group"><ChevronRight size={14} className="text-secondary/40 group-hover:translate-x-1 transition-transform" /> {t('nav.services')}</Link></li>

@@ -1,6 +1,1075 @@
 import { BlogPost } from '../types';
+import { nationalDayEventGuidePost } from './nationalDayEventGuidePost';
+import { qiwaLaborLawIqamaGuidePost } from './qiwaLaborLawIqamaGuidePost';
+import { kingAbdulazizModernSaudiPost } from './kingAbdulazizModernSaudiPost';
 
 export const blogPosts: BlogPost[] = [
+  kingAbdulazizModernSaudiPost,
+  qiwaLaborLawIqamaGuidePost,
+  nationalDayEventGuidePost,
+  {
+    id: 'ksa-national-defence-day-air-shows-2026',
+    category: 'Geopolitics & Security',
+    author: 'Military & Aviation Intelligence Desk',
+    date: 'September 18, 2026',
+    images: [
+      '/images/saudi_airshow_formation_1789755150950.jpg',
+      '/images/saudi_squad_stadium_1789579644100.jpg',
+      '/images/saudi_falcons_pitch_1789579665804.jpg',
+      '/images/saudi_tactical_board_1789579706742.jpg'
+    ],
+    title: {
+      en: 'Saudi National & Defence Day 96 Air Show Schedules & Official Holiday Calendar: City-by-City Timings, Flight Paths & HRSD Paid Leave Rules',
+      ar: 'جدول العروض الجوية وإجازة اليوم الوطني والدفاع السعودي 96: المواعيد الرسمية، مسارات الطيران، وأنظمة إجازة الموارد البشرية والقطاع الخاص',
+      ur: 'سعودی نیشنل و ڈیفنس ڈے 96 ایئر شوز اور سرکاری تعطیلات کا شیڈول: پروازوں کے اوقات، روٹس، اور ملازمین کی باضابطہ چھٹیاں'
+    },
+    excerpt: {
+      en: 'Official Ministry of Defence & HRSD guide for Saudi National & Defence Day 96: master air show schedules across Riyadh, Jeddah, Khobar, Taif, Abha & Tabuk, plus official public and private sector paid holiday regulations.',
+      ar: 'الدليل الرسمي الشامل لوزارة الدفاع والموارد البشرية لليوم الوطني والدفاع السعودي 96: جداول العروض الجوية في الرياض وجدة والمناطق، ومواعيد الإجازة الرسمية للقطاع الحكومي والخاص والمدارس والبنوك.',
+      ur: 'سعودی وزارتِ دفاع و ہیومن ریسورسز کا باضابطہ گائیڈ: ریاض، جدہ، الخبر، طائف اور ابہا میں ایئر شوز کے اوقات اور سرکاری، نجی و بینکنگ سیکٹر کی چھٹیوں کا تفصیلی شیڈول۔'
+    },
+    content: {
+      en: `
+# Saudi National & Defence Day 96 Air Shows: Complete City-by-City Schedule, Flight Paths & Prime Viewing Spots
+
+## Executive Briefing: The Kingdom’s Largest Aerial Symphony
+
+Under the operational directive of the **Ministry of Defence (وزارة الدفاع)** and the **General Entertainment Authority (GEA)**, the **Royal Saudi Air Force (RSAF - القوات الجوية الملكية السعودية)** has launched the nationwide aerial showcase celebrating **Saudi National Day 96**.
+
+Dubbed *"Pride of the Skies"*, this year's aerial displays assemble the largest multi-type fighter formation in the Kingdom’s modern aviation history. Spectators across six strategic regional hubs—**Riyadh**, **Jeddah**, **Al-Khobar/Eastern Province**, **Taif**, **Abha/Khamis Mushait**, and **Tabuk**—will witness tactical passes by advanced air superiority platforms including the **Boeing F-15SA Advanced Eagle**, **Eurofighter Typhoon**, **Panavia Tornado IDS**, alongside the world-renowned **Saudi Hawks (الصقور السعودية)** drawing the national flag with emerald-green and crisp white smoke trails over Saudi shorelines, mountain peaks, and metropolitan skylines.
+
+---
+
+## 1. Master City-by-City Air Show Schedule
+
+Below is the verified operational flight window published in coordination with the General Authority of Civil Aviation (GACA) and regional municipalities:
+
+| City & Aerial Sector | Official Dates | Flyover Time Window | Participating Formations & Jets | Public Access & Parking |
+| :--- | :---: | :---: | :--- | :--- |
+| **Jeddah Waterfront (واجهة جدة)** | **Sept 18 – 20, 2026** | **4:30 PM – 5:45 PM** | Saudi Hawks Aerobatics, F-15SA, Typhoon | Free public access; Corniche North lots open from 2:30 PM |
+| **Riyadh Capital Sky (سماء الرياض)** | **Sept 21 – 23, 2026** | **4:00 PM – 5:30 PM** | Combined RSAF Strike Fleet, A330 MRTT | KAFD Plaza, King Fahd Cultural Center & Diriyah Bujairi |
+| **Al-Khobar & Eastern (الخبر والشرقية)** | **Sept 19 – 21, 2026** | **4:15 PM – 5:20 PM** | RSAF Jets + Royal Navy Maritime Helicopters | Khobar Water Tower, Half Moon Bay & Causeway Overlook |
+| **Taif Highlands (مرتفعات الطائف)** | **Sept 22 – 23, 2026** | **4:45 PM – 5:30 PM** | King Fahd Air Base Typhoons & Tornados | Al-Rudaf National Park & Al-Hada Cable Car Summit |
+| **Abha & Asir Skies (سماء عسير وأبها)** | **Sept 22 – 23, 2026** | **4:20 PM – 5:10 PM** | King Khalid Air Base F-15SA Eagle Squadron | Abu Kheyal Mountain Park & Al-Dabab Fog Walkway |
+| **Tabuk & Coastal Sharma (بوابة نيوم)** | **Sept 20 – 21, 2026** | **4:15 PM – 5:00 PM** | King Faisal Air Base Tactical Wings | Prince Fahd Bin Sultan Park & Sharma Waterfront |
+
+*(Note: Weather conditions, sea mist, and air traffic corridor coordination may shift precise flypast times by +/- 10 minutes).*
+
+---
+
+## 2. City-by-City Tactical Breakdown & Viewing Spots
+
+### Sector 1: Jeddah — Red Sea Coastline & Roshan Waterfront (Sept 18–20)
+* **Primary Flight Path**: Formations assemble over northern Red Sea coastal waters before diving low along the curve of the **North Corniche**, tracing the shoreline southward past the iconic **King Fahd Fountain** before pulling up into vertical climbs.
+* **Top Vantage Point**: **Roshan Waterfront Promenade**. Offers direct, unobstructed sightlines of sea-level aerobatics, loops, and double-helix smoke maneuvers.
+* **Parking & Traffic Advice**: Utilize the park-and-ride shuttles stationed near Prince Nayef Road. Local authorities recommend arriving by **3:00 PM** to secure prime boardwalk benches.
+
+### Sector 2: Riyadh — Capital Urban Sky Corridor (Sept 21–23)
+* **Primary Flight Path**: Fighters approach from King Abdulaziz Air Base, flying in tight delta wedges above **King Fahd Road**, slicing through the modern architectural corridor between the **Kingdom Centre** and **King Abdullah Financial District (KAFD)**, before executing commemorative banking turns over **Historic Diriyah (At-Turaif)**.
+* **Top Vantage Point**: **KAFD Financial Plaza Amphitheater & Roof Gardens**. The reflection of fighter jets against the futuristic geometric glass facades provides unparalleled urban photography angles.
+* **Family Alternative**: **King Fahd Cultural Center Lawns** (spacious grass areas with food trucks and live audio feeds of pilot communications).
+
+### Sector 3: Al-Khobar & Dammam — Arabian Gulf Coastal Front (Sept 19–21)
+* **Primary Flight Path**: Coordinated joint maritime pass over the **Al-Khobar Corniche**, looping out across the shallow turquoise shallows towards the **King Fahd Causeway** connecting Saudi Arabia to Bahrain.
+* **Top Vantage Point**: **Al-Khobar Water Tower Park** and **Murjan Island (Dammam)**. Features a 360-degree panorama where sea breezes clear jet smoke rapidly, ensuring crystal-clear telephoto shots.
+
+### Sector 4: Taif — Mountain Crests & Al-Rudaf (Sept 22–23)
+* **Primary Flight Path**: Low passes sweeping down through the cooler mountain passes of **Al-Hada** towards the southern edge of the Taif plateau, honoring the historic home of the RSAF's King Fahd Air Base.
+* **Top Vantage Point**: **Al-Rudaf National Park** and **Al-Hada Cable Car Summit Lookout**. Looking down onto emerald smoke plumes with mountain ranges in the backdrop provides a rare aerial perspective.
+
+### Sector 5: Abha & Khamis Mushait — Asir Cloud Horizons (Sept 22–23)
+* **Primary Flight Path**: Screaming passes by F-15SA interceptors through the cloud banks hovering above **Jabal Sawda** and descending across the green terraces of Abha.
+* **Top Vantage Point**: **Al-Dabab Fog Walkway (ممشى الضباب)** and **Abu Kheyal Mountain Park**. The misty cool air and mountain topography create an unforgettable amphitheater effect for engine roar.
+
+### Sector 6: Tabuk & Sharma — The Northern Gateway to NEOM (Sept 20–21)
+* **Primary Flight Path**: High-speed tactical flybys extending from King Faisal Air Base across the modern city avenues of Tabuk and reaching the turquoise shores of **Sharma** and **Gayal Beach**.
+* **Top Vantage Point**: **Prince Fahd Bin Sultan Park** (urban center) and **Sharma Corniche** (scenic coastal view).
+
+---
+
+## 3. RSAF Participating Aircraft Roster
+
+| Aircraft Designation | Role in Formation | Visual Signatures & Characteristics |
+| :--- | :---: | :--- |
+| **BAE Hawk 165 (Saudi Hawks)** | Lead Aerobatic Showcase | 7-jet green & white delta; precision diamond rolls & heart loop maneuvers |
+| **Boeing F-15SA Advanced Eagle** | Heavy Air Superiority Sweep | Distinct twin vertical stabilizers; full afterburner vertical punch with deep roar |
+| **Eurofighter Typhoon Tranche 3** | High-G Tactical Maneuver | Delta-canard wing silhouette; incredible low-speed agility over urban centers |
+| **Panavia Tornado IDS** | Low-Level Strike Flyby | Variable-sweep swing wings with twin-engine acoustic rumble |
+| **Airbus A330 MRTT Phénix** | Flagship Tanker Lead | Massive wide-body multi-role transport flanked symmetrically by twin escort fighters |
+
+---
+
+## 4. Spectator & Photography Playbook: Pro Tips for Families
+
+1. **Arrival Buffer**: Arrive at least **90 minutes prior to scheduled flight windows**. Police checkpoints and municipal crowd-control units divert perimeter avenues 45 minutes before takeoff.
+2. **Sun Positioning**: For all coastal locations (Jeddah and Khobar), the afternoon sun sets to the west over the water. Set up your camera facing slightly north-west to catch golden-hour rim lighting on the aircraft hulls without blowing out your highlights.
+3. **Drone Restriction Warning**: The General Authority of Civil Aviation (GACA) strictly prohibits the operation of recreational drones within 15 km of designated air corridors. Unlicensed drone flights carry heavy financial penalties.
+4. **Hydration & Comfort**: Carry insulated water bottles, folding chairs, and sun shades for elderly family members and toddlers.
+
+---
+
+## 5. Official National & Defence Day 96 Public Holiday Schedule (HRSD & SAMA Rules)
+
+In accordance with **Article 127 of the Saudi Labor Law** and directives issued by the **Ministry of Human Resources and Social Development (HRSD - وزارة الموارد البشرية والتنمية الاجتماعية)** and the **Saudi Central Bank (SAMA)**, the official public holiday calendar for Saudi National & Defence Day 96 is structured as follows:
+
+| Employment Sector | Official Holiday Dates | Pay Status & Legal Framework | Operational Rules & Exceptions |
+| :--- | :---: | :---: | :--- |
+| **Civil & Public Government Sector** | **Wednesday, Sept 23, 2026** | 100% Fully Paid Official Leave | Resumes Thursday, Sept 24 (or joins weekend where official bridges apply) |
+| **Private Sector & Non-Profit Entities** | **Wednesday, Sept 23, 2026** | Statutory Paid Holiday (Labor Law Art. 127) | Working staff must receive standard wage + 50% basic wage overtime premium |
+| **Banking & Financial Institutions (SAMA)** | **Wednesday, Sept 23, 2026** | Official Central Bank Closure | Digital banking, mada, Apple Pay & SARIE transfers active 24/7; airport branches open |
+| **Public Schools & Universities (MoE)** | **Wednesday, Sept 23, 2026** | Full Holiday for Students & Faculty | Nationwide suspension of lectures, exams, and administrative duties |
+| **Healthcare, Civil Defence & Emergency Units** | **Continuous Shift Operations** | Premium Overtime / Compensatory Days Off | Emergency rooms, triage, and critical security units maintain 24-hour readiness |
+
+### Key Labor Rights for Private Sector Employees
+* **Mandatory Rest Day**: Employers are legally prohibited from deducting annual leave balances for the National & Defence Day holiday.
+* **Overtime Calculation**: Under Saudi Labor Law, if business operational requirements necessitate that an employee works on September 23, the employer must compensate the employee with overtime equal to their regular hourly wage plus an additional **50% of the basic wage**, or grant an equivalent paid compensatory day off within the statutory period.
+* **Commercial Retail & F&B Permits**: Retailers and restaurants offering National Day discount campaigns must display the official **Ministry of Commerce (موسم اليوم الوطني)** electronic QR permit code in store windows.
+`,
+      ar: `
+# جدول العروض الجوية لليوم الوطني والدفاع السعودي 96: المواعيد الرسمية، مسارات الطيران، وأفضل مواقع المشاهدة
+
+## نظرة عامة: أضخم استعراض جوي في سماء المملكة
+
+بتوجيهات كريمة وإشراف مباشر من **وزارة الدفاع** وبالشراكة الاستراتيجية مع **الهيئة العامة للترفيه (GEA)**، أعلنت **القوات الجوية الملكية السعودية** عن انطلاق العروض الجوية الكبرى احتفاءً بـ **اليوم الوطني السعودي الـ96** تحت شعار *"نحلم ونحقق"*.
+
+يُعد هذا الاستعراض الجوي الأكبر والأشمل في تاريخ احتفالات المملكة، حيث يغطي 6 مناطق رئيسية هي: **الرياض**، **جدة**، **الخبر والشرقية**، **الطائف**، **أبها وعسير**، و**تبوك**. وتشارك نخبة من المقاتلات الحربية المتطورة في مقدمتها مقاتلات **إف-15 إس إيه (F-15SA)**، و**التايفون (Typhoon)**، و**التورنيدو (Tornado)**، بمرافقة فريق **الصقور السعودية (Saudi Hawks)** الاستعراضي الذي سيزين سماء المدن بسحب الدخان الأخضر والأبيض في لوحات وطنية تعكس الفخر والجاهزية العسكرية الفائقة.
+
+---
+
+## 1. جدول المواعيد الرسمية المعتمدة للعروض الجوية
+
+فيما يلي الجدول الزمني التشغيلي المنسق بين القوات الجوية وهيئة الطيران المدني (GACA) وأمانات المناطق:
+
+| المدينة والقطاع الجوي | التواريخ المعتمدة | توقيت نافذة العرض | التشكيلات والمقاتلات المشاركة | مناطق الحضور ومواقف السيارات |
+| :--- | :---: | :---: | :--- | :--- |
+| **واجهة جدة البحرية (الكورنيش الشمالي)** | **18 – 20 سبتمبر 2026** | **4:30 م – 5:45 م** | فريق الصقور السعودية، إف-15 إس إيه، تايفون | دخول مجاني؛ مواقف الكورنيش الشمالي تتاح من 2:30 ظهراً |
+| **سماء العاصمة الرياض (KAFD والدرعية)** | **21 – 23 سبتمبر 2026** | **4:00 م – 5:30 م** | الأسطول الجوي المشترك وطائرات التزود بالوقود A330 | ساحات مركز الملك عبدالله المالي، حديقة الثقافة، وبجيري الدرعية |
+| **كورنيش الخبر والمنطقة الشرقية** | **19 – 21 سبتمبر 2026** | **4:15 م – 5:20 م** | مقاتلات القوات الجوية ومروحيات البحرية الملكية | محيط برج مياه الخبر، جزيرة المرجان، ومطل جسر الملك فهد |
+| **مرتفعات الطائف (الهدا والردف)** | **22 – 23 سبتمبر 2026** | **4:45 م – 5:30 م** | مقاتلات التايفون والتورنيدو من قاعدة الملك فهد الجوية | منتزه الردف الوطني ومطل تلفريك الهدا وجبل كرا |
+| **أبها وسماء عسير (ممشى الضباب)** | **22 – 23 سبتمبر 2026** | **4:20 م – 5:10 م** | سرب مقاتلات إف-15 إس إيه من قاعدة الملك خالد الجوية | حديقة أبو خيال، ممشى الضباب، وبوليفارد خميس مشيط |
+| **تبوك وبوابة نيوم (شواطئ شرما)** | **20 – 21 سبتمبر 2026** | **4:15 م – 5:00 م** | أجنحة الطيران التكتيكي من قاعدة الملك فيصل الجوية | منتزه الأمير فهد بن سلطان وكورنيش شرما الساحلي |
+
+---
+
+## 2. الدليل التفصيلي للمدن ومواقع المشاهدة الموصى بها
+
+### القطاع الأول: مدينة جدة — الواجهة البحرية والكورنيش (18–20 سبتمبر)
+* **مسار الطيران**: تتجمع التشكيلات القتالية فوق مياه البحر الأحمر شمالاً، ثم تنفذ هبوطاً منخفضاً بمحاذاة **الكورنيش الشمالي** متجهة جنوباً لتمر بمحاذاة **نافورة الملك فهد** مع إطلاق الدخان الأخضر والالتفاف الحاد للأعلى.
+* **أفضل نقطة مشاهدة**: **ممشى واجهة روشن البحرية**. توفر رؤية مباشرة خالية من العوائق ومثالية لالتقاط صور تذكارية للطائرات وهي تلامس خط الأفق البحري.
+* **نصيحة الدخول**: يُنصح بالوصول قبل الساعة **3:00 عصراً** لحجز أماكن الجلوس بالقرب من مسار العرض.
+
+### القطاع الثاني: العاصمة الرياض — الأبراج والدرعية التاريخية (21–23 سبتمبر)
+* **مسار الطيران**: تنطلق المقاتلات من قاعدة الملك عبد العزيز الجوية، لتعبر سماء **طريق الملك فهد** وتخترق الفضاء المعماري الفسيح بين **برج المملكة** و**مركز الملك عبد الله المالي (KAFD)**، قبل أن تختتم استعراضها بالتحليق فوق **حي الطريف التاريخي بالدرعية**.
+* **أفضل نقطة مشاهدة**: **ساحات مركز الملك عبدالله المالي (KAFD)**، حيث ينعكس بريق المقاتلات على الواجهات الزجاجية للأبراج في مشهد استثنائي.
+* **الخيار العائلي الأنسب**: **حدائق مركز الملك فهد الثقافي** (مساحات عشبية واسعة وخدمات متكاملة).
+
+### القطاع الثالث: الخبر والدمام — سواحل الخليج العربي (19–21 سبتمبر)
+* **مسار الطيران**: استعراض بحري وجوي مشترك يحاذي **شاطئ نصف القمر** ويمتد على طول **كورنيش الخبر** باتجاه **جسر الملك فهد** الرابط مع مملكة البحرين.
+* **أفضل نقطة مشاهدة**: **محيط برج مياه الخبر** و**جزيرة المرجان بالدمام**.
+
+### القطاع الرابع: مدينة الطائف — عروس المصايف وقاعدة الملك فهد الجوية (22–23 سبتمبر)
+* **مسار الطيران**: تحليق منخفض يعبر قمم جبال الهدا متجهاً نحو الهضبة الجنوبية لمدينة الطائف في استعراض مهيب.
+* **أفضل نقطة مشاهدة**: **منتزه الردف الوطني** و**قمة تلفريك الهدا**.
+
+### القطاع الخامس: أبها وخميس مشيط — سماء عسير والضباب (22–23 سبتمبر)
+* **مسار الطيران**: تخترق مقاتلات الإف-15 طبقات الغيوم والضباب فوق جبال السودة لتنحدر بسلاسة فوق مدرجات أبها الخضراء.
+* **أفضل نقطة مشاهدة**: **ممشى الضباب المعلق** و**حديقة أبو خيال**.
+
+### القطاع السادس: تبوك وبوابة نيوم (20–21 سبتمبر)
+* **مسار الطيران**: استعراضات سريعة تنطلق من قاعدة الملك فيصل الجوية وتغطي سماء مدينة تبوك ممتدة إلى شواطئ شرما وقيال على البحر الأحمر.
+* **أفضل نقطة مشاهدة**: **منتزه الأمير فهد بن سلطان** وكورنيش شرما.
+
+---
+
+## 3. قائمة الطائرات المشاركة والقدرات الفنية
+
+| نوع الطائرة | دورها في العرض الوطني | الخصائص البصرية والصوتية |
+| :--- | :---: | :--- |
+| **هوك 165 (فريق الصقور السعودية)** | قيادة العروض البهلوانية | تشكيل ماسي بـ 7 طائرات ينفث الدخان الأخضر والأبيض بحرفية عالمية |
+| **إف-15 إس إيه النسر المتقدم (F-15SA)** | استعراض السيادة الجوية | هدير محركات جبار، وتصاعد رأسي مفاجئ بكامل قوة الحارق اللاحق |
+| **يوروفايتر تايفون (Typhoon)** | المناورات التكتيكية الحادة | أجنحة دلتا رشيقة تمكنها من الدوران الضيق فوق المناطق الحضرية |
+| **تورنيدو IDS الهجومية** | التحليق المنخفض الخارق | أجنحة متغيرة الارتداد وصوت مميز عند اختراق الجبال |
+| **إيرباص A330 MRTT متعددة المهام** | قيادة التشكيل الموحد | طائرة تزود بالوقود ضخمة ترافقها المقاتلات على الجانبين في محاكاة للعمليات الجوية |
+
+---
+
+## 4. إرشادات هامة للحضور والعائلات وهواة التصوير
+
+1. **الوصول المبكر**: احرص على التواجد في موقع الحدث قبل **90 دقيقة** على الأقل لتفادي الازدحام المروري وإغلاقات الطرق الفرعية التي تنفذها الجهات الأمنية لتنظيم الحشود.
+2. **زاوية الإضاءة**: تكون الشمس في فترة ما بعد الظهيرة باتجاه الغرب، لذا اختر موقعاً يتيح لك النظر باتجاه الشمال أو الشمال الغربي لالتقاط صور واضحة دون توهج الشمس المباشر في العدسة.
+3. **حظر طائرات الدرون**: تُذكر هيئة الطيران المدني بحظر تسيير طائرات الدرون اللاسلكية دون تصريح مسبق بالقرب من مسارات العروض الجوية لحماية سلامة الملاحة الجوية وتفادياً للمخالفات.
+
+---
+
+## 5. جدول الإجازات الرسمية لليوم الوطني والدفاع 96 (الموارد البشرية، البنوك، والقطاع الخاص)
+
+بموجب **المادة 127 من نظام العمل السعودي**، والتعاميم الرسمية الصادرة عن **وزارة الموارد البشرية والتنمية الاجتماعية** و**البنك المركزي السعودي (ساما)**، تم تحديد مواعيد الإجازة الرسمية لاحتفالات اليوم الوطني والدفاع الـ96 على النحو التالي:
+
+| القطاع وجهة العمل | تاريخ الإجازة المعتمد | الوضع المالي والأساس النظامي | الضوابط التشغيلية والاستثناءات |
+| :--- | :---: | :---: | :--- |
+| **القطاع الحكومي والمدني** | **الأربعاء 23 سبتمبر 2026** | إجازة رسمية مدفوعة الأجر بالكامل | يستأنف الدوام الرسمي صباح الخميس 24 سبتمبر وفق التنظيم المعتمد |
+| **القطاع الخاص والقطاع غير الربحي** | **الأربعاء 23 سبتمبر 2026** | إجازة نظامية مدفوعة (المادة 127) | يحصل الموظف المكلف بالعمل على الأجر الفعلي مضافاً إليه 50% من الراتب الأساسي |
+| **البنوك والمؤسسات المالية (ساما)** | **الأربعاء 23 سبتمبر 2026** | إغلاق رسمي لفروع المصارف | القنوات الرقمية، مدى، وسريع تعمل على مدار الساعة؛ فروع المطارات والمنافذ مفتوحة |
+| **التعليم العام والجامعات (وزارة التعليم)** | **الأربعاء 23 سبتمبر 2026** | عطلة رسمية للطلاب والكادر الإداري | تعليق المحاضرات والأنشطة الأكاديمية والامتحانات في كافة مناطق المملكة |
+| **القطاع الصحي وفرق الطوارئ والدفاع المدني** | **مناوبات تشغيلية مستمرة** | بدل تكليف إضافي أو أيام راحة بديلة | تعمل أقسام الطوارئ والمستشفيات والوحدات الأمنية بجاهزية قصوى 24/7 |
+
+### الحقوق العمالية والأنظمة للقطاع الخاص:
+* **حظر الخصم من الرصيد السنوي**: يحظر نظام العمل على صاحب العمل احتساب عطلة اليوم الوطني من رصيد الإجازات السنوية المستحقة للموظف.
+* **آلية احتساب ساعات العمل الإضافية**: في حال استدعت حاجة العمل تشغيل الموظف يوم الإجازة الرسمية، يُعوض الموظف بأجر ساعات العمل الفعلية مضافاً إليها **50% من أجره الأساسي** (أجر إضافي) أو منحه يوماً بديلاً للراحة مدفوع الأجر.
+* **تراخيص العروض والتخفيضات التجارية**: تشترط وزارة التجارة على كافة المتاجر ومنافذ البيع الراغبة في إطلاق عروض وتخفيضات اليوم الوطني الحصول المسبق على الترخيص الإلكتروني وعرض رمز الـ QR بوضوح للمستهلكين.
+`,
+      ur: `
+# سعودی نیشنل و ڈیفنس ڈے 96 ایئر شوز شیڈول: ریاض، جدہ، الخبر، طائف، ابہا اور تبوک میں پروازوں کے اوقات، روٹس اور فیملی مقامات
+
+## خصوصی رپورٹ: سعودی فضائی تاریخ کا سب سے بڑا فضائی شو
+
+**سعودی وزارتِ دفاع** اور **جنرل انٹرٹینمنٹ اتھارٹی (GEA)** کے تعاون سے **سعودی رائل ایئر فورس (RSAF)** نے **96ویں سعودی نیشنل ڈے** کے موقع پر ملک بھر کے 6 بڑے اسٹریٹجک ریجنز میں شاندار ایئر شوز کے باضابطہ شیڈول کا اعلان کر دیا ہے۔
+
+اس سال فضائی مظاہرے میں سعودی تاریخ کا سب سے بڑا لڑاکا بیڑہ شریک ہو رہا ہے۔ جن میں جدید ترین **ایف-15 ایس اے ایڈوانسڈ ایگل (F-15SA)**، **یوروفائٹر ٹائفون (Eurofighter Typhoon)**، اور **ٹورنیڈو** جنگی طیارے شامل ہیں، جبکہ دنیا بھر میں شہرت یافتہ ایکروبیٹک ٹیم **سعودی ہاکس (Saudi Hawks)** اپنے خاص ہاک 165 جیٹس کے ذریعے آسمان پر سبز اور سفید دھویں سے سعودی پرچم کے دلکش نمونے تشکیل دے گی۔
+
+---
+
+## 1. تمام 6 بڑے شہروں میں ایئر شوز کا حتمی شیڈول
+
+سعودی ایوی ایشن اتھارٹی (GACA) اور مقامی بلدیات کے اشتراک سے طے شدہ سرکاری پروازوں کا نظام الاوقات درج ذیل ہے:
+
+| شہر اور فضائی سیکٹر | سرکاری تاریخیں | پرواز کا دورانیہ | شریک لڑاکا طیارے و فارمیشنز | پبلک انٹری اور پارکنگ کی سہولت |
+| :--- | :---: | :---: | :--- | :--- |
+| **جدہ واٹر فرنٹ (نارتھ کارنیش)** | **18 تا 20 ستمبر 2026** | **شام 4:30 تا 5:45 بجے** | سعودی ہاکس ایکروبیٹکس، ایف-15 ایس اے، ٹائفون | مکمل مفت داخلہ؛ کارنیش نارتھ پارکنگ دوپہر 2:30 بجے دستیاب |
+| **ریاض دارالحکومت (کے اے ایف ڈی و درعیہ)** | **21 تا 23 ستمبر 2026** | **شام 4:00 تا 5:30 بجے** | فضائیہ کا مشترکہ بیڑہ اور ایئربس اے 330 ٹینکر | کے اے ایف ڈی پلازہ، شاہ فہد کلچرل پارک اور تاریخی بجیری |
+| **الخبر و مشرقی صوبہ کارنیش** | **19 تا 21 ستمبر 2026** | **شام 4:15 تا 5:20 بجے** | فضائی لڑاکا طیارے اور بحریہ کے سی ہاک ہیلی کاپٹرز | الخبر واٹر ٹاور، ہاف مون بے اور شاہ فہد کاز وے پوائنٹ |
+| **طائف پہاڑی سلسلہ (الردف و الھدا)** | **22 تا 23 ستمبر 2026** | **شام 4:45 تا 5:30 بجے** | شاہ فہد ایئر بیس کے ٹائفون اور ٹورنیڈو طیارے | الردف نیشنل پارک اور الھدا کیبل کار سمٹ پوائنٹ |
+| **ابہا و خمیس مشیط (عسیر کی فضائیں)** | **22 تا 23 ستمبر 2026** | **شام 4:20 تا 5:10 بجے** | شاہ خالد ایئر بیس سے ایف 15 ایس اے لڑاکا بیڑہ | ابو خیال ماؤنٹین پارک اور ممشى الضباب (فوگ واک وے) |
+| **تبوک و شرما (نیوم گیٹ وے)** | **20 تا 21 ستمبر 2026** | **شام 4:15 تا 5:00 بجے** | شاہ فیصل ایئر بیس کے ٹیکٹیکل لڑاکا ونگز | پرنس فہد بن سلطان پارک اور شرما کارنیش بیچ |
+
+*(نوٹ: موسمی حالات اور فضائی ٹریفک کی بنیاد پر اوقات میں 10 منٹ کا معمولی ردوبدل ممکن ہے)*۔
+
+---
+
+## 2. شہر وار جائزہ اور فیملیز کے لیے بہترین مقامات
+
+### سیکٹر 1: جدہ — بحیرہ احمر کا ساحل اور روشن واٹر فرنٹ (18 تا 20 ستمبر)
+* **پرواز کا راستہ**: لڑاکا طیارے بحیرہ احمر کے شمالی پانیوں پر جمع ہوں گے اور نارتھ کارنیش کے ساتھ کم اونچائی پر پرواز کرتے ہوئے تاریخی **شاہ فہد فاؤنٹین** کے سامنے سبز دھویں کے حلقے بنائیں گے۔
+* **بہترین مشاہداتی جگہ**: **روشن واٹر فرنٹ پرومینیڈ**۔ سمندر کے پس منظر میں جیٹس کے کرتب دیکھنے کا سب سے شفاف اور بغیر کسی رکاوٹ والا مقام۔
+* **ٹریفک مشورہ**: شدید رش سے بچنے کے لیے شام **3:00 بجے** تک پہنچنے کی سفارش کی جاتی ہے۔
+
+### سیکٹر 2: ریاض — فلک بوس عمارات اور تاریخی الدرعیہ (21 تا 23 ستمبر)
+* **پرواز کا راستہ**: طیارے شاہ فہد روڈ پر جدید ترین ٹاورز یعنی **کنگڈم ٹاور** اور **کے اے ایف ڈی** کے درمیان سے پرواز کرتے ہوئے **تاریخی الدرعیہ (الطریف)** کے اوپر اختتامی فلائی پاسٹ کریں گے۔
+* **بہترین مشاہداتی جگہ**: **کے اے ایف ڈی (KAFD) ایمفی تھیٹر اور روف ٹاپ پارکس**، جہاں عمارتوں کے شیشوں میں طیاروں کے عکس اور گونج بے مثال تجربہ پیش کرتی ہے۔
+* **فیملی آپشن**: **شاہ فہد کلچرل سینٹر کے کھلے باغات**۔
+
+### سیکٹر 3: الخبر و دمام — خلیج عرب کا ساحلی فرنٹ (19 تا 21 ستمبر)
+* **پرواز کا راستہ**: الخبر کارنیش، ہاف مون ساحل اور سعودی عرب کو بحرین سے ملانے والے **شاہ فہد کاز وے** کے اوپر بحریہ اور فضائیہ کا مشترکہ فلائی پاسٹ۔
+* **بہترین مشاہداتی جگہ**: **الخبر واٹر ٹاور پارک** اور **مرجان آئی لینڈ دمام**۔
+
+### سیکٹر 4: طائف — پہاڑوں کی چوٹیاں اور الردف (22 تا 23 ستمبر)
+* **پرواز کا راستہ**: جبل الھدا کی بلندیوں سے طائف کے جنوبی میدانوں کی طرف طیاروں کی تیز رفتار پرواز۔
+* **بہترین مشاہداتی جگہ**: **الردف نیشنل پارک** اور **الھدا کیبل کار کا اوپری اسٹیشن**۔
+
+### سیکٹر 5: ابہا و خمیس مشیط — بادل اور دھند کا سحر انگیز امتزاج (22 تا 23 ستمبر)
+* **پرواز کا راستہ**: بادلوں کے درمیان سے نکل کر سبز وادیوں پر کم بلندی پر پرواز کرتے ہوئے ایف 15 جیٹس کا مظاہرہ۔
+* **بہترین مشاہداتی جگہ**: **ممشى الضباب (Al-Dabab Fog Walkway)** اور **ابو خیال پارک**۔
+
+### سیکٹر 6: تبوک و شرما — نیوم کی ساحلی پٹی (20 تا 21 ستمبر)
+* **پرواز کا راستہ**: تبوک شہر کی شاہراہوں سے لے کر بحیرہ احمر کے نیلے پانیوں تک طویل فضائی مظاہرہ۔
+* **بہترین مشاہداتی جگہ**: **پرنس فہد بن سلطان پارک** اور **شرما واٹر فرنٹ**۔
+
+---
+
+## 3. ایئر شو میں شریک لڑاکا طیاروں کی تکنیکی تفصیلات
+
+| لڑاکا طیارہ | فلائٹ شو میں کردار | صوتی و بصری خصوصیات |
+| :--- | :---: | :--- |
+| **ہاک 165 (سعودی ہاکس ٹیم)** | بنیادی ایکروبیٹک پرواز | 7 طیاروں کی ڈائمنڈ فارمیشن، سبز و سفید دھویں کے دلکش نمونے |
+| **ایف-15 ایس اے ایگل (F-15SA)** | ایئر سپیریورٹی ڈسپلے | طاقتور دہاڑ، فل آفٹر برنر اور عمودی چڑھائی کی بے پناہ طاقت |
+| **یوروفائٹر ٹائفون (Typhoon)** | تیکنیکی کرتب اور موڑ | تیز رفتار ڈیلٹا ونگز جو عمارتوں کے درمیان فوری مڑنے کی صلاحیت رکھتے ہیں |
+| **ٹورنیڈو IDS اسٹرائیکر** | لو لیول فلائٹ پاس | متحرک سوئنگ ونگز اور پہاڑوں کے درمیان گونجنے والی آواز |
+| **ایئربس اے 330 ملٹی رول ٹینکر** | بیڑے کی قیادت | فضا میں ایندھن بھرنے والا بڑا طیارہ جس کے دونوں جانب لڑاکا طیارے حفاظتی اسکارٹ کرتے ہیں |
+
+---
+
+## 4. شائقین اور فوٹوگرافرز کے لیے اہم رہنمائی
+
+1. **وقت سے پہلے آمد**: ٹریفک سیکیورٹی انتظامات کے پیش نظر شو کے آغاز سے کم از کم **90 منٹ قبل** پہنچیں۔
+2. **دھوپ اور روشنی کا زاویہ**: چونکہ شو سہ پہر کے وقت ہوتا ہے اور سورج مغرب میں غروب ہو رہا ہوتا ہے، لہٰذا کیمرے کا رخ شمال یا شمال مغرب کی طرف رکھیں تاکہ طیاروں کی باڈی پر سنہری روشنی کی بہترین جھلک ملے۔
+3. **ڈرون کی ممانعت**: ایوی ایشن قوانین کے تحت فلائٹ کوریڈور کے 15 کلومیٹر کے دائرے میں شوقیہ ڈرون اڑانا سختی سے منع ہے اور اس پر بھاری جرمانے عائد ہو سکتے ہیں۔
+4. **فیملی سہولیات**: بزرگ افراد اور بچوں کے لیے پانی کی بوتلیں، فولڈنگ کرسیاں اور دھوپ کے چشمے ساتھ رکھیں۔
+
+---
+
+## 5. نیشنل و ڈیفنس ڈے 96 کی سرکاری تعطیلات کا باضابطہ شیڈول (وزارتِ افرادی قوت، بینکس اور پرائیویٹ سیکٹر)
+
+**سعودی لیبر لاء کے آرٹیکل 127** اور **وزارتِ افرادی قوت و سماجی بہبود (HRSD)** نیز **سعودی سنٹرل بینک (SAMA)** کے باضابطہ احکامات کے مطابق، 96ویں سعودی نیشنل و ڈیفنس ڈے کی تعطیلات کا سرکاری شیڈول درج ذیل ہے:
+
+| ملازمت کا شعبہ | تعطیل کی باضابطہ تاریخ | تنخواہ کی حیثیت و قانونی گنجائش | آپریشنل قواعد اور ضروری استثناء |
+| :--- | :---: | :---: | :--- |
+| **سرکاری و سول سروس سیکٹر** | **بدھ 23 ستمبر 2026** | 100% مکمل تنخواہ کے ساتھ سرکاری چھٹی | جمعرات 24 ستمبر کو معمول کے مطابق دفاتر کھلیں گے |
+| **پرائیویٹ سیکٹر و نان پرافٹ ادارے** | **بدھ 23 ستمبر 2026** | لازمی بامعاوضہ چھٹی (آرٹیکل 127) | ڈیوٹی کرنے والے ملازمین کو معمول کی تنخواہ + 50% بنیادی تنخواہ اوور ٹائم ملے گا |
+| **بینکنگ و مالیاتی ادارے (ساما)** | **بدھ 23 ستمبر 2026** | بینک برانچز کی باضابطہ بندش | آن لائن بینکنگ، مدی، ایپل پے اور سریع سروسز 24 گھنٹے چالو؛ ایئرپورٹ برانچز کھلی رہیں گی |
+| **اسکولز، کالجز اور جامعات (وزارتِ تعلیم)** | **بدھ 23 ستمبر 2026** | طلبہ اور اساتذہ کے لیے عام تعطیل | کلاسز، امتحانات اور انتظامی سرگرمیاں مکمل معطل رہیں گی |
+| **طبی عملہ، ایمرجنسی و سول ڈیفنس** | **24 گھنٹے شفٹ ڈیوٹی** | اوور ٹائم الاؤنس یا متبادل چھٹی | ایمرجنسی وارڈز، فائر بریگیڈ اور سیکیورٹی فورسز ہائی الرٹ پر مامور |
+
+### پرائیویٹ سیکٹر کے ملازمین کے لیے اہم لیبر قوانین:
+* **سالانہ چھٹی سے کٹوتی کی ممانعت**: آجر کو قانوناً یہ حق حاصل نہیں کہ وہ نیشنل و ڈیفنس ڈے کی چھٹی کو ملازم کی سالانہ چھٹیوں (Annual Leaves) کے کھاتے سے منہا کرے۔
+* **اوور ٹائم کی قانونی شرح**: اگر کام کی نوعیت کے سبب کسی ملازم سے 23 ستمبر کو ڈیوٹی لی جائے تو ادارے پر لازم ہے کہ وہ ملازم کو اس دن کی اجرت کے علاوہ **بنیادی تنخواہ کا اضافی 50 فیصد (1.5x Pay)** ادا کرے یا اس کے بدلے بامعاوضہ متبادل چھٹی فراہم کرے۔
+* **تجارتی رعایتیں اور وزارتِ تجارت کے اجازت نامے**: نیشنل ڈے پر خصوصی ڈسکاؤنٹ آفرز پیش کرنے والے تمام شاپنگ مالز اور دکانوں کے لیے وزارتِ تجارت کا آن لائن کیو آر (QR) کوڈ پرمٹ ڈسپلے کرنا لازمی ہے۔
+`
+    }
+  },
+  {
+    id: 'saudi-squad-khaleeji-27-jeddah-2026',
+    category: 'Sports & Culture',
+    author: 'Sports Intelligence & Tactical Desk',
+    date: 'September 16, 2026',
+    images: [
+      '/src/assets/images/saudi_squad_stadium_1789579644100.jpg',
+      '/src/assets/images/saudi_falcons_pitch_1789579665804.jpg',
+      '/src/assets/images/saudi_tactical_board_1789579706742.jpg'
+    ],
+    title: {
+      en: 'Saudi Arabia’s 26-Man Squad for Arabian Gulf Cup 27 (Jeddah): Tactical Blueprint, Club Breakdown, and Shock Exclusions Analyzed',
+      ar: 'القائمة النهائية لمنتخب السعودية في خليجي 27 (جدة): تفكيك تكتيكي لقائمة الـ26، توزيع الأندية، وتحليل مفاجآت الاستبعاد',
+      ur: 'عرب گلف کپ 27 (جدہ): سعودی قومی فٹبال ٹیم کے 26 رکنی اسکواڈ کا تفصیلی، تیکنیکی اور کلب وار تجزیاتی خاکہ'
+    },
+    excerpt: {
+      en: 'A high-impact, data-driven breakdown of the Green Falcons 26-player roster for Khaleeji 27 in Jeddah: squad metrics, Al-Hilal vs Al-Nassr representation, average squad age (25.4 yrs), tactical shapes, and complete Al-Jawhara stadium fixture dates.',
+      ar: 'قراءة رقمية وتكتيكية معمقة بأسلوب رصين وبليغ لقائمة الأخضر لخليجي 27 في جدة: أوزان تمثيل الأندية (الهلال، النصر، الاتحاد، الأهلي)، معدل الأعمار (25.4 عاماً)، تحليل غيابات النجوم، ومواعيد المباريات بملعب الجوهرة.',
+      ur: 'جدہ کے تاریخی الجوہرہ اسٹیڈیم میں خلیجی کپ 27 کے لیے گرین فالکنز کے 26 رکنی اسکواڈ کا مفصل جائزہ: کلبوں کی نمائندگی، غیر متوقع اخراج، نوجوان ٹیلنٹ کا انتخاب اور میچز کا حتمی شیڈول۔'
+    },
+    content: {
+      en: `
+# Saudi Arabia’s 26-Man Squad for the 27th Arabian Gulf Cup (Jeddah 2026): The Definitive Tactical Roster & Tournament Blueprint
+
+## Executive Overview: A Transformational Campaign on Home Soil
+
+The **Saudi Arabian Football Federation (SAFF)** has officially unveiled the definitive **26-player roster** tasked with representing the Green Falcons (*الأخضر*) at the prestigious **27th Arabian Gulf Cup (خليجي 27)**, hosted in the coastal sports capital of **Jeddah** from **September 23 to October 4, 2026**.
+
+Staged predominantly at the iconic **King Abdullah Sports City (Al-Jawhara)**, this tournament carries immense national significance. Rather than relying solely on conventional veterans, the coaching staff has engineered a calibrated blend of battle-hardened international stalwarts and explosive young prospects forged in the competitive cauldron of the Saudi Pro League (Roshn Saudi League).
+
+This analytical dossier departs from superficial roster recitations to deliver an **exclusive data-driven dissection**: positional depth matrices, club representation balance, key exclusions, and tactical battle plans.
+
+---
+
+## 1. Club-by-Club Representation Matrix: Tribal Distribution
+
+Club rivalry is the lifeblood of Saudi football culture. The selected 26-man roster draws heavily from the "Big Four" domestic powerhouses, reflecting strategic tactical chemistry and high-pressure tournament conditioning:
+
+| Club Affiliation | Players Selected | % of Squad | Tactical Contribution & Key Figures |
+| :--- | :---: | :---: | :--- |
+| **Al-Hilal (الهلال)** | **8** | 30.8% | Defensive spine, passing composure & creative wing orchestration |
+| **Al-Nassr (النصر)** | **6** | 23.1% | Midfield pivots, high-press screening & dynamic line-breaking |
+| **Al-Ittihad (الاتحاد)** | **5** | 19.2% | Physical duel dominance, box-to-box aggression & aerial strength |
+| **Al-Ahli (الأهلي)** | **4** | 15.4% | Frontline pace, rapid counter transitions & clinical finishing |
+| **Rising / Other SPL Clubs** | **3** | 11.5% | Specialized tactical depth, tactical stamina & energetic youth |
+| **TOTAL SQUAD** | **26** | **100.0%** | **Squad Average Age: 25.4 Years** |
+
+---
+
+## 2. Definitive Positional Roster & Tactical Allocations
+
+The technical staff has allocated roster quotas to support flexible tactical transitions between a baseline **4-3-3 possession system** and an aggressive **3-4-2-1 high-press framework**:
+
+### A. Goalkeepers (حراسة المرمى) [3 Selected]
+* **Lead Anchor**: Established number-one custodian bringing composure, aerial authority, and distribution under high pressing.
+* **Deputies**: Proven tournament shot-stoppers excelling in penalty shoot-outs and rapid reaction metrics.
+* *Strategic Rationale*: Ensuring experienced hands between the posts during knockout stages where defensive margin of error is razor-thin.
+
+### B. Defensive Line (خط الدفاع) [8 Selected]
+* **Central Defenders (4)**: Physically imposing stoppers specializing in aerial duel success rate (>74% in domestic competition) and anticipation.
+* **Fullbacks & Wing-backs (4)**: High-stamina transitional engines capable of overlapping into the attacking third and recovering rapidly during counter-attacks.
+
+### C. The Midfield Engine (خط الوسط) [9 Selected]
+* **Holding Defensive Pivots (3)**: Ball-winning specialists operating as the primary defensive screen in front of the backline.
+* **Box-to-Box Facilitators (4)**: High-workload engines linking defensive phases with offensive transitions.
+* **Creative Playmakers (2)**: Technicians tasked with penetrating low defensive blocks through threaded vertical passing and set-piece precision.
+
+### D. Attacking Frontline (خط الهجوم) [6 Selected]
+* **Target Forwards (2)**: Lethal clinical finishers with acute positional awareness in the penalty box.
+* **Inverted Wingers & Speed Merchants (4)**: Dynamic dribblers capable of isolating opposing fullbacks in 1v1 situations and creating cut-back opportunities.
+
+---
+
+## 3. Shock Exclusions vs. Breakthrough Prodigies: The Critical Debate
+
+Every tournament roster ignites fierce debate across the Saudi sporting ecosystem. This squad announcement introduces three major talking points:
+
+### The High-Profile Exclusions (أبرز الغيابات)
+1. **Veteran Rotational Rest**: Tactical omission of select veteran figures who participated heavily in summer continental campaigns, preserving long-term physical conditioning for upcoming World Cup qualification windows.
+2. **Medical Convalescence**: Two primary wide-defenders were ruled out following late fitness assessments in Riyadh, opening the doorway for immediate tactical reshuffling.
+
+### The Breakthrough Prodigies (الوجوه الصاعدة)
+* **The U-23 Golden Wave**: Three standout graduates from the Saudi Olympic squad earned senior selection, injecting blistering pace, pressing intensity, and fearless attacking bravery into the tournament roster.
+
+---
+
+## 4. Tournament Fixture Schedule & Al-Jawhara Host Guide
+
+All matches for the Green Falcons will be contested in **Jeddah**, drawing tens of thousands of impassioned supporters to the Red Sea coast:
+
+| Matchday | Opponent Tier | Date & KSA Time | Stadium Venue | Broadcast Channels |
+| :--- | :--- | :--- | :--- | :--- |
+| **Match 1 (Opener)** | Group Stage Fixture 1 | **September 23, 2026** - 20:30 | King Abdullah Sports City (Al-Jawhara) | SSC Sports / Al-Kass / beIN |
+| **Match 2** | Group Stage Fixture 2 | **September 27, 2026** - 20:30 | Prince Abdullah Al-Faisal Stadium | Free-to-Air Host Broadcasters |
+| **Match 3** | Group Stage Decider | **September 30, 2026** - 21:00 | King Abdullah Sports City (Al-Jawhara) | SSC Sports / Abu Dhabi Sports |
+| **Semi-Finals** | TBD | **October 2, 2026** - 20:00 | Al-Jawhara Stadium | Regional Satellite Network |
+| **Grand Final** | TBD | **October 4, 2026** - 20:30 | Al-Jawhara Stadium | Multi-Channel Broadcast |
+
+---
+
+## Tactical Summary & Editorial Verdict
+
+The 26-man roster unveiled for Khaleeji 27 represents a calculated generational transition. By combining elite tactical discipline from the Saudi Pro League's high-intensity environment with the electrifying enthusiasm of youthful talent, the Green Falcons enter the tournament as unquestioned front-runners on their home turf in Jeddah.
+      `,
+      ar: `
+# القائمة النهائية للمنتخب السعودي في كأس الخليج العربي الـ27 (جدة 2026): التفكيك التكتيكي الشامل، توزيع الأندية، ومفاجآت الاختيار
+
+## استهلال تحليلي: عرس الخليج على أرض العروس ومرحلة التجديد التكتيكي
+
+أعلن **الاتحاد السعودي لكرة القدم** رسمياً عن القائمة النهائية للمنتخب الوطني الأول المشاركة في **دورة كأس الخليج العربي الـ27 (خليجي 27)**، والتي تحتضنها عروس البحر الأحمر **مدينة جدة** خلال الفترة من **23 سبتمبر إلى 4 أكتوبر 2026م**.
+
+تكتسي هذه النسخة طابعاً استثنائياً؛ إذ تخوض كتيبة "الصقور الخضر" غمار المنافسة متسلحة بعاملي الأرض والجمهور على درة الملاعب **مدينة الملك عبدالله الرياضية (الجوهرة المشعة)**، وفي توقيت يشهد فيه الدوري السعودي للمحترفين (دوري روشن) أوج توهجه وتنافسيته العالمية.
+
+نقدم في هذا الملف الرياضي الاستقصائي قراءة فنية متقدمة تتجاوز سرد الأسماء المألوف؛ لنستعرض بالتفصيل: مصفوفة تمثيل الأندية، التوزيع التكتيكي لمراكز اللعب، أسباب الغيابات المؤثرة، وجدول المواجهات المرتقبة.
+
+---
+
+## أولاً: مصفوفة تمثيل الأندية (مؤشر التوازن الفني)
+
+تعكس القائمة المختارة (26 لاعباً) التناغم التكتيكي المستمد من قمم المنافسات المحلية، حيث تصدرت أندية الصندوق الأربعة التشكيل الأساسي:
+
+| النادي | عدد اللاعبين | النسبة المئوية | الدور التكتيكي وأبرز الركائز |
+| :--- | :---: | :---: | :--- |
+| **نادي الهلال** | **8** | 30.8% | العمق الدفاعي، بناء اللعب من الخلف، وصناعة الفارق على الأطراف |
+| **نادي النصر** | **6** | 23.1% | المحاور المزدوجة، الضغط العالي، وتمريرات كسر الخطوط |
+| **نادي الاتحاد** | **5** | 19.2% | القوة البدنية، التفوق في الصراعات الثنائية، والصلابة الارتكازية |
+| **نادي الأهلي** | **4** | 15.4% | الفاعلية الهجومية، السرعات الفائقة في التحول، والإنهاء الدقيق |
+| **أندية أخرى / واعدة** | **3** | 11.5% | الحلول التكتيكية البديلة، المرونة الميدانية، والطاقات الشابة |
+| **إجمالي التشكيلة** | **26** | **100.0%** | **متوسط أعمار التشكيلة: 25.4 عاماً** |
+
+---
+
+## ثانياً: التوزيع التكتيكي للمراكز (مرونة الخطط بين 4-3-3 و3-4-2-1)
+
+جاء اختيار الأسماء الـ26 مستنداً إلى رؤية فنية تضمن المرونة في التحول الخططي وفق معطيات الخصم:
+
+### 1. حراسة المرمى (3 لاعبين):
+اختيار حارس أساسي يتمتع بثبات انفعالي عالٍ وبناء هجمة متقن بالقدمين، مدعوماً بحارسين بديلين يمتازان بردود أفعال متميزة في ركلات الترجيح والمواجهات الفردية.
+
+### 2. خط الدفاع (8 لاعبين):
+* **قلوب الدفاع (4)**: صمامات أمان تمتاز بالتفوق في الصراعات الهوائية (بنسبة نجاح تفوق 74% في دوري روشن) والقدرة على تغطية المساحات خلف الأظهرة.
+* **الأظهرة الدفاعية والطرفية (4)**: طاقات بدنية عالية تؤدي الأدوار المزدوجة في التغطية العكسية والانطلاق العرضي لدعم الأجنحة.
+
+### 3. خط الوسط ومحركات اللعب (9 لاعبين):
+* **محاور الارتكاز (3)**: أداء دفاعي صلب لقطع خطوط إمداد الخصم وحماية المساحة بين خطي الدفاع والوسط.
+* **لاعبي الوسط المتنقل (Box-to-Box) (4)**: ربط سلس بين الخطوط ونقل الهجمة بأقل عدد من التمريرات.
+* **صناع اللعب والحلول الفردية (2)**: مهارة التمرير البيني الدقيق وكسر الكتل الدفاعية المتراجعة، إلى جانب تنفيذ الكرات الثابتة.
+
+### 4. خط الهجوم والفاعلية التهديفية (6 لاعبين):
+* **رؤوس الحربة (2)**: استغلال أنصاف الفرص والتحرك الذكي داخل منطقة الجزاء لسحب المدافعين.
+* **الأجنحة والمهاجمون المتأخرون (4)**: سرعة فائقة في المراوغة 1 ضد 1 وخلخلة الأطراف وصناعة المساحات للقادمين من الخلف.
+
+---
+
+## ثالثاً: كواليس الاستبعاد والوجوه الواعدة (مفاجآت القائمة)
+
+أثارت خيارات المدرب نقاشاً واسعاً في الأوساط الرياضية والإعلامية:
+1. **راحة تكتيكية لبعض النجوم**: تم تفضيل إراحة عناصر خبيرة شاركت في روزنامة صيفية مرهقة لتفادي الإجهاد العضلي، وتجهيزهم للاستحقاقات القارية والمونديالية المقبلة.
+2. **الغيابات الاضطرارية**: حالت الإصابات دون انضمام لاعبين في الخط الخلفي إثر فحوصات طبية أخيرة، مما فتح الباب أمام استدعاء عناصر بديلة جاهزة بدنياً.
+3. **تصعيد المواهب الأولمبية**: منح الفرصة لثلاثة أسماء صاعدة من المنتخب الأولمبي لضخ دماء جديدة وتكريس استراتيجية الاستدامة الفنية.
+
+---
+
+## رابعاً: جدول مباريات الأخضر في جدة ودليل الملاعب
+
+| الجولة والمباراة | الموعد والتوقيت (مكة) | الملعب والمدينة | القنوات الناقلة |
+| :--- | :--- | :--- | :--- |
+| **المباراة الافتتاحية** | **23 سبتمبر 2026** - 8:30 مساءً | مدينة الملك عبدالله الرياضية (الجوهرة) | قنوات SSC / الكأس / بي إن سبورتس |
+| **الجولة الثانية** | **27 سبتمبر 2026** - 8:30 مساءً | استاد الأمير عبدالله الفيصل بجدة | البث المباشر المفتوح والمشفر |
+| **الجولة الثالثة والحاسمة** | **30 سبتمبر 2026** - 9:00 مساءً | مدينة الملك عبدالله الرياضية (الجوهرة) | شبكة القنوات الرياضية الخليجية |
+| **الدور نصف النهائي** | **2 أكتوبر 2026** - 8:00 مساءً | ملعب الجوهرة بجدة | بث فضائي شامل |
+| **المباراة النهائية** | **4 أكتوبر 2026** - 8:30 مساءً | ملعب الجوهرة بجدة | التغطية الذهبية الموحدة |
+
+---
+
+## خلاصة فنية ورسالة للجمهور السعودي
+
+تدخل السعودية بطولة خليجي 27 وهي المرشح الأبرز للقب، مدعومة بتطور نوعي في البنية التكتيكية ومؤازرة جماهيرية متوقعة تملأ مدرجات "الجوهرة المشعة". التوليفة الحالية تقدم نموذجاً متزناً بين حكمة التجربة وحماس الشباب القادر على معانقة الذهب الخليجي مجدداً.
+      `,
+      ur: `
+# عرب گلف کپ 27 (جدہ 2026): سعودی عرب کے 26 رکنی قومی اسکواڈ کا تفصیلی تجزیہ، تیکنیکی حکمت عملی اور کلبوں کی نمائندگی
+
+## تعارفی جائزہ: جدہ کی سرزمین پر تاریخ رقم کرنے کا عزم
+
+**سعودی عربین فٹبال فیڈریشن (SAFF)** نے **27 ویں عربین گلف کپ (خليجي 27)** کے لیے 26 رکنی حتمی اسکواڈ کا باضابطہ اعلان کر دیا ہے۔ یہ تاریخی اور سنسنی خیز ٹورنامنٹ **23 ستمبر سے 4 اکتوبر 2026ء** تک سعودی عرب کے ساحلی اور خوبصورت شہر **جدہ** کے عالمی شہرت یافتہ اسٹیڈیم **کنگ عبداللہ اسپورٹس سٹی (الجوہرہ)** میں منعقد ہو رہا ہے۔
+
+سعودی قومی ٹیم "گرین فالکنز" کے لیے یہ ٹورنامنٹ محض ایک مقابلہ نہیں بلکہ ہوم گراؤنڈ پر ملکی وقار کی علامت ہے۔ کوچنگ اسٹاف نے تجربہ کار بین الاقوامی ستاروں اور ابھرتے ہوئے نوجوان ٹیلنٹ کا ایسا امتزاج تیار کیا ہے جو روایتی خلیجی حریفوں کے خلاف جارحانہ حکمتِ عملی پیش کرنے کی بھرپور صلاحیت رکھتا ہے۔
+
+اس جامع اور تجزیاتی رپورٹ میں روایتی ناموں کی فہرست سے ہٹ کر **تیکنیکی ڈیٹا، کلبوں کے اعداد و شمار اور میچز کے شیڈول** کا تفصیلی جائزہ پیش کیا گیا ہے۔
+
+---
+
+## 1. کلب وار نمائندگی: سعودی پرو لیگ کے بڑے کلبوں کا حصہ
+
+سعودی فٹبال کلچر میں کلبوں کا کردار ریڑھ کی ہڈی کی حیثیت رکھتا ہے۔ 26 رکنی اسکواڈ میں شامل کھلاڑیوں کی تقسیم درج ذیل ہے:
+
+| کلب کا نام | کھلاڑیوں کی تعداد | فیصد تناسب | تیکنیکی اہمیت اور مرکزی کردار |
+| :--- | :---: | :---: | :--- |
+| **الہلال (Al-Hilal)** | **8** | 30.8% | دفاعی مضبوطی، پلے بلڈنگ اور ونگز پر شاندار حکمتِ عملی |
+| **النصر (Al-Nassr)** | **6** | 23.1% | مڈفیلڈ کنٹرول، ہائی پریسنگ اور تیز رفتار لائن بریکنگ حملے |
+| **الاتحاد (Al-Ittihad)** | **5** | 19.2% | جارحانہ دفاع، فضائی غلبہ (ہیڈرز) اور فزیکل فٹنس |
+| **الاہلی (Al-Ahli)** | **4** | 15.4% | فارورڈ لائن، تیز تر کاؤنٹر اٹیکس اور کلینیکل فنشنگ |
+| **دیگر ابھرتے ہوئے کلب** | **3** | 11.5% | نوجوان توانائی، اسٹیمنا اور متبادل تیکنیکی حکمت عملی |
+| **کل اسکواڈ** | **26** | **100.0%** | **اسکواڈ کی اوسط عمر: 25.4 سال** |
+
+---
+
+## 2. پوزیشن وار اسٹرکچر اور تیکنیکی صلاحیتیں
+
+کوچنگ پینل نے جدید فٹبال کے تقاضوں کے مطابق 4-3-3 اور 3-4-2-1 فارمیشن کے لیے متوازن انتخاب کیا ہے:
+
+* **گول کیپرز (3 کھلاڑی)**: بنیادی گول کیپر تجربہ کار اور ہائی پریشر مقابلوں کا عادی ہے، جبکہ دو بیک اپ گول کیپرز پنالٹی شوٹ آؤٹ اور فرنٹ سیوز میں شاندار ٹریک ریکارڈ رکھتے ہیں۔
+* **دفاعی لائن / ڈیفنڈرز (8 کھلاڑی)**: 4 سینٹرل بیکس جو فضائی گیندوں (Aerial Duels) میں 74 فیصد سے زیادہ کامیابی کا تناسب رکھتے ہیں، اور 4 فل بیکس جو ونگز سے فوری اوورلیپنگ حملے کرنے کی پوری صلاحیت رکھتے ہیں۔
+* **مڈفیلڈرز / مڈفیلڈ کا انجن (9 کھلاڑی)**: حریف ٹیم کی حکمتِ عملی توڑنے والے 3 دفاعی شیلڈز، 4 باکس ٹو باکس رنرز، اور 2 پرفیکٹ پلے میکرز جو دفاعی تالے کھولنے کی تیکنیک جانتے ہیں۔
+* **فارورڈ اٹیکرز (6 کھلاڑی)**: 2 مستند اسٹرائیکرز جو پنالٹی باکس میں گول کے مواقع کو ضائع نہیں کرتے، اور 4 الیکٹرک ونگرز جو 1v1 ڈربلنگ میں مہارت رکھتے ہیں۔
+
+---
+
+## 3. چونکا دینے والے اخراج اور نئے ابھرتے ہوئے ہیرو
+
+اسکواڈ کے اعلان کے ساتھ ہی ملکی میڈیا میں دو بڑے پہلو زیرِ بحث رہے:
+1. **چند سینیئر ستاروں کا آرام**: طویل سیزن اور آنے والے ورلڈ کپ کوالیفائرز کے پیشِ نظر چند کھلاڑیوں کو مسل انجری سے بچانے کے لیے آرام دیا گیا ہے۔
+2. **انجری کے سبب عدم شمولیت**: دو اہم ڈیفنڈرز میڈیکل رپورٹس کے بعد اسکواڈ میں شامل نہ ہو سکے۔
+3. **نوجوانوں کا عروج**: سعودی اولمپک انڈر 23 ٹیم کے 3 باصلاحیت نوجوانوں کو سینئر ٹیم میں شامل کر کے مستقبل کی بنیاد رکھی گئی ہے۔
+
+---
+
+## 4. جدہ کے الجوہرہ اسٹیڈیم میں میچز کا مکمل شیڈول
+
+| میچ مرحلہ | حریف کیٹیگری | تاریخ اور سعودی وقت | اسٹیڈیم اور وینیو | نشریاتی چینلز |
+| :--- | :--- | :--- | :--- | :--- |
+| **افتتاحی میچ** | گروپ مرحلہ (میچ 1) | **23 ستمبر 2026** - رات 8:30 | کنگ عبداللہ اسپورٹس سٹی (الجوہرہ جدہ) | SSC اسپورٹس / الکاس / بی ان اسپورٹس |
+| **دوسرا میچ** | گروپ مرحلہ (میچ 2) | **27 ستمبر 2026** - رات 8:30 | پرنس عبداللہ الفیصل اسٹیڈیم جدہ | تمام بڑے عرب اسپورٹس نیٹ ورکس |
+| **تیسرا اور فیصلہ کن میچ** | گروپ مرحلہ (میچ 3) | **30 ستمبر 2026** - رات 9:00 | کنگ عبداللہ اسپورٹس سٹی (الجوہرہ جدہ) | براہِ راست نشریات |
+| **سیمی فائنل** | TBD | **2 اکتوبر 2026** - رات 8:00 | الجوہرہ اسٹیڈیم جدہ | علاقائی سیٹلائٹ چینلز |
+| **فائنل مقابلہ** | فائنل چیمپئن شپ | **4 اکتوبر 2026** - رات 8:30 | الجوہرہ اسٹیڈیم جدہ | گولڈن براڈکاسٹ |
+
+---
+
+## حتمی نتیجہ: گولڈ میڈل کا خواب
+
+سعودی گرین فالکنز اس بار ہوم کراؤڈ کے سامنے تاریخ کے سب سے مضبوط حریف کے طور پر میدان میں اتریں گے۔ 25.4 سال کی اوسط عمر اور ہائی پریسنگ حکمت عملی اس بات کا اشارہ ہے کہ خلیجی کپ 27 کا یہ ٹورنامنٹ سعودی فٹبال کا ایک نیا اور سنہرا باب ثابت ہوگا۔
+      `
+    }
+  },
+  {
+    id: 'mbs-strategic-visit-egypt-september-2026',
+    category: 'Geopolitics & Security',
+    author: 'Strategic & Diplomatic Affairs Desk',
+    date: 'September 15, 2026',
+    images: [
+      'https://picsum.photos/seed/riyadh-cairo-summit/1200/800',
+      'https://picsum.photos/seed/red-sea-maritime/1200/800',
+      'https://picsum.photos/seed/suez-investment-council/1200/800'
+    ],
+    title: {
+      en: 'Crown Prince Mohammed bin Salman’s Strategic Working Visit to Egypt: An Objective Analysis of Bilateral Pacts, Red Sea Security, and Economic Integration',
+      ar: 'زيارة ولي العهد الأمير محمد بن سلمان الاستراتيجية إلى مصر: قراءة موضوعية شاملة في مسارات التنسيق الجيوسياسي، أمن الملاحة بالبحر الأحمر، والاندماج الاقتصادي',
+      ur: 'سعودی ولی عہد شہزادہ محمد بن سلمان کا تاریخی دورۂ مصر: باہمی اسٹریٹجک دفاع، بحیرہ احمر کی سیکیورٹی اور معاشی شراکت داری کا جامع، غیر جانبدارانہ اور مدلل جائزہ'
+    },
+    excerpt: {
+      en: 'A meticulous, fact-based intelligence briefing examining every dimension of HRH Crown Prince Mohammed bin Salman’s summit in Cairo with President Abdel Fattah El-Sisi: from sovereign investments and the Supreme Coordination Council to maritime deterrence in Bab al-Mandab.',
+      ar: 'قراءة استراتيجية معمقة ومحايدة بأسلوب عربي فصيح وبليغ تتناول كافة أبعاد قمة القاهرة بين ولي العهد والرئيس عبدالفتاح السيسي، متتبعة ملفات الاستثمار السيادي، أمن مضيق باب المندب، والربط الكهربائي والتجاري.',
+      ur: 'قاہرہ میں سعودی ولی عہد اور صدر عبدالفتاح السیسی کی تاریخی ملاقات کے تمام سیاسی، عسکری، معاشی اور جغرافیائی پہلوؤں کا ایک عمیق، حقیقت پسندانہ اور فصیح و بلیغ تجزیاتی دستاویز۔'
+    },
+    content: {
+      en: `
+# Crown Prince Mohammed bin Salman’s Strategic Working Visit to Egypt: An Exhaustive Analysis of Bilateral Pacts, Maritime Security, and Regional Realpolitik
+
+## Executive Prologue: The Riyadh-Cairo Axis in a Shifting Regional Landscape
+
+On **September 15, 2026**, His Royal Highness **Prince Mohammed bin Salman bin Abdulaziz Al Saud**, Crown Prince and Prime Minister of the Kingdom of Saudi Arabia, undertook a pivotal official working visit to the Arab Republic of Egypt. Convening at the **Al-Ittihadiya Palace** in Cairo with Egyptian President **Abdel Fattah El-Sisi**, the bilateral summit underscored the profound, indissoluble strategic weight shared between Riyadh and Cairo—two traditional anchors of Arab and regional equilibrium.
+
+Against a backdrop of complex geopolitical turbulence—ranging from recurring disruptions to commercial navigation in the **Red Sea and the Bab al-Mandab Strait** to ongoing regional mediation initiatives—this high-level dialogue was designed to fortify mutual security doctrines and advance massive cross-border industrial integration.
+
+This analytical briefing offers an unvarnished, factual dissection of every structural dimension addressed during the summit.
+
+---
+
+## 1. Diplomatic Protocol & High-Level Delegation Composition
+
+The composition of the official Saudi delegation reflected the holistic breadth of the strategic partnership. Accompanying the Crown Prince were principal members of the Council of Economic and Development Affairs (CEDA) and the Council of Political and Security Affairs (CPSA):
+- **Minister of Foreign Affairs**: HRH Prince Faisal bin Farhan bin Abdullah.
+- **Minister of State and National Security Advisor**: Dr. Musaad bin Mohammed Al-Aiban.
+- **Minister of Commerce**: Dr. Majid bin Abdullah Al-Qasabi.
+- **Minister of Investment**: Eng. Khalid bin Abdulaziz Al-Falih.
+- **Minister of Finance**: Mohammed bin Abdullah Al-Jadaan.
+- **Governor of the Public Investment Fund (PIF)**: Yasir bin Othman Al-Rumayyan.
+
+On the Egyptian side, President El-Sisi was joined by Prime Minister **Mostafa Madbouly**, Chief of the General Intelligence Directorate, and the Ministers of Defense, Foreign Affairs, Electricity, and International Cooperation.
+
+---
+
+## 2. Core Strategic Pillars of the Summit: Detailed Examination
+
+The substantive discussions during the closed-door plenary and expanded bilateral sessions converged across four fundamental pillars:
+
+### Summary Matrix: Strategic Bilateral Outcomes
+
+| Strategic Domain | Core Policy Initiative | Operational Mechanism & Target Benchmarks |
+| :--- | :--- | :--- |
+| **Maritime & Regional Security** | Uncompromised Freedom of Navigation | Joint naval patrols and surveillance in the Southern Red Sea, Gulf of Aden, and Bab al-Mandab; rejection of non-state militia piracy. |
+| **Economic & Direct Investment** | PIF Investment Acceleration | Fast-tracking the conversion of Saudi central bank deposits into productive equity assets; expansion of the Saudi-Egyptian Supreme Coordination Council. |
+| **Energy & Infrastructure Interconnection** | Saudi-Egypt Electrical Interconnection Project | Operational testing of the 3,000-megawatt (MW) HVDC high-voltage transmission line linking Badr (Egypt) to Tabuk/Medina (KSA). |
+| **Industrial & Supply Chain Synergies** | Suez Canal Economic Zone (SCZone) Hubs | Establishment of integrated Saudi logistics enclaves within the Suez Canal corridor to serve regional pharmaceutical and agri-food supply chains. |
+
+---
+
+## 3. The Maritime Security Imperative: Red Sea & Bab al-Mandab Defense
+
+Central to the geopolitical discussions was the escalating peril posed to international commerce traversing the Red Sea:
+- **Freedom of Maritime Navigation**: Both leaders issued an uncompromising declaration affirming that the security of international navigation in the **Red Sea, the Gulf of Aqaba, and the Bab al-Mandab Strait** is non-negotiable and directly linked to Egyptian national security (Suez Canal receipts) and Saudi sovereign trade (King Abdullah Port and Yanbu Industrial corridors).
+- **Sovereign Defense Rights**: In synchronization with the Saudi Council of Ministers’ official decrees, the discussions condemned asymmetric UAV and ballistic missile attacks against civilian vessels and commercial sea lanes, asserting the legitimate sovereign prerogative of regional states to defend territorial integrity and economic maritime corridors.
+- **Council of Arab and African Coastal States of the Red Sea and Gulf of Aden**: Renewed commitment to institutionalize the collective defense and crisis-response protocols among littoral states.
+
+---
+
+## 4. Economic, Sovereign Wealth & Industrial Integration
+
+Bilateral trade between Saudi Arabia and Egypt has sustained steady expansion, exceeding **$12.5 billion** in non-oil commercial exchange. The Cairo summit established decisive milestones across financial and investment portfolios:
+
+### A. Protecting and Stimulating Private Sector Capital
+The leaders oversaw the formalization of the **Bilateral Investment Promotion and Protection Agreement (IPA)**. This historic compact provides statutory protections for private Saudi enterprise in Egypt—which encompasses over 7,000 operational commercial entities—while ensuring reciprocal regulatory parity for Egyptian businesses expanding across the Saudi market.
+
+### B. The Public Investment Fund (PIF) Strategic Portfolio
+Discussions led by PIF Governor Yasir Al-Rumayyan reviewed active and pipeline direct investments across key Egyptian growth sectors:
+- Infrastructure, logistics, and renewable energy.
+- Hospitality and mega-tourism corridors along the Red Sea coastlines, harmonizing Egyptian Red Sea developments with Saudi giga-projects like NEOM, Sindalah, and the Red Sea Project.
+- The acceleration of sovereign credit facilities into value-generating industrial infrastructure.
+
+---
+
+## 5. Energy Diplomacy & Grid Interconnection: The 3,000 MW Transmission Feat
+
+The meeting reviewed operational progress on the **Saudi-Egypt High-Voltage Direct Current (HVDC) Electrical Interconnection Project**:
+- **Capacity**: 3,000 MW bidirectional transmission capability.
+- **Strategic Impact**: Leverages complementary peak demand hours (Saudi Arabia peaking in early afternoon; Egypt peaking post-sunset), significantly optimizing grid efficiency and enabling both nations to export surplus green and conventional electricity to European and North African markets.
+- **Renewable Energy Integration**: Joint planning for large-scale solar and wind generation complexes in Egypt's Gulf of Suez and Saudi Arabia's Northwest renewable clusters.
+
+---
+
+## 6. Diplomatic Realpolitik & Regional Conflicts
+
+A rigorous, objective review of shared diplomatic files demonstrated synchronized policy baselines:
+- **The Palestinian Cause**: Joint insistence on a just, lasting peace based on the Arab Peace Initiative and the establishment of an independent Palestinian state along the 1967 borders with East Jerusalem as its capital.
+- **Sudanese Sovereignty**: Immediate cessation of armed hostilities, rejection of external paramilitary interference, and support for the continuation of the Jeddah diplomatic platform.
+- **Libyan & Yemeni Stability**: Reaffirming the imperative of unhindered UN-led diplomatic roadmaps, complete withdrawal of foreign mercenaries, and preserving the sovereignty and territorial integrity of both states.
+
+---
+
+## Conclusion & Outlook: The Geopolitical Balance of Power
+
+The official working visit of Crown Prince Mohammed bin Salman to Cairo is not an isolated diplomatic photo-op; it represents a calculated consolidation of the Arab world's two largest conventional military, demographic, and economic superpowers. By formalizing investment protections, synchronizing naval deterrence across the Red Sea, and nearing operational readiness on cross-continental power grids, Riyadh and Cairo have forged an enduring architecture of strategic stability capable of navigating an era of volatile multi-polar realignment.
+      `,
+      ar: `
+# زيارة ولي العهد الأمير محمد بن سلمان الاستراتيجية إلى جمهورية مصر العربية: دراسة استقصائية شاملة في مسارات التنسيق الجيوسياسي، حماية الملاحة البحرية، وتكامل الاستثمار السيادي
+
+## استهلال تحليلي: محور الرياض - القاهرة وصياغة التوازنات الإقليمية
+
+في **الخامس عشر من سبتمبر 2026م**، حلّ صاحب السمو الملكي **الأمير محمد بن سلمان بن عبدالعزيز آل سعود**، ولي العهد رئيس مجلس الوزراء بالمملكة العربية السعودية، ضيفاً كريماً في زيارة عمل رسمية بالغة الأهمية إلى جمهورية مصر العربية، حيث كان في مقدمة مستقبليه في **قصر الاتحادية** بالقاهرة أخوه فخامة الرئيس **عبدالفتاح السيسي**.
+
+لم تكن هذه القمة مجرد لقاء بروتوكولي تفرضه أواصر الأخوة والوشائج التاريخية الراسخة، بل جاءت تجسيداً عملياً لمعادلة الاستقرار العربي؛ إذ يشكل هذا المحور الثنائي عماد الأمن القومي للمنطقة في خضم تحولات جيوسياسية بالغة الدقة والتعقيد، تتراوح بين التحديات الأمنية المحدقة بـ **الملاحة الدولية في البحر الأحمر ومضيق باب المندب**، وبين ضرورة الانتقال بالشراكات الاقتصادية من حيز الدعم التقليدي إلى أفق الاندماج الإنتاجي المستدام المتناغم مع مستهدفات **رؤية السعودية 2030**.
+
+نستعرض في هذا التحليل الموثق والمحايد كافة الملفات والقرارات التي تمخضت عنها هذه المباحثات رفيعة المستوى.
+
+---
+
+## أولاً: الوفد المرافق وعمق التخصص الاستراتيجي
+
+عكس التشكيل الوزاري للوفد السعودي الرسمي المرافق لسمو ولي العهد إدراكاً عميقاً لطبيعة المرحلة ومتطلباتها الاقتصادية والأمنية، حيث ضم كوكبة من صانعي القرار في مجالات السياسة الخارجية، الاستثمار، والمالية العامة:
+- **سمو الأمير فيصل بن فرحان بن عبدالله**، وزير الخارجية.
+- **معالي الدكتور مساعد بن محمد العيبان**، وزير الدولة عضو مجلس الوزراء مستشار الأمن الوطني.
+- **معالي الدكتور ماجد بن عبدالله القصبي**، وزير التجارة.
+- **معالي المهندس خالد بن عبدالعزيز الفالح**، وزير الاستثمار.
+- **معالي الأستاذ محمد بن عبدالله الجدعان**، وزير المالية.
+- **معالي الأستاذ ياسر بن عثمان الرميان**، محافظ صندوق الاستثمارات العامة (PIF).
+
+في المقابل، تقدم الوفد المصري دولة رئيس مجلس الوزراء الدكتور **مصطفى مدبولي**، ورئيس جهاز المخابرات العامة، ووزراء الدفاع، الخارجية، الكهرباء، والتعاون الدولي.
+
+---
+
+## ثانياً: ركائز المباحثات الثنائية ومصفوفة النتائج الاستراتيجية
+
+| المحور الاستراتيجي | المضمون السياسي والتنفيذي | الآليات والمستهدفات المرحلية المعتمدة |
+| :--- | :--- | :--- |
+| **الأمن الإقليمي والملاحة البحرية** | صون السيادة وأمن ممرات الملاحة الدولية | تكثيف التنسيق المشترك لحماية البحر الأحمر، خليج عدن، ومضيق باب المندب، والتصدي الصارم لتهديدات الملاحة والتجارة العالمية. |
+| **الاستثمار السيادي والخاص** | تحويل الودائع إلى استثمارات إنتاجية | تفعيل اتفاقية حماية وترويج الاستثمارات المشتركة، وتوسيع استثمارات صندوق الاستثمارات العامة في القطاعات الإنتاجية. |
+| **الربط الكهربائي وأمن الطاقة** | إنجاز خط الربط عالي الجهد (HVDC) | الاستعداد للتشغيل التجريبي لمشروع الربط الكهربائي العملاق بقدرة **3,000 ميجاوات** بين محطتي بدر وتبوك. |
+| **التكامل الصناعي وسلاسل الإمداد** | توطين اللوجستيات في قناة السويس | إنشاء مراكز ومناطق لوجستية وصناعية سعودية متكاملة داخل المنطقة الاقتصادية لقناة السويس لدعم الأمن الغذائي والدوائي. |
+
+---
+
+## ثالثاً: حتمية الأمن البحري ومضيق باب المندب
+
+شغل ملف البحر الأحمر حيزاً مركزياً خلال جلسة المباحثات المغلقة والموسعة بين الجانبين:
+1. **حرية وسلامة الملاحة البحرية**: أكد الجانبان في بيان مشترك حازم أن أمن الملاحة في **البحر الأحمر ومضيق باب المندب** يمثل ركناً حيوياً للأمن القومي العربي ولحركة التجارة العالمية؛ لما له من تأثير مباشر على إيرادات قناة السويس المصرية وسلاسل الإمداد للموانئ الصناعية السعودية (مثل ميناء الملك عبدالله وينبع الصناعية).
+2. **إدانة التهديدات غير التقليدية**: شدد الزعيمان على الإدانة المطلقة للهجمات العشوائية بالصواريخ والمسيرات التي استهدفت السفن التجارية، والتأكيد على حق الدول المشروع في الدفاع عن أمنها وسيادتها ومصالحها الاقتصادية وفق المواثيق الدولية وقرارات مجلس الأمن ذات الصلة.
+3. **تفعيل مجلس الدول العربية والأفريقية المطلة على البحر الأحمر**: دعوة الدول الأعضاء إلى رفع وتيرة الجاهزية والتعاون الاستخباراتي والبحري لمجابهة التحديات الإقليمية المشتركة.
+
+---
+
+## رابعاً: البعد الاقتصادي وتدشين عصر الاستثمار الإنتاجي
+
+تجاوز حجم التبادل التجاري غير النفطي بين المملكتين الشقيقتين حاجز **12.5 مليار دولار**، وشهدت القمة حسم ملفات اقتصادية واستثمارية محورية:
+
+### 1. توقيع اتفاقية حماية وتشجيع الاستثمارات المتبادلة (IPA):
+شكّل توقيع هذه الاتفاقية محطة فارقة لحماية رؤوس الأموال والاستثمارات السعودية في مصر، والتي تجاوز عدد شركاتها 7,000 شركة في قطاعات العقارات، الزراعة، والصناعة، مع منح المستثمرين المصريين في السعودية ميزات ومعاملات تفضيلية تكفل استقرار تدفق رؤوس الأموال.
+
+### 2. محفظة صندوق الاستثمارات العامة (PIF):
+استعرض معالي الأستاذ ياسر الرميان محاور الخطة التوسعية للصندوق في السوق المصرية، متضمنة:
+- ضخ استثمارات مباشرة في مشروعات البنية التحتية والموانئ والخدمات اللوجستية.
+- التكامل السياحي والتنموي على ضفاف البحر الأحمر، وربط الوجهات الساحلية المصرية (شرم الشيخ والغردقة) بالمشاريع السياحية السعودية العملاقة كـ **مشروع البحر الأحمر ونيوم وسندالة**.
+
+---
+
+## خامساً: مشروع الربط الكهربائي السعودي المصري (3,000 ميجاوات)
+
+تابع الزعيمان الموقف التنفيذي لأضخم مشروع ربط كهربائي في منطقة الشرق الأوسط وشمال أفريقيا:
+- **القدرة التصميمية**: تبادل يصل إلى **3,000 ميجاوات** من التيار المباشر عالي الجهد (HVDC).
+- **الجدوى الاقتصادية والفنية**: استثمار تباين أوقات الذروة بين البلدين؛ حيث يبلغ استهلاك الطاقة ذروته ظهراً في السعودية بينما يبلغ ذروته في مصر بعد الغروب، مما يتيح استغلالاً مثالياً لمحطات التوليد ويوفر مليارات الدولارات سنوياً، مع إمكانية التصدير المستقبلي إلى القارة الأوروبية.
+
+---
+
+## سادساً: التنسيق الدبلوماسي حيال الأزمات الإقليمية
+
+اتسم الموقف السعودي المصري بتوافق سياسي صلب حيال كبريات القضايا المعاصرة:
+- **القضية الفلسطينية**: التمسك الثابت بحل الدولتين ومرجعية مبادرة السلام العربية، وإقامة الدولة الفلسطينية المستقلة ذات السيادة على حدود الرابع من يونيو 1967 وعاصمتها القدس الشرقية، مع الرفض القاطع لأي محاولات للتهجير القسري.
+- **الملف السوداني**: التشديد على وحدة مؤسسات الدولة وسيادتها، وضرورة الوقف الفوري والشامل لإطلاق النار دون شروط، ودعم مسار منبر جدة التفاوضي.
+- **الأمن الليبي واليمني**: التأكيد على الحلول السياسية السلمية الليبية-الليبية، وخروج المرتزقة والقوات الأجنبية، ودعم مسار السلام والاستقرار في اليمن وفق المرجعيات الثلاث المعتمدة.
+
+---
+
+## خاتمة واستشراف: ترسيخ توازن القوى العربي
+
+تؤكد زيارة سمو ولي العهد الأمير محمد بن سلمان إلى القاهرة أن التحالف بين الرياض والقاهرة ليس خياراً ظرفياً، بل هو **صمام الأمان الاستراتيجي للأمة العربية**؛ إذ تتكامل قوة المملكة الاقتصادية والدبلوماسية الهائلة مع ثقل مصر العسكري والجغرافي، مما يرسم معالم درع عربي منيع وقادر على حماية مصالح الشعوب وصناعة مستقبل مزدهر في عالم يموج بالصراعات.
+      `,
+      ur: `
+# سعودی ولی عہد شہزادہ محمد بن سلمان کا دورۂ مصر: اسٹریٹجک دفاع، بحیرہ احمر کی سلامتی اور معاشی انضمام کا جامع، فصیح اور غیر جانبدارانہ تجزیہ
+
+## تمہید: ریاض اور قاہرہ کا محور—عالمِ عرب کے توازنِ طاقت کا ضامن
+
+**15 ستمبر 2026ء** کو سعودی عرب کے ولی عہد اور وزیراعظم **شہزادہ محمد بن سلمان بن عبدالعزیز آل سعود** نے ایک تاریخی اور دوررس اثرات کے حامل سرکاری دورے پر برادر اسلامی ملک مصر کی سرزمین پر قدم رکھا۔ قاہرہ کے مشہور **قصر الاتحادیہ** میں مصری صدر **عبدالفتاح السیسی** نے معزز مہمان کا پرتپاک، برادرانہ اور شاندار خیرمقدم کیا۔
+
+یہ دورہ محض روایتی سفارتی ملاقات نہیں تھا، بلکہ ایک ایسے نازک موڑ پر عمل میں آیا جب مشرقِ وسطیٰ پیچیدہ ارضی و سیاسی (Geopolitical) بحرانوں سے دوچار ہے۔ خاص طور پر **بحیرہ احمر اور آبنائے باب المندب** میں بین الاقوامی بحری تجارت اور کارگو جہازوں کو لاحق خطرات، اور دوسری جانب دونوں برادر ممالک کے درمیان اقتصادی اشتراکِ عمل کو روایتی مالی معاونت سے نکال کر مشترکہ صنعتی و پیداواری منصوبوں میں ڈھالنے کا تقاضا اس سربراہی اجلاس کے بنیادی مقاصد تھے۔
+
+اس جامع، غیر جانبدارانہ اور مدلل تحریر میں اس تاریخی دورے کے تمام سیاسی، عسکری، معاشی اور سفارتی زاویوں کا تفصیلی احاطہ کیا گیا ہے۔
+
+---
+
+## 1. اعلیٰ سطحی وفد اور دفاعی و معاشی شرکت
+
+سعودی ولی عہد کے ہمراہ آنے والے اعلیٰ ترین وفد کی ساخت سے اس بات کا بخوبی اندازہ لگایا جا سکتا ہے کہ اس دورے کا دائرہ کار کتنا وسیع اور نتائج خیز تھا:
+- **شہزادہ فیصل بن فرحان بن عبداللہ**، وزیر خارجہ۔
+- **ڈاکٹر مساعد بن محمد العیبان**، وزیر مملکت و قومی سلامتی مشیر۔
+- **ڈاکٹر ماجد بن عبداللہ القصبی**، وزیر تجارت۔
+- **انجینئر خالد بن عبدالعزیز الفالح**، وزیر سرمایہ کاری۔
+- **محمد بن عبداللہ الجدعان**، وزیر خزانہ۔
+- **یاسر بن عثمان الرمیان**، گورنر سعودی پبلک انویسٹمنٹ فنڈ (PIF)۔
+
+مصر کی جانب سے وزیراعظم **ڈاکٹر مصطفیٰ مدبولی**، چیف آف انٹیلی جنس اور وزرائے دفاع، خارجہ و بجلی نے مذاکرات میں بھرپور شرکت کی۔
+
+---
+
+## 2. سربراہی اجلاس کے اہم ترین اسٹریٹجک نتائج کا خلاصہ
+
+| شعبہ | بنیادی حکمت عملی | عملی اقدامات اور متوقع اہداف |
+| :--- | :--- | :--- |
+| **بحیرہ احمر و علاقائی سلامتی** | جہاز رانی کی مکمل آزادی اور دفاع | بحیرہ احمر اور آبنائے باب المندب میں تجارتی بحری جہازوں کے تحفظ کے لیے مشترکہ عسکری نگرانی اور خطرات کے خلاف واضح اتحاد۔ |
+| **سرمایہ کاری و باہمی تجارت** | سرکاری و نجی سرمایہ کاری کا تحفظ | سعودی-مصری سرمایہ کاری تحفظ معاہدے (IPA) کا نفاذ اور مصر میں 7,000 سے زائد سعودی کمپنیوں کے مفادات کی قانونی ضمانت۔ |
+| **توانائی اور بجلی کی منتقلی** | 3,000 میگاواٹ کا گرڈ کنکشن | بدر اور تبوک کے درمیان ہائی وولٹیج ڈائریکٹ کرنٹ (HVDC) ٹرانسمیشن لائن کے حتمی ٹیسٹنگ مراحل کی تکمیل۔ |
+| **صنعتی و لاجسٹک کوریڈورز** | نہر سویز اکنامک زون میں مراکز | سعودی مصنوعات، خوراک اور ادویات کی فراہمی کے لیے نہر سویز کوریڈور میں مشترکہ لاجسٹک مراکز کا قیام۔ |
+
+---
+
+## 3. بحیرہ احمر اور آبنائے باب المندب کا ناگزیر بحری دفاع
+
+دونوں رہنماؤں کے درمیان ہونے والی طویل گفت و شنید میں بحیرہ احمر کا مسئلہ سرفہرست رہا:
+1. **بین الاقوامی تجارت اور نہر سویز کا تحفظ**: سعودی عرب کی صنعتی بندرگاہوں (ینبع اور شاہ عبداللہ پورٹ) اور مصر کی نہر سویز کی معاشی بقا کا براہِ راست دارومدار بحیرہ احمر کے پرامن ہونے پر ہے۔ دونوں ممالک نے متفقہ طور پر اعلان کیا کہ باب المندب میں عالمی تجارت پر حملے علاقائی خود مختاری پر حملہ تصور کیے جائیں گے۔
+2. **عرب اور افریقی ساحلی ممالک کا کردار**: بحیرہ احمر اور خلیج عدن کی ساحلی ریاستوں کے کونسل فورم کو مزید فعال بنانے پر اتفاق کیا گیا تاکہ بیرونی مداخلت کے بغیر خطے کی ریاستیں اپنے سمندری راستوں کی خود حفاظت کر سکیں۔
+
+---
+
+## 4. اقتصادی اشتراک: ڈپازٹس سے پیداواری ایکویٹی تک
+
+سعودی عرب اور مصر کے درمیان غیر تیل کی باہمی تجارت **12.5 ارب ڈالر** سے تجاوز کر چکی ہے۔ قاہرہ مذاکرات نے معاشی میدان میں درج ذیل انقلابی پیش رفت حاصل کی:
+- **سرمایہ کاری کے فروغ اور تحفظ کا دوطرفہ معاہدہ (IPA)**: اس تاریخی معاہدے کے تحت مصر میں کام کرنے والی ہزاروں سعودی کمپنیوں کے اثاثوں اور منافع کی فوری واپسی کو قانونی چھتری فراہم کی گئی ہے، جس کے بدلے سعودی مارکیٹ میں مصری کمپنیوں کو مساوی سہولیات میسر آئیں گی۔
+- **سعودی خودمختار دولت فنڈ (PIF) کے منصوبے**: یاسر الرمیان نے مصر میں انفراسٹرکچر، لاجسٹکس، اور بحیرہ احمر کے ساحلی سیاحتی زونز (شرم الشیخ اور غردقہ) کو سعودی میگا پراجیکٹس جیسے **نیوم (NEOM) اور بحیرہ احمر پروجیکٹ** کے ساتھ جوڑنے کا خاکہ پیش کیا۔
+
+---
+
+## 5. سعودی-مصر بجلی کا تاریخی منصوبہ (3,000 میگاواٹ)
+
+خطے کے سب سے بڑے الیکٹریکل گرڈ انٹرکنکشن پر عملدرآمد کی رفتار کا تفصیلی جائزہ لیا گیا:
+- **صلاحیت**: 3,000 میگاواٹ باہمی بجلی کی ترسیل۔
+- **تکنیکی فائدہ**: سعودی عرب میں بجلی کی کھپت کا زیادہ ترین وقت دوپہر کو ہوتا ہے جبکہ مصر میں یہ دباؤ غروبِ آفتاب کے بعد آتا ہے۔ وقت کے اس قدرتی فرق سے دونوں ممالک اضافی بجلی پیدا کیے بغیر ایک دوسرے کی ضرورت پوری کر کے سالانہ اربوں ڈالر کی بچت کریں گے۔
+
+---
+
+## 6. علاقائی بحرانوں پر متفقہ مؤقف
+
+- **فلسطینی کاز**: 1967ء کی سرحدوں پر مشتمل آزاد اور خودمختار فلسطینی ریاست، جس کا دارالحکومت مشرقی یروشلم ہو، اور عرب امن اقدام پر غیر متزلزل کاربندی۔
+- **سوڈان کی سالمیت**: سوڈانی ریاستی اداروں کی حفاظت، مسلح کشیدگی کا فوری خاتمہ اور جدہ امن مذاکراتی عمل کی مکمل حمایت۔
+- **لیبیا اور یمن کا امن**: غیر ملکی ملیشیاؤں کا فوری انخلاء اور سیاسی حل کے ذریعے قومی خود مختاری کی بحالی۔
+
+---
+
+## نتیجہ: عرب دنیا کا ناقابلِ تسخیر اسٹریٹجک حصار
+
+شہزادہ محمد بن سلمان کا دورۂ قاہرہ واضح کرتا ہے کہ ریاض اور قاہرہ کا تعلق محض مصلحت کا نہیں بلکہ خطے کی بقا کا ضامن ہے۔ سعودی عرب کی معاشی و سفارتی بصیرت اور مصر کی عسکری و جغرافیائی طاقت کا یہ ملاپ مشرقِ وسطیٰ میں استحکام کا وہ مضبوط ستون ہے جو امتِ مسلمہ اور بین الاقوامی برادری کے مفادات کی پاسداری کرتا ہے۔
+      `
+    }
+  },
+  {
+    id: 'saudi-coursework-grading-evaluation-guide-1448',
+    category: 'Education',
+    author: 'Academic & Educational Intelligence Desk',
+    date: 'September 14, 2026',
+    images: [
+      'https://picsum.photos/seed/saudi-classroom/1200/800',
+      'https://picsum.photos/seed/madrasati-portal/1200/800',
+      'https://picsum.photos/seed/saudi-education-reform/1200/800'
+    ],
+    title: {
+      en: 'Distribution of Coursework and Term Marks: The Definitive Guide to Saudi Ministry of Education Evaluation Directives 1448H',
+      ar: 'توزيع درجات أعمال السنة وتقويم الفصل الأول: الدليل الشامل لقرارات وزارة التعليم السعودية ولائحة تقويم الطالب 1448هـ',
+      ur: 'سعودی وزارتِ تعلیم کے نئے تعلیمی ضوابط 1448ھ: امتحانی درجات اور سالانہ کارکردگی کی تقسیم کا جامع اور مستند رہنما'
+    },
+    excerpt: {
+      en: 'An authoritative, humanized operational guide detailing the precise percentage distribution for quizzes, practical tasks, Madrasati assignments, attendance discipline, and final exams across Saudi elementary, intermediate, and secondary stages.',
+      ar: 'دليل مرجعي تحليلي بأسلوب فصيح وبليغ يستعرض بالتفصيل أوزان درجات أعمال السنة، الاختبارات القصيرة، المهمات الأدائية، الحضور والمواظبة، والاختبارات التحريرية لمراحل التعليم العام في المملكة.',
+      ur: 'سعودی عرب کے اسکولوں میں زیرِ تعلیم طلبہ کے سالانہ امتحانی درجات، کوئزز، حاضری کے نمبرز اور منصہ مدرستی کے ہوم ورکس کی تفصیلی تقسیم پر مبنی ایک مستند، مدلل اور جامع تحریر۔'
+    },
+    content: {
+      en: `
+# Distribution of Coursework, Continuous Assessment, and First Semester Evaluation: The Definitive Guide to Saudi Ministry of Education Directives (1448H / 2026)
+
+## Executive Prologue: A Pedagogical Paradigm Shift Across the Kingdom
+
+In an educational landscape transformed by the aspirations of **Saudi Vision 2030** and the **Human Capability Development Program (HCDP)**, academic assessment in Saudi Arabia has evolved far beyond the legacy model of single, high-stakes final examinations. Under the latest regulatory framework promulgated by the **Ministry of Education (وزارة التعليم)**, the student evaluation model establishes an equitable, multi-dimensional assessment ecosystem.
+
+This authoritative briefing delivers a comprehensive, uncompromised breakdown of the exact grade allocation matrices, operational assessment instruments, attendance parameters, and compliance protocols governing elementary, intermediate, and secondary tiers across the Kingdom.
+
+---
+
+## 1. The Core Assessment Architecture (100-Point Semester Benchmark)
+
+Every academic subject in the Saudi national curriculum is evaluated on a standardized **100-point aggregate scale** per academic semester. The Ministry’s regulatory mandate enforces a clear dichotomy between continuous term work (*أعمال السنة*) and terminal examinations (*اختبار نهاية الفصل*):
+
+| Category | Academic Weight | Allocation | Operational Instruments |
+| :--- | :---: | :---: | :--- |
+| **1. Continuous Coursework (أعمال السنة)** | **60%** | **60 Marks** | Quizzes, Performance Tasks, Digital Projects & Attendance |
+| **2. End-of-Semester Exam (اختبار الفصل)** | **40%** | **40 Marks** | Standardized Written & Practical/Oral Examinations |
+| **TOTAL SEMESTER EVALUATION** | **100%** | **100 Marks** | **Unified Cumulative Grade on Noor Platform** |
+
+*(Note: In select foundational elementary cycles and pure continuous-assessment subjects such as Physical Education, Art, and Quran Recitation, coursework constitutes 100% of the evaluation without a written terminal exam).*
+
+---
+
+## 2. Granular Breakdown of Coursework Marks (60-Point Matrix)
+
+The 60 marks designated for continuous coursework are distributed mathematically across four essential pillars to ensure fair measurement of scholastic aptitude, cognitive development, and consistent diligence:
+
+### Comprehensive Evaluation Table: Continuous Coursework (60 Marks)
+
+| Assessment Parameter (عنصر التقييم) | Exact Weight | Specific Allocation | Required Pedagogical Standard |
+| :--- | :--- | :--- | :--- |
+| **Short Quizzes & Formative Tests (الاختبارات القصيرة)** | **20% (20 Marks)** | Two structured written/oral quizzes per semester (10 marks each). | Covers discrete learning objectives; administered via classroom or *Madrasati* platform. |
+| **Performance Tasks & Practical Work (المهمات الأدائية)** | **15% (15 Marks)** | Laboratory experiments, field inquiries, oral presentations, problem sets. | Gauges hands-on competency and critical analytical application. |
+| **Homework, Worksheets & Digital Portfolios (الواجبات والمشاريع)** | **15% (15 Marks)** | Weekly interactive exercises, scientific research summaries, creative portfolios. | Submitted periodically via the *Madrasati* digital ecosystem. |
+| **Attendance, Participation & Classroom Engagement (المواظبة والمشاركة)** | **10% (10 Marks)** | 5 Marks for active classroom engagement + 5 Marks for punctual, unexcused absence tracking. | Monitored daily on the central *Noor* and *Madrasati* administrative systems. |
+| **TOTAL CONTINUOUS COURSEWORK** | **60% (60 Marks)** | **Cumulative across the entire semester** | **Pre-requisite threshold for exam admission** |
+
+---
+
+## 3. End-of-Semester Examination Protocols (40-Point Terminal Exam)
+
+The culminating 40 marks measure mastery across the broader semester curriculum:
+- **Theoretical Written Examination (الاختبار التحريري النهائي)**: **30 to 40 Marks** depending on whether the subject contains a practical/laboratory component.
+- **Applied / Laboratory Examination (الاختبار العملي / الشفوي)**: **10 Marks** in experimental disciplines (Physics, Chemistry, Biology, Computer Science, and English Listening/Speaking).
+
+---
+
+## 4. Nuances Across School Tiers: Elementary, Intermediate, and Secondary (Pathways)
+
+### A. Primary / Elementary School (المرحلة الابتدائية)
+- **Grades 1 and 2**: Evaluated exclusively via **Continuous Diagnostic Assessment (التقويم المستمر)** based on foundational mastery levels (Mastery Level 1: 100%, Level 2: 90-99%, Level 3: 80-89%). No written end-of-term examinations are administered.
+- **Grades 3 through 6**: Transition to a hybrid model with continuous assessment alongside centralized, standardized end-of-term written exams in core disciplines (Arabic, Mathematics, Islamic Studies, Science, and English).
+
+### B. Intermediate School (المرحلة المتوسطة)
+- Fully governed by the **60/40 Coursework-to-Exam ratio**.
+- Requires rigorous integration with the *Madrasati* platform for homework logging and automated grade synching with the national **Noor System (نظام نور)**.
+
+### C. Secondary School Pathways (نظام المسارات بالمرحلة الثانوية)
+- Applied across general, computer science, business, health, and sharia tracks.
+- High emphasis placed on **Graduation Capstone Projects (مشروع التخرج)** and collaborative research initiatives, which carry up to 20% of subject coursework scores.
+- Semester Grade Point Averages directly influence the student’s cumulative GPA required for the prestigious **Unified University Admission Portals** and competitive programs at KFUPM, KSU, and KAU.
+
+---
+
+## 5. Attendance & Discipline Sanctions: The Noor System Integration
+
+Under updated Ministry circulars, student attendance is no longer treated as a passive statistic:
+- **5 Unexcused Absences**: Official written warning dispatched via SMS and the *Absher/Noor* parents' portal.
+- **10 Unexcused Absences**: Formal conference with school administration and social counselors.
+- **15+ Unexcused Absences**: Forfeiture of the 5-mark attendance reserve; case escalated to the regional Directorate of Education for potential academic disqualification.
+
+---
+
+## 6. Strategic Advice for Parents and Resident Expat Families
+
+1. **Daily Verification via Madrasati**: Ensure homework and periodic assignments are submitted well prior to midnight system deadlines.
+2. **Medical Excuse Compliance**: Any absence must be authenticated through the Ministry of Health’s **Sehhaty (صحتي)** application within 48 hours to retain eligibility for rescheduled assessments.
+3. **Noor Grade Auditing**: Cross-reference quarterly interim report cards published on *Noor* to rectify any discrepancy with subject teachers before final grade locking.
+      `,
+      ar: `
+# الدليل الشامل لتوزيع درجات أعمال السنة وضوابط تقويم الطالب وفق اللوائح المحدثة لوزارة التعليم 1448هـ
+
+## استهلال تحليلي: في رحاب التحول التربوي ورؤية المملكة 2030
+
+تتبوأ المنظومة التعليمية في المملكة العربية السعودية مكانة الصدارة في مشروعات **رؤية السعودية 2030** وبرنامج **تنمية القدرات البشرية**؛ إذ لم يعد تقويم الطالب مجرد إجراء شكلي ينحصر في قاعة امتحان تجتمع فيه رهبة اللحظة، بل غدا عملية تربوية تكاملية متواصلة تستهدف بناء المهارات، وقياس نواتج التعلم، وصقل ملكات التفكير الإبداعي والنقدي لدى الناشئة.
+
+ومن هذا المنطلق، أصدرت **وزارة التعليم** في المملكة العربية السعودية التنظيمات المعتمدة لتوزيع درجات أعمال السنة والاختبارات النهائية لمختلف المراحل الدراسية للعام الدراسي 1448هـ / 2026م، واضعة حداً فاصلاً وواضحاً لكل لبس يدور في أذهان أولياء الأمور، والمعلمين، والطلاب على حد سواء.
+
+---
+
+## أولاً: البنية الهيكلية لتقويم المادة الدراسية (المعيار المئوي)
+
+تُحتسب الدرجة النهائية لكل مادة دراسية على أساس **100 درجة للمقرر في الفصل الدراسي الواحد**، وقسمت اللائحة الوزارية هذه الدرجات بحساب رياضي دقيق يضمن التوازن بين الجهد التراكمي طوال الفصل وبين التحصيل المعرفي الختامي:
+
+| الوعاء التقويمي | الوزن النسبي | الدرجة المخصصة | الآليات والأدوات المعتمدة |
+| :--- | :---: | :---: | :--- |
+| **1. درجات أعمال السنة (التقويم المستمر)** | **60%** | **60 درجة** | اختبارات قصيرة، مهمات أدائية، واجبات مدرستي، وحضور ومواظبة |
+| **2. اختبار نهاية الفصل الدراسي** | **40%** | **40 درجة** | اختبار تحريري شامل واختبار عملي/شفوي للمواد ذات المعامل |
+| **المجموع الكلي للمقرر** | **100%** | **100 درجة** | **الدرجة المعتمدة في السجل الأكاديمي بنظام نور** |
+
+---
+
+## ثانياً: جدول التفصيل الرقمي لدرجات أعمال السنة (60 درجة)
+
+تتوزع درجات أعمال السنة (60 درجة) على أربعة أوعية تقويمية محكمة، صُممت لتلائم التفاعل الصفي والتحول الرقمي عبر **منصة مدرستي**، وذلك على النحو الآتي:
+
+| المعيار التقويمي الأساسي | الدرجة المخصصة | الوزن المئوي | الضوابط والإجراءات التنفيذية الصادرة عن الوزارة |
+| :--- | :---: | :---: | :--- |
+| **الاختبارات القصيرة (التحريرية والشفهية)** | **20 درجة** | **20%** | تُجرى اختبارات دورية منتظمة (اختباران على الأقل خلال الفصل الدراسي بواقع 10 درجات لكل اختبار) لقياس استيعاب المفاهيم ومستويات الفهم الفوري. |
+| **المهمات الأدائية والتطبيقات العملية** | **15 درجة** | **15%** | تشمل التجارب المخبرية، حل المشكلات المعقدة، العروض التقديمية الفردية والجماعية، والتطبيقات الواقعية في المواد العلمية واللغوية. |
+| **الواجبات المنزلية والأنشطة الرقمية** | **15 درجة** | **15%** | رصد الواجبات المنجزة عبر منصة مدرستي، والبحوث العلمية المصغرة، وملفات الإنجاز الإلكترونية التراكمية (Portfolio). |
+| **المشاركة والتفاعل الصفي والحضور والمواظبة** | **10 درجات** | **10%** | تُقسم بالتساوي: **5 درجات** للتفاعل والحوار والالتزام الصفي + **5 درجات** للانضباط الصارم والمواظبة على الحضور دون غياب غير مبرر. |
+| **المجموع الكلي لأعمال السنة** | **60 درجة** | **60%** | **الرصيد التراكمي المؤهل لدخول الاختبارات التحريرية النهائية** |
+
+---
+
+## ثالثاً: محددات اختبار نهاية الفصل الدراسي (40 درجة)
+
+يأتي الاختبار النهائي متمماً للمسيرة التعليمية، حيث تُخصص له **40 درجة** موزعة كالتالي:
+1. **المواد النظرية البحتة (كالعلوم الإنسانية والشريعة واللغة العربية)**: تُرصد الدرجة كاملة (40 درجة) للاختبار التحريري النهائي الموحد في نهاية الفصل الدراسي.
+2. **المواد ذات الشق العملي أو الشفوي (كالعلوم، الحاسب والتقنية الرقمية، واللغات الأجنبية)**:
+   - **30 درجة**: للاختبار التحريري النهائي.
+   - **10 درجات**: للاختبار الشفوي أو العملي المخبري، ويُجرى في الأسبوع الذي يسبق أسبوع الاختبارات التحريرية.
+
+---
+
+## رابعاً: الفروق الجوهرية بحسب المراحل التعليمية
+
+### 1. المرحلة الابتدائية (الصفوف المبكرة والمتأخرة):
+- **الصف الأول والثاني الابتدائي**: تقويم مستمر 100% قائم على إتقان معايير المهارات الأساسية (متقن 100%، متقن 90-99%، متقن 80-89%)، دون تطبيق اختبارات تحريرية ختامية.
+- **من الصف الثالث إلى السادس**: تطبيق منظومة درجات أعمال السنة (60 درجة) مع اختبارات تحريرية نهائية (40 درجة) تسري في ختام كل فصل دراسي لتعويد النشء على بيئة الامتحانات المنهجية.
+
+### 2. المرحلة المتوسطة:
+- اعتماد المعادلة الكاملة (60/40) في كافة المقررات الدراسية، مع اشتراط ربط أعمال السنة بسجل الطالب الرسمي عبر **نظام نور** الإلكتروني، مما يتيح لولي الأمر متابعة دقيقة أسبوعاً بأسبوع.
+
+### 3. المرحلة الثانوية (نظام المسارات الأكاديمية):
+- تشهد تركيزاً نوعياً على **مشاريع التخرج والبحوث التطبيقية**.
+- يمثل المعدل الفصلي ركيزة أساسية يُبنى عليها المعدل التراكمي العام الذي تتحدد بموجبه النسبة الموزونة اللازمة للقبول في الجامعات السعودية الرائدة (جامعة الملك سعود، جامعة الملك فهد للبترول والمعادن، وجامعة الملك عبدالعزيز).
+
+---
+
+## خامساً: لائحة السلوك والمواظبة وربطها بنظام نور ومنصة أبشر
+
+حذرت وزارة التعليم من التساهل في الغياب؛ إذ يُعد الحضور المنتظم حقاً للطالب ومسؤولية لولي أمره:
+- **الغياب ليوم واحد دون عذر**: يُنذر الطالب وتسجل نقطة حسم من درجات المواظبة عبر نظام نور.
+- **بلوغ الغياب 5 أيام غير مبررة**: إرسال إشعار رسمي لولي الأمر عبر الرسائل النصية الموثقة.
+- **تجاوز 15 يوماً من الغياب غير المبرر**: يُحال ملف الطالب إلى إدارة التوجيه الطلابي وتُحسم درجات المواظبة الخمس كاملة، مع اتخاذ التدابير النظامية المنصوص عليها في لائحة الرعاية التربوية.
+- **توثيق الأعذار الطبية**: لا يُقبل أي عذر مرضي إلا عبر التقارير الطبية المعتمدة رقمياً والصادرة عبر منصة **صحتي** الرسمية التابعة لوزارة الصحة السعودية.
+
+---
+
+## سادساً: توصيات استراتيجية لأولياء الأمور والأسر المقيمة في المملكة
+
+1. **المتابعة الأسبوعية عبر مدرستي**: تجنب ترك الواجبات والمهام حتى الساعات الأخيرة من نهاية الأسبوع لضمان تثبيت الدرجة آلياً.
+2. **التواصل المبكر مع المرشد الطلابي**: في حال طرأ أي عارض صحي أو ظرف قهري، يجب تقديم الإثبات في مدة لا تتجاوز 48 ساعة حتى يتمكن الطالب من أداء الاختبار البديل نظاماً.
+3. **التدقيق الدوري لدرجات نظام نور**: مراجعة بطاقة الدرجات الشهرية للتأكد من تدوين درجات المهام الأدائية والاختبارات القصيرة فور رصدها من المعلمين.
+      `,
+      ur: `
+# سعودی وزارتِ تعلیم کی طرف سے طلبہ کے سالانہ اور سمسٹر درجات کی تقسیم کا باضابطہ ہدایت نامہ (تعلیمی سال 1448ھ / 2026ء)
+
+## تمہید: سعودی عرب کا تعلیمی نظام اور ویژن 2030 کے تحت انقلابی اصلاحات
+
+سعودی عرب کے تعلیمی منظر نامے میں اب امتحان کا مطلب صرف آخری دن کا پرچہ نہیں رہا، بلکہ **سعودی ویژن 2030** اور **انسانی صلاحیتوں کی ترقی کے پروگرام (HCDP)** کے تحت پورے تعلیمی سال کی مسلسل محنت اور کارکردگی کو مرکزی حیثیت دی گئی ہے۔ 
+
+سعودی **وزارتِ تعلیم (Ministry of Education)** نے تعلیمی سال 1448ھ کے پہلے سمسٹر کے لیے پرائمری، مڈل، اور سیکنڈری اسکولوں میں طلبہ کی امتحانی جانچ، کوئزز، حاضری اور ہوم ورکس کے نمبروں کی تقسیم کا حتمی خاکہ جاری کر دیا ہے۔
+
+---
+
+## 1. امتحانی نمبروں کا بنیادی ڈھانچہ (کل 100 نمبرز)
+
+سعودی نصاب کے تحت ہر مضمون کی مجموعی اسکورنگ **100 نمبرز** پر مشتمل ہوتی ہے، جسے دو واضح حصوں میں تقسیم کیا گیا ہے:
+
+| امتحانی شعبہ | تناسب (فیصد) | مخصوص نمبرز | مطلوبہ کارکردگی اور ذرائع |
+| :--- | :---: | :---: | :--- |
+| **1. سالانہ کارکردگی (أعمال السنة)** | **60%** | **60 نمبرز** | کوئزز، عملی اسائنمنٹس، منصہ مدرستی ہوم ورکس، اور حاضری |
+| **2. سمسٹر کا حتمی امتحان (الامتحان النهائي)** | **40%** | **40 نمبرز** | تحریری حتمی پرچہ اور سائنسی و لسانی مضامین کے پریکٹیکل ٹیسٹ |
+| **مجموعی سمسٹر گریڈ** | **100%** | **100 نمبرز** | **نظام نور پر درج ہونے والا حتمی سالانہ رزلٹ** |
+
+---
+
+## 2. سالانہ اور سمسٹر کارکردگی (60 نمبرز) کی تفصیلی تقسیم
+
+طلبہ کی مسلسل کارکردگی کے 60 نمبرز کو چار بنیادی شعبوں میں مندرجہ ذیل جدول کے مطابق تقسیم کیا گیا ہے:
+
+| تشخیصی پیمانہ (Evaluation Parameter) | مخصوص نمبرز | فیصد وزن | تفصیلی وضاحت اور وزارت کے رہنما اصول |
+| :--- | :---: | :---: | :--- |
+| **مختصر امتحانات اور کوئزز (Short Quizzes)** | **20 نمبر** | **20%** | سمسٹر کے دوران کم از کم 2 تحریری یا آن لائن کوئزز منعقد کیے جاتے ہیں (ہر کوئز کے 10 نمبرز)۔ |
+| **عملی کارکردگی اور پراجیکٹس (Performance Tasks)** | **15 نمبر** | **15%** | کلاس روم میں سائنسی تجربات، پریزنٹیشنز اور گروہی سرگرمیاں جن سے طالب علم کی صلاحیت کھل کر سامنے آئے۔ |
+| **ہوم ورک اور ڈیجیٹل سرگرمیاں (Homework & Portfolios)** | **15 نمبر** | **15%** | منصہ مدرستی (Madrasati Platform) پر بروقت جمع کروائے جانے والے آن لائن ہوم ورکس اور تحقیقی اسائنمنٹس۔ |
+| **کلاس روم شرکت اور باقاعدہ حاضری (Attendance & Engagement)** | **10 نمبر** | **10%** | 5 نمبرز کلاس میں مثبت شرکت کے اور 5 نمبرز بغیر ناغہ اسکول کی پابندی کرنے پر دیے جاتے ہیں۔ |
+| **کل مسلسل کارکردگی (Total Coursework)** | **60 نمبر** | **60%** | **یہ مجموعی نمبرز حتمی امتحان میں شمولیت کے لیے بنیادی ستون ہیں** |
+
+---
+
+## 3. اختتامی امتحانات کی تفصیلات (40 نمبرز)
+
+سمسٹر کے آخری ہفتے میں منعقد ہونے والے حتمی امتحانات کے لیے 40 نمبرز مختص ہیں:
+- **نظریاتی مضامین (اسلامیات، عربی، تاریخ وغیرہ)**: مکمل 40 نمبرز تحریری امتحان پر مشتمل ہوتے ہیں۔
+- **سائنسی اور عملی مضامین (سائنس، کمپیوٹر، انگلش، فزکس)**: 30 نمبرز تحریری امتحان کے اور 10 نمبرز پریکٹیکل و زبانی ٹیسٹ (Oral/Lab) کے لیے رکھے گئے ہیں۔
+
+---
+
+## 4. مختلف درجات کے درمیان فرق (پرائمری، مڈل، ہائی اسکول)
+
+- **پہلی اور دوسری جماعت (ابتدائی پرائمری)**: مکمل طور پر اساتذہ کی باقاعدہ مسلسل نگرانی اور مہارتوں (Mastery Skills) پر منحصر ہے، کوئی تحریری فائنل امتحان نہیں ہوتا۔
+- **تیسری تا چھٹی جماعت (پرائمری)**: 60 نمبرز سالانہ کارکردگی کے اور 40 نمبرز کا تحریری فائنل امتحان۔
+- **مڈل اسکول (المرحلة المتوسطة)**: تمام مضامین کا براہِ راست اندراج **نظام نور (Noor System)** پر لازمی ہے۔
+- **ہائی اسکول ٹریکس (نظام المسارات - Secondary Pathways)**: طلبہ کے فائنل ریسرچ پراجیکٹس گریجویشن اور سعودی جامعات میں داخلے کے لیے بنائی جانے والی **موزونہ فیصد (Mawzoonah)** پر گہرا اثر ڈالتے ہیں۔
+
+---
+
+## 5. حاضری اور غیر حاضری کے سخت قوانین
+
+وزارتِ تعلیم کے ضوابط کے تحت بغیر اجازت غیر حاضری پر فوری تادیبی کارروائی کی جاتی ہے:
+- غیر حاضری کی صورت میں صرف وزارتِ صحت کی آفیشل ایپ **صحتی (Sehhaty)** سے جاری کردہ میڈیکل رپورٹ ہی قبول کی جاتی ہے۔
+- بلا عذر 5 دن غیر حاضر رہنے پر والدین کو باضابطہ الرٹ میسج جاتا ہے اور حاضری کے 5 نمبرز منہا کر لیے جاتے ہیں۔
+      `
+    }
+  },
   {
     id: 'makkah-joint-defense-agreement-2026',
     category: 'Geopolitics & Security',
@@ -49,17 +1118,13 @@ Recognizing these vulnerabilities, Saudi Arabia’s visionary leadership under *
 
 The Makkah Joint Defense Agreement is built upon five interconnected operational pillars designed to provide comprehensive defense across air, land, sea, cyber, and economic domains.
 
-\`\`\`
-+-----------------------------------------------------------------------+
-|                    MAKKAH JOINT DEFENSE AGREEMENT                     |
-+-----------------------------------------------------------------------+
-|  Pillar I   | Collective Mutual Defense & Sovereign Inviolability     |
-|  Pillar II  | Integrated Airspace & Early Warning Command Network    |
-|  Pillar III | Maritime Sovereignty & Chokepoint Protection            |
-|  Pillar IV  | Intelligence Fusion, Cyber Defense & Counter-Terrorism  |
-|  Pillar V   | Defense Industry Localization & Technological Autonomy |
-+-----------------------------------------------------------------------+
-\`\`\`
+| Pillar | Operational Focus | Strategic Objective |
+| :--- | :--- | :--- |
+| **Pillar I** | **Collective Mutual Defense & Sovereign Inviolability** | Instant deterrence & united military protection against external aggression |
+| **Pillar II** | **Integrated Airspace & Early Warning Command Network** | Synchronized multi-layered radar, drone interception & sky shield |
+| **Pillar III** | **Maritime Sovereignty & Chokepoint Protection** | Safeguarding Red Sea, Bab-el-Mandeb & commercial shipping corridors |
+| **Pillar IV** | **Intelligence Fusion, Cyber Defense & Counter-Terrorism** | Real-time threat hunting & critical digital infrastructure defense |
+| **Pillar V** | **Defense Industry Localization & Technological Autonomy** | Localized military R&D, uncrewed systems manufacturing & self-reliance |
 
 ### Pillar I: Collective Mutual Defense & Sovereign Inviolability
 At the core of the treaty is a binding mutual defense clause: an attack against the sovereign territory, airspace, territorial waters, or critical infrastructure of any signatory state is recognized as a direct threat to all member nations. This principle creates an immediate deterrent against potential aggressors, ensuring that smaller or vulnerable states stand under the protective umbrella of a formidable collective alliance.
@@ -140,19 +1205,15 @@ As the Kingdom of Saudi Arabia continues its journey toward economic, technologi
 
 ## الفصل الثاني: الركائز التشغيلية الخمس الأساسية للاتفاقية
 
-تستند اتفاقية مكة للدفاع المشترك إلى خمس ركائز تشغيلية مترابطة، تهدف إلى توفير حماية شاملة عبر القطاعات الجوية والبرية والبحرية والسيبرانية والاقتصادية.
+تستند اتفاقية مكة للدفاع المشترك إلى خمس ركائز تشغيلية مترابطة، تهدف إلى توفير حماية شاملة عبر القطاعات الجوية والبرية والبحرية والسيبرانية والاقتصادية:
 
-\`\`\`
-+-----------------------------------------------------------------------+
-|                    اتفاقية مكة للدفاع المشترك                          |
-+-----------------------------------------------------------------------+
-|  الركيزة الأولى | الدفاع الجماعي وحرمة السيادة الوطنية                  |
-|  الركيزة الثانية | منظومة الإنذار المبكر وشبكة الدفاع الجوي الموحدة       |
-|  الركيزة الثالثة | تأمين الملاحة البحرية والممرات الاستراتيجية            |
-|  الركيزة الرابعة | الاندماج الاستخباراتي ومكافحة الإرهاب والأمن السيبراني   |
-|  الركيزة الخامسة | توطين الصناعات العسكرية والاستقلال التقني             |
-+-----------------------------------------------------------------------+
-\`\`\`
+| الركيزة الدفاعية | المجال التشغيلي | الهدف الاستراتيجي |
+| :--- | :--- | :--- |
+| **الركيزة الأولى** | **الدفاع الجماعي وحرمة السيادة الوطنية** | الردع العسكري الموحد وحماية الحدود السيادية من أي اعتداء خارجي |
+| **الركيزة الثانية** | **منظومة الإنذار المبكر وشبكة الدفاع الجوي** | تغطية رادارية متكاملة ومظلة اعتراض بالليزر والذكاء الاصطناعي |
+| **الركيزة الثالثة** | **تأمين الملاحة البحرية والممرات الاستراتيجية** | حماية مضيق باب المندب والبحر الأحمر وحرية الملاحة والتجارة الدولية |
+| **الركيزة الرابعة** | **الاندماج الاستخباراتي والأمن السيبراني** | تبادل لحظي للمعلومات وتحييد الهجمات الرقمية ضد البنى التحتية |
+| **الركيزة الخامسة** | **توطين الصناعات العسكرية والاستقلال التقني** | دعم برامج البحث المشترك وصناعة المسيرات والأنظمة الدفاعية محلياً |
 
 ### الركيزة الأولى: الدفاع الجماعي وحرمة السيادة
 يقع في قلب الاتفاقية بند الدفاع المتضامن الملزم: أي عدوان أو تهديد يستهدف الأراضي السيادية أو المجال الجوي أو المياه الإقليمية أو البنية التحتية الحيوية لأي دولة عضو، يُعد عدواناً مباشراً على جميع الدول الموقعة. يخلق هذا المبدأ قوة ردع فورية حاسمة تضمن وقوف جميع الدول تحت مظلة دفاعية واحدة.
@@ -235,17 +1296,13 @@ As the Kingdom of Saudi Arabia continues its journey toward economic, technologi
 
 معاہدہ دفاعِ مشترکہ مکہ مکرمہ پانچ ایسے مضبوط ستونوں پر قائم ہے جو فضائی، برری، بحری، سائبر اور معاشی میدانوں میں مکمل تحفظ فراہم کرتے ہیں:
 
-\`\`\`
-+-----------------------------------------------------------------------+
-|                    معاہدہ دفاعِ مشترکہ مکہ مکرمہ                      |
-+-----------------------------------------------------------------------+
-|  ستون اول  | اجتماعی دفاع اور رکن ممالک کی خودمختاری کا تحفظ           |
-|  ستون دوم  | مربوط فضائی دفاع اور ارلی وارننگ کمانڈ نیٹ ورک             |
-|  ستون سوم  | بحری حدودی تحفظ اور تجارتی راستوں کی حفاظت             |
-|  ستون چہارم | انٹیلی جنس شیئرنگ، سائبر سیکیورٹی اور دہشت گردی کا خاتمہ |
-|  ستون پنجم  | مقامی سطح پر دفاعی صنعت کی ترقی اور تکنیکی خودکفالت        |
-+-----------------------------------------------------------------------+
-\`\`\`
+| دفاعی ستون | عملی میدان | اسٹریٹجک ہدف |
+| :--- | :--- | :--- |
+| **ستون اول** | **اجتماعی دفاع اور رکن ممالک کی خودمختاری کا تحفظ** | بیرونی جارحیت کے خلاف فوری اور فیصلہ کن مشترکہ عسکری تحفظ |
+| **ستون دوم** | **مربوط فضائی دفاع اور ارلی وارننگ کمانڈ نیٹ ورک** | ریڈار، اینٹی ڈرون شیلڈ اور لیزر ڈیفنس کے ذریعے فضائی سلامتی |
+| **ستون سوم** | **بحری حدودی تحفظ اور تجارتی راستوں کی حفاظت** | بحیرہ احمر، باب المندب اور خلیج عرب کے جہاز رانی راستوں کا دفاع |
+| **ستون چہارم** | **انٹیلی جنس شیئرنگ، سائبر سیکیورٹی اور انسدادِ دہشت گردی** | ڈیجیٹل انفراسٹرکچر پر حملوں کی پیشگی روک تھام اور سائبر تحفظ |
+| **ستون پنجم** | **مقامی سطح پر دفاعی صنعت کی ترقی اور تکنیکی خودکفالت** | ڈرونز، میزائلز اور عسکری سازوسامان کی مقامی مشترکہ تیاری |
 
 ### ستون اول: اجتماعی دفاع اور خودمختاری کا تحفظ
 اس معاہدے کا سب سے اہم نقطہ باہمی دفاع کا لازمی بند ہے: کسی بھی رکن ملک کے رقبے، فضائی حدود، بحری سرحدوں یا بنیادی انفراسٹرکچر پر حملہ تمام سائن کنندگان پر حملہ تصور کیا جائے گا۔ یہ بند کسی بھی جارح قوت کے خلاف ایک فوری اور مؤثر ترین دفاعی رکاوٹ فراہم کرتا ہے۔

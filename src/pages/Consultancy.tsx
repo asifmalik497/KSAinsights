@@ -120,7 +120,7 @@ const Consultancy: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10">
             {services.map((service, idx) => (
               <motion.div
-                key={idx}
+                key={`consultancy-srv-${service.key}-${idx}`}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.1 }}
@@ -273,7 +273,7 @@ const Consultancy: React.FC = () => {
 
               <div className="space-y-12">
                 {[1, 2, 3].map((step) => (
-                  <div key={step} className="flex gap-8 group">
+                  <div key={`consultancy-step-${step}`} className="flex gap-8 group">
                     <div className="w-16 h-16 emerald-gradient rounded-2xl flex items-center justify-center flex-shrink-0 text-secondary font-serif font-bold text-2xl premium-shadow group-hover:scale-110 transition-transform">
                       {step}
                     </div>
