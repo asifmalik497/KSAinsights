@@ -387,7 +387,7 @@ const HigherEducation: React.FC = () => {
   const nextChapter = activeChapterIndex < CHAPTERS_LIST.length - 1 ? CHAPTERS_LIST[activeChapterIndex + 1] : null;
 
   const higherEducationKeywords = currentLang === 'ar'
-    ? 'كيفية حساب النسبة الموزونة, طريقة حساب النسبة الموزونة خطوة بخطوة, ضوابط نسبة 5 بالمئة للطلاب المقيمين بالجامعات, النسبة الموزونة 1447, حاسبة النسبة الموزونة, القبول الموحد للجامعات, جامعة الملك سعود, جامعة الملك فهد للبترول والمعادن, قياس قدرات وتحصيلي, شروط قبول المقيمين في الجامعات السعودية, دراسة الأجانب في السعودية, منح الجامعات السعودية للوافدين, منصة ادرس في السعودية'
+    ? 'كيفية حساب النسبة الموزونة, طريقة حساب النسبة الموزونة خطوة بخطوة, ضوابط نسبة 5 بالمئة للطلاب المقيمين بالجامعات, النسبة الموزونة 1448, حاسبة النسبة الموزونة 2026, القبول الموحد للجامعات, جامعة الملك سعود, جامعة الملك فهد للبترول والمعادن, قياس قدرات وتحصيلي, شروط قبول المقيمين في الجامعات السعودية, دراسة الأجانب في السعودية, منح الجامعات السعودية للوافدين, منصة ادرس في السعودية'
     : currentLang === 'ur'
     ? 'سعودی یونیورسٹی موزونہ اسکور کا حساب کیسے لگائیں, طریقہ کار موزونہ پرسنٹیج, سعودی جامعات میں غیر ملکیوں کا 5 فیصد کوٹہ اصول, سعودی یونیورسٹی داخلے 2026, موزونہ کیلکولیٹر, کنگ سعود یونیورسٹی, کنگ فہد یونیورسٹی, تحصیلی ٹیسٹ, قدرات امتحان, غیر ملکی طلبہ اسکالرشپ'
     : 'how to calculate Mawzoonah percentage, Saudi university 5 percent expat quota guidelines, how to calculate Mawzoonah score step by step, Saudi university admissions 2026, Mawzoonah calculator, weighted percentage Saudi Arabia, KFUPM SAT cutoff, King Saud University admission, Tahsili Qiyas weighting, expat scholarships Saudi universities, Study in Saudi portal';
@@ -442,15 +442,15 @@ const HigherEducation: React.FC = () => {
     <div className="min-h-screen bg-[#fafaf9] py-8 lg:py-16">
       <SEO 
         title={currentLang === 'ar' 
-          ? "التعليم في السعودية | حاسبة النسبة الموزونة ومواعيد القبول الجامعي 1447" 
+          ? "التعليم في السعودية | حاسبة النسبة الموزونة ومواعيد القبول الجامعي 1448هـ / 2026" 
           : currentLang === 'ur'
-          ? "سعودی جامعات میں داخلے اور موزونہ کیلکولیٹر 2026"
-          : "Education in KSA | University Admissions & Weighted Percentage Calculator 2026"}
+          ? "سعودی جامعات میں داخلے اور موزونہ کیلکولیٹر 1448ھ / 2026"
+          : "Education in KSA | University Admissions & Weighted Percentage Calculator 1448H / 2026"}
         description={currentLang === 'ar'
-          ? "دليل القبول في الجامعات السعودية 1447هـ / 2026م. حاسبة النسبة الموزونة لجامعة الملك سعود، البترول، الملك عبدالعزيز، نورة، نسب القبول وشروط قبول غير السعوديين والمنح الدراسية."
+          ? "دليل القبول في الجامعات السعودية 1448هـ / 2026م. حاسبة النسبة الموزونة لجامعة الملك سعود، البترول، الملك عبدالعزيز، نورة، نسب القبول وشروط قبول غير السعوديين والمنح الدراسية."
           : currentLang === 'ur'
-          ? "سعودی جامعات کنگ سعود، کے ایف یو پی ایم اور نورة میں داخلے کے لیے موزونہ کیلکولیٹر اور غیر ملکی طلبہ کے لیے اسکالرشپ کی گائیڈ۔"
-          : "Comprehensive portal for Saudi university admissions 1447H / 2026. Interactive Weighted Percentage Calculator for KSU, KFUPM, KAU, PNU, unified portal deadlines, and resident expat scholarship guides."}
+          ? "سعودی جامعات کنگ سعود، کے ایف یو پی ایم اور نورة میں داخلے 1448ھ / 2026 کے لیے موزونہ کیلکولیٹر اور غیر ملکی طلبہ کے لیے اسکالرشپ کی گائیڈ۔"
+          : "Comprehensive portal for Saudi university admissions 1448H / 2026. Interactive Weighted Percentage Calculator for KSU, KFUPM, KAU, PNU, unified portal deadlines, and resident expat scholarship guides."}
         keywords={higherEducationKeywords}
         jsonLd={higherEducationJsonLd}
       />
@@ -467,7 +467,7 @@ const HigherEducation: React.FC = () => {
             <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-secondary text-xs font-bold uppercase tracking-[0.25em] mb-6">
               <GraduationCap size={16} />
               <span>
-                {currentLang === 'ar' ? 'قطاع التعليم والقبول الجامعي 1447هـ' : currentLang === 'ur' ? 'تعلیم اور یونیورسٹی داخلے 2026' : 'Education & Admissions 2026 / 1447H'}
+                {currentLang === 'ar' ? 'قطاع التعليم والقبول الجامعي 1448هـ / 2026' : currentLang === 'ur' ? 'تعلیم اور یونیورسٹی داخلے 1448ھ / 2026' : 'Education & Admissions 1448H / 2026'}
               </span>
             </div>
 

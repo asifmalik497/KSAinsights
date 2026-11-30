@@ -18,7 +18,8 @@ import {
   Home,
   GraduationCap,
   HeartPulse,
-  Calculator
+  Calculator,
+  Scale
 } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import { expatGuides, ExpatGuide } from '../data/expatGuides';
@@ -26,6 +27,7 @@ import { getLanguage } from '../lib/utils';
 import SEO from '../components/SEO';
 import GlobalExpatCalculator from '../components/GlobalExpatCalculator';
 import { ExpatCalculatorExplanatoryGuide } from '../components/ExpatCalculatorExplanatoryGuide';
+import QiwaTransferDiagnosticTool from '../components/QiwaTransferDiagnosticTool';
 
 const ExpatHub: React.FC = () => {
   const { t, i18n } = useTranslation();
@@ -198,6 +200,20 @@ const ExpatHub: React.FC = () => {
               </a>
 
               <a
+                href="#qiwa-transfer-diagnostic-tool"
+                className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-7 py-3.5 rounded-2xl shadow-xl hover:scale-105 active:scale-95 transition-all text-xs md:text-sm uppercase tracking-wider flex items-center gap-2"
+              >
+                <Scale size={18} className="text-emerald-950" />
+                <span>
+                  {currentLang === 'ar' 
+                    ? 'فحص أهلية نقل الكفالة في قوى' 
+                    : currentLang === 'ur' 
+                    ? 'کیوا کفالہ منتقلی اہلیت ٹول' 
+                    : 'Qiwa Transfer Eligibility Tool'}
+                </span>
+              </a>
+
+              <a
                 href="#expat-guides-section"
                 className="bg-white hover:bg-gray-50 text-primary font-bold px-6 py-3.5 rounded-2xl border border-gray-200 shadow-sm transition-all text-xs md:text-sm uppercase tracking-wider flex items-center gap-2"
               >
@@ -276,6 +292,9 @@ const ExpatHub: React.FC = () => {
 
         {/* Global Expat Residency, Visa & Labor Law Calculator Suite */}
         <GlobalExpatCalculator />
+
+        {/* Interactive Qiwa Job Transfer Eligibility & Statutory Notice Diagnostic Engine */}
+        <QiwaTransferDiagnosticTool />
 
         {/* Dedicated 4-Part Regulatory & Formula Explanatory Guide for SEO Dominance */}
         <ExpatCalculatorExplanatoryGuide currentLang={currentLang} />

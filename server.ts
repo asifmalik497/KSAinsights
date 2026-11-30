@@ -208,11 +208,12 @@ async function startServer() {
   // Trust Google Cloud Run Layer 7 reverse proxies for accurate HTTPS and host resolution
   app.set("trust proxy", true);
 
-  // In development (AI Studio preview), server must run on port 3000 (nginx listens on 8080).
-  // In production (Cloud Run), server listens on PORT provided by Cloud Run (8080).
+  // In development (AI Studio preview), server must ALWAYS run on port 3000 (nginx listens on 8080 and proxies to 3000).
+  // In production (Cloud Run standalone container), server listens on PORT provided by Cloud Run (8080).
   const portArgIndex = process.argv.indexOf("--port");
   const portFromArg = portArgIndex !== -1 && process.argv[portArgIndex + 1] ? Number(process.argv[portArgIndex + 1]) : undefined;
-  const PORT = portFromArg || (process.env.NODE_ENV === "production" ? (Number(process.env.PORT) || 8080) : (Number(process.env.PORT) || 3000));
+  const isProd = process.env.NODE_ENV === "production";
+  const PORT = portFromArg || (isProd ? (Number(process.env.PORT) || 8080) : 3000);
 
   app.use(express.json());
 
@@ -586,8 +587,8 @@ async function startServer() {
         ar: a.title?.ar || a.title?.en || 'تنبيه استراتيجي',
         ur: a.title?.ur || a.title?.en || 'Strategic Alert',
         summary_en: a.summary?.en || '',
-        summary_ar: a.summary?.ar || '',
-        summary_ur: a.summary?.ur || '',
+        summary_ar: a.summary?.ar || a.summary?.en || '',
+        summary_ur: a.summary?.ur || a.summary?.en || '',
         source: `${a.source || 'Intelligence Engine'} (${a.date || 'Recent'})`,
         postId: a.id
       }));
@@ -1254,6 +1255,7 @@ Sitemap: ${domain}/sitemap.xml`;
       { path: "blog", changefreq: "daily", priority: "0.9" },
       { path: "news", changefreq: "hourly", priority: "0.9" },
       { path: "higher-education", changefreq: "daily", priority: "0.9" },
+      { path: "certifications/ai-900", changefreq: "weekly", priority: "0.8" },
       { path: "guides", changefreq: "weekly", priority: "0.8" },
       { path: "faq", changefreq: "weekly", priority: "0.8" },
       { path: "expat-hub", changefreq: "weekly", priority: "0.8" },
@@ -1284,25 +1286,32 @@ Sitemap: ${domain}/sitemap.xml`;
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  ${staticPages.map(p => `
+  ${staticPages.map(p => {
+    const locUrl = p.path ? `${domain}/${p.path}` : `${domain}/`;
+    const arUrl = p.path ? `${domain}/${p.path}?lng=ar` : `${domain}/?lng=ar`;
+    const urUrl = p.path ? `${domain}/${p.path}?lng=ur` : `${domain}/?lng=ur`;
+    return `
   <url>
-    <loc>${domain}/${p.path}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${domain}/${p.path}${p.path ? '?lng=en' : '?lng=en'}"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${domain}/${p.path}${p.path ? '?lng=ar' : '?lng=ar'}"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="${domain}/${p.path}${p.path ? '?lng=ur' : '?lng=ur'}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${domain}/${p.path}${p.path ? '?lng=en' : '?lng=en'}"/>
+    <loc>${locUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${locUrl}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="${arUrl}"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="${urUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${locUrl}"/>
     <lastmod>${currentDate}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
-  </url>`).join("")}
+  </url>`;
+  }).join("")}
   ${allBlogIds.map(id => {
     const isTrending = id === 'complete-qiwa-labor-law-iqama-guide-2026' || id === 'riyadh-jeddah-96-national-day-events-discounts-guide' || id === 'ksa-national-defence-day-air-shows-2026' || id === 'saudi-squad-khaleeji-27-jeddah-2026';
+    const postUrl = `${domain}/blog/${id}`;
     return `
   <url>
-    <loc>${domain}/blog/${id}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${domain}/blog/${id}?lng=en"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="${domain}/blog/${id}?lng=ar"/>
-    <xhtml:link rel="alternate" hreflang="ur" href="${domain}/blog/${id}?lng=ur"/>
+    <loc>${postUrl}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${postUrl}"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="${postUrl}?lng=ar"/>
+    <xhtml:link rel="alternate" hreflang="ur" href="${postUrl}?lng=ur"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${postUrl}"/>
     <lastmod>${currentDate}</lastmod>
     <changefreq>${isTrending ? 'daily' : 'monthly'}</changefreq>
     <priority>${isTrending ? '1.0' : '0.8'}</priority>
@@ -1314,156 +1323,468 @@ Sitemap: ${domain}/sitemap.xml`;
     res.send(xml);
   });
 
-  // --- Dynamic SEO Metadata Injection for Bots & Search Engines ---
+  // --- Dynamic SEO Metadata & Semantic Noscript Injection for Bots & Search Engines ---
 
-  const PAGE_METADATA: Record<string, { title: string; description: string; ogImage?: string }> = {
+  type LangCode = 'en' | 'ar' | 'ur';
+  interface LocalizedPageMeta {
+    title: { en: string; ar: string; ur: string };
+    description: { en: string; ar: string; ur: string };
+    keywords?: string;
+    ogImage?: string;
+  }
+
+  const PAGE_METADATA: Record<string, LocalizedPageMeta> = {
     "/": {
-      title: "KSA Insights | رؤى السعودية | Expert Business & Education Consultancy",
-      description: "منصة استشارات الأعمال وتأسيس الشركات، حاسبة النسبة الموزونة للجامعات 1447، وأخبار الاستثمار في السعودية وفق رؤية 2030."
+      title: {
+        en: "KSA Insights | Expert Saudi Business Consultancy, Education & Vision 2030",
+        ar: "رؤى السعودية | استشارات الأعمال والتعليم وحاسبة النسبة الموزونة 1448هـ / 2026",
+        ur: "کے ایس اے انسائٹس | سعودی بزنس، تعلیم اور ویژن 2030 رہنمائی 1448ھ / 2026"
+      },
+      description: {
+        en: "Authoritative intelligence portal for Saudi Vision 2030, MISA business setup, 1448H/2026 university Mawzoonah calculator, Qiwa labor law, and regulatory news.",
+        ar: "منصة رؤى السعودية: استشارات الأعمال، تأسيس الشركات، حاسبة النسبة الموزونة للجامعات 1448هـ / 2026، وأخبار الأنظمة والاستثمار في المملكة العربية السعودية.",
+        ur: "سعودی عرب میں کاروبار، میزا لائسنس، یونیورسٹی موزونہ کیلکولیٹر 1448ھ / 2026، قوى لیبر قوانین اور ویژن 2030 کی مستند رہنمائی۔"
+      }
     },
     "/higher-education": {
-      title: "حاسبة النسبة الموزونة 1447 والقبول الجامعي الموحد | KSA Insights",
-      description: "احسب نسبتك الموزونة للجامعات السعودية 1447 بدقة للقبول في جامعة الملك سعود، البترول، الملك عبدالعزيز وغيرها."
+      title: {
+        en: "Education in KSA | University Admissions & Mawzoonah Calculator 1448H / 2026",
+        ar: "حاسبة النسبة الموزونة 1448هـ / 2026 والقبول الجامعي الموحد | رؤى السعودية",
+        ur: "سعودی جامعات میں داخلے اور موزونہ کیلکولیٹر 1448ھ / 2026 | KSA Insights"
+      },
+      description: {
+        en: "Comprehensive 1448H/2026 Saudi university admissions portal with interactive Mawzoonah calculator for KSU, KFUPM, KAU, PNU, Qudurat/Tahsili weights, and academic calendar.",
+        ar: "احسب نسبتك الموزونة للجامعات السعودية 1448هـ / 2026 بدقة للقبول في جامعة الملك سعود، البترول، الملك عبدالعزيز ونورة مع التقويم الأكاديمي وضوابط القبول.",
+        ur: "سعودی جامعات کنگ سعود، کے ایف یو پی ایم اور کنگ عبدالعزیز میں داخلے 1448ھ / 2026 کے لیے موزونہ کیلکولیٹر، قدرات و تحصیلی ویٹیج اور تعلیمی کیلنڈر۔"
+      }
+    },
+    "/certifications/ai-900": {
+      title: {
+        en: "Microsoft AI-900 & HRDF (Hadaf) Certification Hub 2026 | KSA Insights",
+        ar: "شهادة Microsoft AI-900 ودعم صندوق تنمية الموارد البشرية هدف 2026 | رؤى السعودية",
+        ur: "مائیکروسافٹ AI-900 اور ہدف (HRDF) سرٹیفیکیشن گائیڈ 2026 | KSA Insights"
+      },
+      description: {
+        en: "Prepare for Microsoft Azure AI-900 with HRDF (Hadaf) exam fee reimbursement guidelines and Vision 2030 sovereign cloud career tracks in Saudi Arabia.",
+        ar: "دليل الاستعداد لاختبار Microsoft AI-900 وآلية استرداد الرسوم عبر دعم الشهادات الاحترافية من صندوق هدف 2026.",
+        ur: "سعودی عرب میں مائیکروسافٹ AI-900 سرٹیفیکیشن کی تیاری اور ہدف (HRDF) فیس واپسی کی مکمل رہنمائی۔"
+      }
     },
     "/blog": {
-      title: "مدونة رؤى السعودية للأعمال والاستثمار والتعليم | KSA Insights Blog",
-      description: "مقالات استراتيجية وتحليلات موثوقة حول تأسيس الشركات، تأشيرات الإقامة المميزة، والأنظمة التعليمية في المملكة."
+      title: {
+        en: "Strategic Reports & Research Blog | KSA Insights",
+        ar: "مدونة رؤى السعودية للأعمال والاستثمار والتعليم 2026 | KSA Insights",
+        ur: "اسٹریٹجک بلاگ اور تحقیقی رپورٹس | KSA Insights"
+      },
+      description: {
+        en: "In-depth bilingual and trilingual research reports on Saudi Vision 2030, Qiwa labor law, MISA licensing, Premium Residency, and education reforms.",
+        ar: "مقالات استراتيجية وتحليلات موثوقة حول تأسيس الشركات، نظام العمل ومنصة قوى، الإقامة المميزة، والأنظمة التعليمية في المملكة.",
+        ur: "سعودی عرب میں سرمایہ کاری، قوى لیبر قانون، پریمیم ریزیڈنسی اور تعلیمی اصلاحات پر جامع تحقیقی رپورٹس۔"
+      }
     },
     "/news": {
-      title: "أخبار السعودية الاقتصادية والاستثمارية | KSA Insights News Pulse",
-      description: "تغطية فورية لأحدث التطورات الاقتصادية، تراخيص وزارة الاستثمار (ميزا)، ومشاريع رؤية السعودية 2030."
+      title: {
+        en: "Saudi Strategic & Regulatory News Pulse | KSA Insights",
+        ar: "أخبار السعودية الاقتصادية والتنظيمية المباشرة 2026 | رؤى السعودية",
+        ur: "سعودی معاشی و ریگولیٹری خبریں 2026 | KSA Insights"
+      },
+      description: {
+        en: "Live briefings on Saudi ministry announcements, MISA investment updates, Jawazat residency rules, SAMA directives, and Vision 2030 milestones.",
+        ar: "تغطية فورية لأحدث التطورات الاقتصادية وتحديثات الوزارات السعودية وتراخيص الاستثمار ومشاريع رؤية 2030.",
+        ur: "سعودی وزارتوں کے تازہ ترین اعلانات، میزا سرمایہ کاری اپ ڈیٹس، جوازات قوانین اور ویژن 2030 کی خبریں۔"
+      }
     },
     "/guides": {
-      title: "أدلة المستثمرين ورواد الأعمال في المملكة | KSA Guides Hub",
-      description: "أدلة إجرائية شاملة لتأسيس الشركات في الرياض، استخراج السجل التجاري، والحصول على التراخيص الأجنبية."
+      title: {
+        en: "Saudi Vision 2030 Executive Guides Hub | KSA Insights",
+        ar: "أدلة المستثمرين ورواد الأعمال في المملكة | KSA Guides Hub",
+        ur: "سعودی ویژن 2030 ایگزیکٹو گائیڈز | KSA Insights"
+      },
+      description: {
+        en: "Step-by-step procedural guides for MISA business setup in Riyadh, Commercial Registration (CR), Saudization, and compliance in Saudi Arabia.",
+        ar: "أدلة إجرائية شاملة لتأسيس الشركات في الرياض، استخراج السجل التجاري، نسب التوطين، والحصول على التراخيص الأجنبية.",
+        ur: "ریاض میں کمپنی رجسٹریشن، کمرشل رجسٹریشن (CR)، سعودائزیشن اور میزا لائسنسنگ کی مکمل رہنمائی۔"
+      }
     },
     "/faq": {
-      title: "الأسئلة الشائعة حول الاستثمار والتعليم في السعودية | KSA FAQ",
-      description: "إجابات الخبراء عن أسئلة ترخيص ميزا، الإقامة المميزة، النسبة الموزونة 1447، وإجراءات تأسيس الشركات."
+      title: {
+        en: "Saudi Business, Qiwa & University Admissions FAQ (1448H/2026) | KSA Insights",
+        ar: "الأسئلة الشائعة حول الاستثمار والتعليم 1448هـ / 2026 في السعودية | KSA FAQ",
+        ur: "سعودی بزنس، قوى اور یونیورسٹی داخلوں کے عمومی سوالات | KSA FAQ"
+      },
+      description: {
+        en: "Expert answers on MISA licensing, Premium Residency, 1448H/2026 Mawzoonah score calculations, Qiwa job transfers, and Saudi company formation.",
+        ar: "إجابات الخبراء عن أسئلة ترخيص ميزا، الإقامة المميزة، النسبة الموزونة 1448هـ / 2026، نقل الكفالة عبر قوى، وتأسيس الشركات.",
+        ur: "میزا لائسنس، پریمیم ریزیڈنسی، 1448ھ/2026 موزونہ کیلکولیٹر، قوى کفالہ ٹرانسفر اور کمپنی رجسٹریشن کے سوالات کے جوابات۔"
+      }
     },
     "/expat-hub": {
-      title: "دليل المقيمين والمغتربين في السعودية | Expat Hub KSA",
-      description: "دليلك الشامل للحياة والعمل في المملكة: أنظمة العمل، تكاليف المعيشة، منصة أبشر، وتأشيرات العمل والإقامة."
+      title: {
+        en: "Expat Hub, Qiwa Transfer & End-of-Service Calculator | KSA Insights",
+        ar: "دليل المقيمين في السعودية وحاسبة نهاية الخدمة وقوى | Expat Hub KSA",
+        ur: "ایکسپٹ پورٹل، قوى ٹرانسفر اور اینڈ آف سروس کیلکولیٹر | KSA Insights"
+      },
+      description: {
+        en: "Interactive Saudi labor law diagnostic tools, End-of-Service Benefits (EOSB) calculator, Iqama renewal rules, and expat cost-of-living guides.",
+        ar: "دليلك الشامل للحياة والعمل في المملكة: حاسبة مكافأة نهاية الخدمة، نقل الخدمات عبر قوى، منصة أبشر، وأنظمة الإقامة والعمل.",
+        ur: "سعودی عرب میں مقیم غیر ملکیوں کے لیے اینڈ آف سروس بینیفٹ کیلکولیٹر، قوى ٹرانسفر گائیڈ اور اقامہ قوانین۔"
+      }
     },
     "/services": {
-      title: "خدمات الاستشارات الاستثمارية وتأسيس الأعمال | KSA Services",
-      description: "استشارات مهنية متكاملة لرواد الأعمال والشركات العالمية لدخول السوق السعودي والحصول على التراخيص."
+      title: {
+        en: "Market Insights & Advisory Services | KSA Insights",
+        ar: "خدمات الاستشارات الاستثمارية وتأسيس الأعمال | KSA Services",
+        ur: "مارکیٹ انٹیلیجنس اور بزنس ایڈوائزری سروسز | KSA Insights"
+      },
+      description: {
+        en: "Professional market intelligence and strategic market-entry advisory for global companies and investors expanding into Saudi Arabia.",
+        ar: "استشارات مهنية متكاملة لرواد الأعمال والشركات العالمية لدخول السوق السعودي والحصول على التراخيص.",
+        ur: "سعودی مارکیٹ میں داخلے اور کاروباری توسیع کے لیے پیشہ ورانہ مشاورتی خدمات۔"
+      }
     },
     "/consultancy": {
-      title: "استشارات الاستثمار ودخول السوق السعودي | KSA Consultancy",
-      description: "خدمات استشارية استراتيجية مخصصة للشركات والمستثمرين للتوسع في المملكة العربية السعودية."
+      title: {
+        en: "Saudi Market Entry & MISA Investment Consultancy | KSA Insights",
+        ar: "استشارات الاستثمار ودخول السوق السعودي | KSA Consultancy",
+        ur: "سعودی مارکیٹ انٹری اور میزا انویسٹمنٹ کنسلٹنسی | KSA Insights"
+      },
+      description: {
+        en: "Bespoke strategic consultancy for MISA foreign investment licenses, corporate structuring, and regulatory compliance across Saudi Arabia.",
+        ar: "خدمات استشارية استراتيجية مخصصة للشركات والمستثمرين للتوسع وتأسيس الكيانات القانونية في المملكة العربية السعودية.",
+        ur: "سعودی عرب میں غیر ملکی سرمایہ کاری لائسنسنگ اور کارپوریٹ سیٹ اپ کے لیے خصوصی مشاورت۔"
+      }
     },
     "/about": {
-      title: "عن منصة رؤى السعودية | About KSA Insights Portal",
-      description: "المنصة الرائدة للتحليلات الاقتصادية والحلول الاستشارية الموجهة للمستثمرين والطلاب والمقيمين في المملكة."
+      title: {
+        en: "About KSA Insights Editorial & Advisory Council | KSA Insights",
+        ar: "عن منصة رؤى السعودية | About KSA Insights",
+        ur: "کے ایس اے انسائٹس کے بارے میں | About KSA Insights"
+      },
+      description: {
+        en: "Learn about KSA Insights' mission providing fact-verified bilingual intelligence on Saudi Vision 2030, regulatory policy, and higher education.",
+        ar: "تعرف على رسالة منصة رؤى السعودية في تقديم التحليلات الاقتصادية والحلول الاستشارية الموثوقة للمستثمرين والطلاب والمقيمين.",
+        ur: "سعودی ویژن 2030، قوانین اور اعلیٰ تعلیم پر مستند معلومات فراہم کرنے والے ادارتی پلیٹ فارم کے ایس اے انسائٹس کا تعارف۔"
+      }
     },
     "/contact": {
-      title: "اتصل بنا للاستشارات الاستثمارية والتعليمية | Contact KSA Insights",
-      description: "تواصل مباشرة مع مستشارينا في الرياض وجدة للحصول على استشارات مخصصة وتأسيس الشركات."
+      title: {
+        en: "Contact KSA Insights | Riyadh & Jeddah Advisory Inquiries",
+        ar: "اتصل بنا للاستشارات الاستثمارية والتعليمية | Contact KSA Insights",
+        ur: "رابطہ کریں | کے ایس اے انسائٹس"
+      },
+      description: {
+        en: "Connect with KSA Insights advisors for Saudi investment licensing, regulatory briefings, and institutional education inquiries.",
+        ar: "تواصل مباشرة مع مستشاري رؤى السعودية للحصول على استشارات مخصصة لتأسيس الشركات والفرص الاستثمارية.",
+        ur: "سعودی عرب میں سرمایہ کاری، لائسنسنگ اور تعلیمی رہنمائی کے لیے ہماری مشاورتی ٹیم سے رابطہ کریں۔"
+      }
     },
     "/privacy-policy": {
-      title: "سياسة الخصوصية وحماية البيانات | Privacy Policy | KSA Insights",
-      description: "سياسة الخصوصية وشروط الاستخدام وحماية البيانات الشخصية لزوار منصة رؤى السعودية."
+      title: {
+        en: "Privacy Policy & PDPL Compliance | KSA Insights",
+        ar: "سياسة الخصوصية وحماية البيانات الشخصية | Privacy Policy | KSA Insights",
+        ur: "پرائیویسی پالیسی اور ڈیٹا تحفظ | KSA Insights"
+      },
+      description: {
+        en: "Privacy policy, data protection practices aligned with Saudi PDPL, and terms of use for KSA Insights visitors.",
+        ar: "سياسة الخصوصية وشروط الاستخدام وحماية البيانات الشخصية وفق الأنظمة المعتمدة لزوار منصة رؤى السعودية.",
+        ur: "کے ایس اے انسائٹس کے صارفین کے لیے پرائیویسی پالیسی اور ڈیٹا کے تحفظ کے اصول۔"
+      }
     }
   };
 
-  function injectMetadata(html: string, reqPath: string, domain: string): string {
-    const cleanPath = reqPath.split('?')[0].replace(/\/$/, '') || '/';
-    let title = "KSA Insights | رؤى السعودية | Expert Business & Education Consultancy";
-    let description = "منصة رؤى السعودية: استشارات الأعمال، تأسيس الشركات، حاسبة النسبة الموزونة للجامعات 1447، وأخبار الأنظمة والاستثمار في المملكة العربية السعودية.";
-    let image = `${domain}/images/saudi_airshow_formation_1789755150950.jpg`;
-    const canonicalUrl = `${domain}${cleanPath === '/' ? '' : cleanPath}`;
+  PAGE_METADATA["/ai-certifications"] = PAGE_METADATA["/certifications/ai-900"];
+  PAGE_METADATA["/ai-900"] = PAGE_METADATA["/certifications/ai-900"];
+  PAGE_METADATA["/expat-calculator"] = PAGE_METADATA["/expat-hub"];
+  PAGE_METADATA["/iqama-calculator"] = PAGE_METADATA["/expat-hub"];
+  PAGE_METADATA["/exit-reentry-calculator"] = PAGE_METADATA["/expat-hub"];
+  PAGE_METADATA["/qiwa-calculator"] = PAGE_METADATA["/expat-hub"];
 
-    let articleKeywords = "";
+  function escapeHtml(str: string): string {
+    return (str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function stripMarkdownForSummary(md: string, maxLen = 1400): string {
+    if (!md) return "";
+    const plain = md
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/!\[.*?\]\(.*?\)/g, "")
+      .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+      .replace(/[#>*_`~|-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    return plain.length > maxLen ? `${plain.slice(0, maxLen).trim()}...` : plain;
+  }
+
+  function injectMetadata(html: string, reqOriginalUrl: string, domain: string): string {
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(reqOriginalUrl || "/", domain);
+    } catch {
+      parsedUrl = new URL("/", domain);
+    }
+
+    const cleanPath = parsedUrl.pathname.replace(/\/$/, '') || '/';
+    const rawLng = (parsedUrl.searchParams.get('lng') || '').toLowerCase();
+    const lang: LangCode = rawLng.startsWith('ar') ? 'ar' : rawLng.startsWith('ur') ? 'ur' : 'en';
+    const dir = lang === 'ar' || lang === 'ur' ? 'rtl' : 'ltr';
+
+    const pageBaseUrl = cleanPath === '/' ? `${domain}/` : `${domain}${cleanPath}`;
+    const arUrl = cleanPath === '/' ? `${domain}/?lng=ar` : `${domain}${cleanPath}?lng=ar`;
+    const urUrl = cleanPath === '/' ? `${domain}/?lng=ur` : `${domain}${cleanPath}?lng=ur`;
+    const canonicalUrl = lang === 'ar' ? arUrl : lang === 'ur' ? urUrl : pageBaseUrl;
+
+    const defaultMeta = PAGE_METADATA["/"];
+    let title = defaultMeta.title[lang];
+    let description = defaultMeta.description[lang];
+    let keywords = lang === 'ar'
+      ? "رؤية السعودية 2030, الاستثمار في السعودية, النسبة الموزونة 1448, القبول الجامعي 2026, ترخيص ميزا, منصة قوى, الإقامة المميزة"
+      : lang === 'ur'
+      ? "سعودی ویژن 2030, میزا لائسنس, سعودی یونیورسٹی داخلے 1448ھ, موزونہ کیلکولیٹر 2026, قوى لیبر قانون"
+      : "Saudi Vision 2030, MISA investment license, Mawzoonah calculator 1448H, Saudi university admissions 2026, Qiwa labor law";
+    let image = `${domain}/images/saudi_airshow_formation_1789755150950.jpg`;
+    let isBlogArticle = false;
+    let matchedPost: (typeof staticPosts)[number] | undefined;
+
     if (cleanPath.startsWith('/blog/')) {
-      const postId = cleanPath.replace('/blog/', '');
-      const post = staticPosts.find(p => p.id === postId);
-      if (post) {
-        const postTitle = post.title?.ar || post.title?.en || "KSA Insights Blog";
-        const postExcerpt = post.excerpt?.ar || post.excerpt?.en || post.excerpt?.ur || "";
+      const postId = decodeURIComponent(cleanPath.replace('/blog/', '')).trim();
+      const norm = (s: string) => s.toLowerCase().replace(/defence/g, 'defense').replace(/[^a-z0-9]/g, '');
+      const targetNorm = norm(postId);
+      matchedPost = staticPosts.find(p => p.id === postId || p.id.toLowerCase() === postId.toLowerCase()) ||
+        staticPosts.find(p => norm(p.id) === targetNorm);
+
+      if (matchedPost) {
+        isBlogArticle = true;
+        const postTitle = matchedPost.title?.[lang] || matchedPost.title?.en || matchedPost.title?.ar || "KSA Insights Blog";
+        const postExcerpt = matchedPost.excerpt?.[lang] || matchedPost.excerpt?.en || matchedPost.excerpt?.ar || "";
         title = `${postTitle} | KSA Insights`;
-        description = postExcerpt;
-        const postImg = post.images?.[0];
+        description = postExcerpt || description;
+        const postImg = matchedPost.images?.[0];
         if (postImg) {
           image = postImg.startsWith('http') ? postImg : `${domain}${postImg.startsWith('/') ? '' : '/'}${postImg}`;
         }
-        if (post.keywords) {
-          if (Array.isArray(post.keywords)) {
-            articleKeywords = post.keywords.join(', ');
+        if (matchedPost.keywords) {
+          if (Array.isArray(matchedPost.keywords)) {
+            keywords = matchedPost.keywords.join(', ');
           } else {
-            const kw = post.keywords as { ar?: string[]; ur?: string[]; en?: string[] };
-            articleKeywords = [
-              ...(kw.ar || []),
-              ...(kw.ur || []),
-              ...(kw.en || [])
-            ].join(', ');
+            const kw = matchedPost.keywords as { ar?: string[]; ur?: string[]; en?: string[] };
+            keywords = Array.from(new Set([...(kw[lang] || []), ...(kw.en || []), ...(kw.ar || [])])).join(', ');
           }
         }
       }
     } else if (PAGE_METADATA[cleanPath]) {
       const meta = PAGE_METADATA[cleanPath];
-      title = meta.title;
-      description = meta.description;
+      title = meta.title[lang];
+      description = meta.description[lang];
       if (meta.ogImage) {
         image = meta.ogImage.startsWith('http') ? meta.ogImage : `${domain}${meta.ogImage}`;
       }
     }
 
-    let modified = html.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
-    if (modified.includes('<meta name="description"')) {
-      modified = modified.replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, `<meta name="description" content="${description}" />`);
-    }
-    if (modified.includes('<link rel="canonical"')) {
-      modified = modified.replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
+    // Build page-specific semantic <noscript> summary HTML for crawlers
+    let noscriptSectionHtml = "";
+    if (matchedPost) {
+      const pTitle = matchedPost.title?.[lang] || matchedPost.title?.en || "";
+      const pExcerpt = matchedPost.excerpt?.[lang] || matchedPost.excerpt?.en || "";
+      const pContent = stripMarkdownForSummary(matchedPost.content?.[lang] || matchedPost.content?.en || "", 1800);
+      const relatedLinks = staticPosts
+        .filter(p => p.id !== matchedPost!.id)
+        .slice(0, 6)
+        .map(p => `<li><a href="/blog/${escapeHtml(p.id)}">${escapeHtml(p.title?.[lang] || p.title?.en || p.id)}</a></li>`)
+        .join("\n          ");
+
+      noscriptSectionHtml = `
+      <main lang="${lang}" dir="${dir}">
+        <article>
+          <h1>${escapeHtml(pTitle)}</h1>
+          <p><strong>${escapeHtml(matchedPost.category)}</strong> | <time>${escapeHtml(matchedPost.date)}</time> | ${escapeHtml(matchedPost.author)}</p>
+          <p>${escapeHtml(pExcerpt)}</p>
+          <p>${escapeHtml(pContent)}</p>
+        </article>
+        <section>
+          <h2>Related KSA Insights Reports</h2>
+          <ul>
+          ${relatedLinks}
+          </ul>
+        </section>
+      </main>`;
+    } else if (cleanPath === '/blog') {
+      const articleList = staticPosts
+        .slice(0, 28)
+        .map(p => `<li><a href="/blog/${escapeHtml(p.id)}">${escapeHtml(p.title?.[lang] || p.title?.en || p.id)}</a> — ${escapeHtml(p.excerpt?.[lang] || p.excerpt?.en || '')}</li>`)
+        .join("\n          ");
+      noscriptSectionHtml = `
+      <main lang="${lang}" dir="${dir}">
+        <h1>${escapeHtml(title)}</h1>
+        <p>${escapeHtml(description)}</p>
+        <ul>
+          ${articleList}
+        </ul>
+      </main>`;
+    } else {
+      const featuredLinks = staticPosts
+        .slice(0, 6)
+        .map(p => `<li><a href="/blog/${escapeHtml(p.id)}">${escapeHtml(p.title?.[lang] || p.title?.en || p.id)}</a></li>`)
+        .join("\n          ");
+      noscriptSectionHtml = `
+      <main lang="${lang}" dir="${dir}">
+        <h1>${escapeHtml(title)}</h1>
+        <p>${escapeHtml(description)}</p>
+        <section>
+          <h2>Featured KSA Insights Analysis (1448H / 2026)</h2>
+          <ul>
+          ${featuredLinks}
+          </ul>
+        </section>
+      </main>`;
     }
 
-    const isBlogArticle = cleanPath.startsWith('/blog/');
-    const jsonLdArticle = isBlogArticle ? `
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      "headline": ${JSON.stringify(title)},
-      "description": ${JSON.stringify(description)},
-      "image": [${JSON.stringify(image)}],
-      "datePublished": "2026-09-19T08:00:00+03:00",
-      "dateModified": "2026-09-19T19:00:00+03:00",
-      "keywords": ${JSON.stringify(articleKeywords || "")},
-      "author": {
-        "@type": "Organization",
-        "name": "KSA Insights Editorial Desk",
-        "url": "${domain}"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "KSA Insights",
-        "url": "${domain}",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "${domain}/images/favicon.png"
+    const noscriptHtml = `<noscript>
+      <header>
+        <nav aria-label="Primary Navigation">
+          <a href="/">Home</a> |
+          <a href="/higher-education">Education &amp; Mawzoonah 1448H/2026</a> |
+          <a href="/blog">Blog</a> |
+          <a href="/news">News</a> |
+          <a href="/guides">Guides</a> |
+          <a href="/expat-hub">Expat Hub</a> |
+          <a href="/faq">FAQ</a> |
+          <a href="/consultancy">Consultancy</a> |
+          <a href="/about">About</a> |
+          <a href="/contact">Contact</a>
+        </nav>
+      </header>${noscriptSectionHtml}
+    </noscript>`;
+
+    const jsonLdGraph = isBlogArticle && matchedPost
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "NewsArticle",
+              "headline": title,
+              "description": description,
+              "image": [image],
+              "datePublished": matchedPost.date || "2026-09-19",
+              "dateModified": matchedPost.date || "2026-09-19",
+              "keywords": keywords,
+              "inLanguage": lang,
+              "author": {
+                "@type": "Person",
+                "name": matchedPost.author || "KSA Insights Editorial Desk",
+                "url": `${domain}/about`
+              },
+              "publisher": {
+                "@type": "Organization",
+                "name": "KSA Insights | رؤى السعودية",
+                "url": domain,
+                "logo": {
+                  "@type": "ImageObject",
+                  "url": `${domain}/images/saudi_airshow_formation_1789755150950.jpg`
+                }
+              },
+              "mainEntityOfPage": {
+                "@type": "WebPage",
+                "@id": canonicalUrl
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": `${domain}/` },
+                { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${domain}/blog` },
+                { "@type": "ListItem", "position": 3, "name": title, "item": canonicalUrl }
+              ]
+            }
+          ]
         }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "${canonicalUrl}"
-      }
+      : {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": `${canonicalUrl}#webpage`,
+              "url": canonicalUrl,
+              "name": title,
+              "description": description,
+              "inLanguage": lang,
+              "isPartOf": { "@id": `${domain}/#website` }
+            },
+            {
+              "@type": "WebSite",
+              "@id": `${domain}/#website`,
+              "url": `${domain}/`,
+              "name": "KSA Insights | رؤى السعودية",
+              "description": PAGE_METADATA["/"].description.en,
+              "publisher": { "@id": `${domain}/#organization` },
+              "inLanguage": ["en", "ar", "ur"],
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": `${domain}/blog?search={search_term_string}`,
+                "query-input": "required name=search_term_string"
+              }
+            },
+            {
+              "@type": "Organization",
+              "@id": `${domain}/#organization`,
+              "name": "KSA Insights | رؤى السعودية",
+              "url": `${domain}/`,
+              "logo": {
+                "@type": "ImageObject",
+                "url": `${domain}/images/saudi_airshow_formation_1789755150950.jpg`
+              },
+              "sameAs": ["https://twitter.com/ksainsights"]
+            }
+          ]
+        };
+
+    const ogLocale = lang === 'ar' ? 'ar_SA' : lang === 'ur' ? 'ur_PK' : 'en_US';
+
+    // Strip any pre-existing SEO-managed head tags & noscript so there are ZERO duplicates
+    let cleaned = html
+      .replace(/<html[^>]*>/i, `<html lang="${lang}" dir="${dir}">`)
+      .replace(/<title[^>]*>[\s\S]*?<\/title>\s*/gi, '')
+      .replace(/<meta\b[^>]*\b(?:name|property)=["'](?:description|keywords|robots|og:[^"']*|twitter:[^"']*)["'][^>]*>\s*/gi, '')
+      .replace(/<link\b[^>]*\brel=["'](?:canonical|alternate)["'][^>]*>\s*/gi, '')
+      .replace(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '')
+      .replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '');
+
+    const seoHeadTags = `
+    <title data-ssr-seo="true">${escapeHtml(title)}</title>
+    <meta data-ssr-seo="true" name="description" content="${escapeHtml(description)}" />
+    <meta data-ssr-seo="true" name="keywords" content="${escapeHtml(keywords)}" />
+    <meta data-ssr-seo="true" name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link data-ssr-seo="true" rel="canonical" href="${canonicalUrl}" />
+    <link data-ssr-seo="true" rel="alternate" hreflang="en" href="${pageBaseUrl}" />
+    <link data-ssr-seo="true" rel="alternate" hreflang="ar" href="${arUrl}" />
+    <link data-ssr-seo="true" rel="alternate" hreflang="ur" href="${urUrl}" />
+    <link data-ssr-seo="true" rel="alternate" hreflang="x-default" href="${pageBaseUrl}" />
+    <meta data-ssr-seo="true" property="og:type" content="${isBlogArticle ? 'article' : 'website'}" />
+    <meta data-ssr-seo="true" property="og:site_name" content="KSA Insights | رؤى السعودية" />
+    <meta data-ssr-seo="true" property="og:url" content="${canonicalUrl}" />
+    <meta data-ssr-seo="true" property="og:title" content="${escapeHtml(title)}" />
+    <meta data-ssr-seo="true" property="og:description" content="${escapeHtml(description)}" />
+    <meta data-ssr-seo="true" property="og:image" content="${escapeHtml(image)}" />
+    <meta data-ssr-seo="true" property="og:locale" content="${ogLocale}" />
+    <meta data-ssr-seo="true" property="og:locale:alternate" content="en_US" />
+    <meta data-ssr-seo="true" property="og:locale:alternate" content="ar_SA" />
+    <meta data-ssr-seo="true" property="og:locale:alternate" content="ur_PK" />
+    <meta data-ssr-seo="true" name="twitter:card" content="summary_large_image" />
+    <meta data-ssr-seo="true" name="twitter:site" content="@ksainsights" />
+    <meta data-ssr-seo="true" name="twitter:title" content="${escapeHtml(title)}" />
+    <meta data-ssr-seo="true" name="twitter:description" content="${escapeHtml(description)}" />
+    <meta data-ssr-seo="true" name="twitter:image" content="${escapeHtml(image)}" />
+    <script data-ssr-seo="true" type="application/ld+json">${JSON.stringify(jsonLdGraph)}</script>`;
+
+    cleaned = cleaned.replace('</head>', `${seoHeadTags}\n  </head>`);
+    if (cleaned.includes('<div id="root"></div>')) {
+      cleaned = cleaned.replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscriptHtml}`);
     }
-    </script>` : '';
-
-    const keywordsTag = articleKeywords ? `\n    <meta name="keywords" content="${articleKeywords.replace(/"/g, '&quot;')}" />` : '';
-    const seoTags = `
-    ${!modified.includes('<link rel="canonical"') ? `<link rel="canonical" href="${canonicalUrl}" />` : ''}${keywordsTag}
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="${canonicalUrl}" />
-    <meta property="og:title" content="${title}" />
-    <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="${image}" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="${title}" />
-    <meta name="twitter:description" content="${description}" />
-    <meta name="twitter:image" content="${image}" />${jsonLdArticle}`;
-
-    return modified.replace('</head>', `${seoTags}\n  </head>`);
+    return cleaned;
   }
 
   // --- Vite Middleware ---
@@ -1490,7 +1811,7 @@ Sitemap: ${domain}/sitemap.xml`;
         }
         if (cachedIndexHtml) {
           const domain = getRequestDomain(req);
-          const enhancedHtml = injectMetadata(cachedIndexHtml, req.path, domain);
+          const enhancedHtml = injectMetadata(cachedIndexHtml, req.originalUrl, domain);
           res.type("text/html");
           return res.send(enhancedHtml);
         }

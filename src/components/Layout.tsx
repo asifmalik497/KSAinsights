@@ -6,12 +6,12 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
 import { db, isQuotaError, isQuotaExceeded, setQuotaExceeded } from '../firebase';
 import { cn, getLanguage, findPostById } from '../lib/utils';
 import { useDevice } from '../contexts/DeviceContext';
 import { useFirebase } from '../contexts/FirebaseContext';
-import { blogPosts } from '../data/posts';
 import { BlogPost } from '../types';
 import { FALLBACK_ALERTS } from '../data/fallbackAlerts';
 import CookieConsent from './CookieConsent';
@@ -228,7 +228,15 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
 
   const [breakingNews, setBreakingNews] = React.useState<any[]>(getCombinedBreakingNews);
-  const [allBlogPosts, setAllBlogPosts] = React.useState<BlogPost[]>(blogPosts);
+  const [allBlogPosts, setAllBlogPosts] = React.useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    if (selectedNews && allBlogPosts.length === 0) {
+      import('../data/posts')
+        .then((mod) => setAllBlogPosts(mod.blogPosts))
+        .catch(() => {});
+    }
+  }, [selectedNews, allBlogPosts.length]);
 
   useEffect(() => {
     // 1. Immediately initialize with latest fallback ticker news (fresh October 2026 alerts)
@@ -451,7 +459,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   className="mx-20 text-[11px] font-bold uppercase tracking-[0.15em] hover:text-secondary transition-colors inline-flex items-center gap-4 cursor-pointer group/item"
                 >
                   <span className="font-mono text-gray-200 group-hover/item:text-secondary transition-colors">[{ i + 1 }]</span>
-                  <span className="border-b border-transparent group-hover/item:border-secondary transition-all">{news[currentLang]}</span>
+                  <span className="border-b border-transparent group-hover/item:border-secondary transition-all">{news[currentLang] || news.en}</span>
                   <ArrowRight size={10} className="text-secondary/30 group-hover/item:text-secondary transition-colors opacity-0 group-hover/item:opacity-100 -translate-x-2 group-hover/item:translate-x-0" />
                 </button>
               ))}
@@ -465,7 +473,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                   className="mx-20 text-[11px] font-bold uppercase tracking-[0.15em] hover:text-secondary transition-colors inline-flex items-center gap-4 cursor-pointer group/item"
                 >
                   <span className="font-mono text-gray-200 group-hover/item:text-secondary transition-colors">[{ i + 1 }]</span>
-                  <span className="border-b border-transparent group-hover/item:border-secondary transition-all">{news[currentLang]}</span>
+                  <span className="border-b border-transparent group-hover/item:border-secondary transition-all">{news[currentLang] || news.en}</span>
                   <ArrowRight size={10} className="text-secondary/30 group-hover/item:text-secondary transition-colors opacity-0 group-hover/item:opacity-100 -translate-x-2 group-hover/item:translate-x-0" />
                 </button>
               ))}
@@ -717,8 +725,9 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                         {fullPost.title?.[currentLang] || fullPost.title?.en || fullPost.title?.ar || fullPost.title?.ur || (typeof fullPost.title === 'string' ? fullPost.title : '')}
                       </h2>
 
-                      <div className="prose prose-xl max-w-none text-gray-500 leading-relaxed font-light">
+                      <div className="prose prose-xl max-w-none text-gray-700 leading-relaxed font-light">
                         <ReactMarkdown
+                          remarkPlugins={[remarkGfm]}
                           components={{
                             a: ({ node, ...props }) => (
                               <a 
@@ -728,9 +737,25 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                                 className="text-secondary hover:underline font-bold"
                               />
                             ),
+                            table: ({ node, ...props }) => (
+                              <div className="overflow-x-auto my-8 rounded-2xl border border-emerald-900/10 shadow-md bg-white p-2">
+                                <table {...props} className="min-w-full text-sm border-collapse" />
+                              </div>
+                            ),
+                            thead: ({ node, ...props }) => (
+                              <thead {...props} className="bg-primary text-white" />
+                            ),
+                            th: ({ node, ...props }) => (
+                              <th {...props} className="px-4 py-3 text-left rtl:text-right text-xs font-bold text-secondary uppercase tracking-wider" />
+                            ),
+                            td: ({ node, ...props }) => (
+                              <td {...props} className="px-4 py-3 text-sm text-gray-700 border-b border-gray-100" />
+                            ),
                           }}
                         >
-                          {fullPost.content?.[currentLang] || fullPost.content?.en || fullPost.content?.ar || fullPost.content?.ur || (typeof fullPost.content === 'string' ? fullPost.content : '')}
+                          {typeof fullPost.content === 'string'
+                            ? fullPost.content
+                            : fullPost.content?.[currentLang] || fullPost.content?.en || fullPost.content?.ar || fullPost.content?.ur || ''}
                         </ReactMarkdown>
                       </div>
 
@@ -761,11 +786,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                       {t('layout.breaking')}
                     </span>
                     <h3 className="text-xl md:text-2xl font-serif font-bold text-primary leading-tight mb-8">
-                      {selectedNews[currentLang]}
+                      {selectedNews[currentLang] || selectedNews.en}
                     </h3>
-                    <div className="prose prose-sm max-w-none text-gray-500 mb-10 leading-relaxed">
-                      <ReactMarkdown>
-                        {selectedNews[`summary_${currentLang}`]}
+                    <div className="prose prose-sm max-w-none text-gray-600 mb-10 leading-relaxed">
+                      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                        {selectedNews[`summary_${currentLang}` as 'summary_en' | 'summary_ar' | 'summary_ur'] || selectedNews.summary_en || ''}
                       </ReactMarkdown>
                     </div>
                     <div className="flex items-center gap-3 text-[10px] text-gray-400 font-bold uppercase tracking-[0.2em] mb-12">
@@ -773,15 +798,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                       <span className="bg-paper px-3 py-1 rounded-full">{selectedNews.source}</span>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-6">
+                    <div className="flex flex-col sm:flex-row gap-4">
                       {fullPost ? (
-                        <button 
-                          onClick={() => setShowFullAnalysis(true)}
+                        <Link
+                          to={`/blog/${fullPost.id}`}
+                          onClick={handleCloseModal}
                           className="flex-1 emerald-gradient text-white text-center py-5 rounded-2xl font-bold hover:scale-105 transition-all premium-shadow flex items-center justify-center gap-3 group uppercase tracking-widest text-[10px]"
                         >
                           {t('layout.readFullAnalysis')}
                           <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform rtl:rotate-180" />
-                        </button>
+                        </Link>
                       ) : (
                         <Link 
                           to={`/news`}

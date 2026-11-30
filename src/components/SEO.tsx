@@ -14,9 +14,9 @@ interface SEOProps {
 }
 
 const DEFAULT_KEYWORDS = {
-  ar: 'رؤية السعودية 2030, الاستثمار في السعودية, تأسيس الشركات في الرياض, ترخيص وزارة الاستثمار ميزا, النسبة الموزونة 1447, القبول الموحد للجامعات السعودية, اختبار القدرات والتحصيلي, أخبار السعودية عاجل, الإقامة المميزة في السعودية, أنظمة العمل والعمال السعودية, منصة أبشر, وزارة التعليم السعودية',
-  en: 'Saudi Vision 2030, Saudi Arabia business consultancy, MISA investment license, Mawzoonah calculator Saudi, Saudi university admissions 2026, Qudurat Tahsili KFUPM KSU, Saudi business news SPA, Saudi Premium Residency, expat guide Saudi Arabia, Ministry of Education KSA',
-  ur: 'سعودی ویژن 2030, سعودی عرب میں بزنس اور سرمایہ کاری, میزا لائسنس, سعودی یونیورسٹی داخلے اور موزونہ کیلکولیٹر, اقامہ اور وزٹ ویزا قوانین, سعودی عرب تازہ ترین خبریں'
+  ar: 'رؤية السعودية 2030, الاستثمار في السعودية, تأسيس الشركات في الرياض, ترخيص وزارة الاستثمار ميزا, النسبة الموزونة 1448, القبول الجامعي 2026, القبول الموحد للجامعات السعودية, اختبار القدرات والتحصيلي, أخبار السعودية عاجل, الإقامة المميزة في السعودية, أنظمة العمل والعمال السعودية, منصة أبشر, وزارة التعليم السعودية',
+  en: 'Saudi Vision 2030, Saudi Arabia business consultancy, MISA investment license, Mawzoonah calculator Saudi 1448H, Saudi university admissions 2026, Qudurat Tahsili KFUPM KSU, Saudi business news SPA, Saudi Premium Residency, expat guide Saudi Arabia, Ministry of Education KSA',
+  ur: 'سعودی ویژن 2030, سعودی عرب میں بزنس اور سرمایہ کاری, میزا لائسنس, سعودی یونیورسٹی داخلے اور موزونہ کیلکولیٹر 1448ھ, اقامہ اور وزٹ ویزا قوانین 2026, سعودی عرب تازہ ترین خبریں'
 };
 
 const SEO: React.FC<SEOProps> = ({
@@ -50,10 +50,10 @@ const SEO: React.FC<SEOProps> = ({
     : 'KSA Insights | Expert Saudi Business Consultancy, Education & Regulations 2026';
 
   const defaultDescription = currentLang === 'ar'
-    ? 'البوابة المعتمدة لاستشارات الأعمال في المملكة العربية السعودية، تحليلات رؤية 2030، حاسبة النسبة الموزونة للجامعات 1447هـ، وتحديثات وزارة الاستثمار والتعليم المباشرة.'
+    ? 'البوابة المعتمدة لاستشارات الأعمال في المملكة العربية السعودية، تحليلات رؤية 2030، حاسبة النسبة الموزونة للجامعات 1448هـ / 2026، وتحديثات وزارة الاستثمار والتعليم المباشرة.'
     : currentLang === 'ur'
-    ? 'سعودی عرب میں کاروبار، سرمایہ کاری، ویژن 2030، سعودی جامعات کے داخلے اور تازہ ترین سرکاری قوانین کی جامع گائیڈ۔'
-    : 'Authoritative intelligence portal for Saudi Vision 2030, MISA business setup, Saudi university admissions Mawzoonah calculator, and live regulatory news.';
+    ? 'سعودی عرب میں کاروبار، سرمایہ کاری، ویژن 2030، سعودی جامعات کے داخلے 1448ھ / 2026 اور تازہ ترین سرکاری قوانین کی جامع گائیڈ۔'
+    : 'Authoritative intelligence portal for Saudi Vision 2030, MISA business setup, 1448H / 2026 Saudi university admissions Mawzoonah calculator, and live regulatory news.';
 
   const fullTitle = title ? `${title} | ${siteName}` : defaultTitle;
   const fullDescription = description || defaultDescription;
@@ -80,10 +80,13 @@ const SEO: React.FC<SEOProps> = ({
   // Process JSON-LD to ensure it's always an array for mapping
   const jsonLdArray = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
 
-  // Update HTML lang attribute
-  React.useEffect(() => {
-    document.documentElement.lang = i18n.language;
-    document.documentElement.dir = i18n.language === 'ar' || i18n.language === 'ur' ? 'rtl' : 'ltr';
+  // Remove static SSR SEO tags on hydration and keep HTML lang/dir synced without duplicating tags
+  React.useLayoutEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.head.querySelectorAll('[data-ssr-seo="true"]').forEach((el) => el.remove());
+      document.documentElement.lang = i18n.language;
+      document.documentElement.dir = i18n.language === 'ar' || i18n.language === 'ur' ? 'rtl' : 'ltr';
+    }
   }, [i18n.language]);
 
   return (

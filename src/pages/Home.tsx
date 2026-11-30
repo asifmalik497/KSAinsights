@@ -12,6 +12,15 @@ import { db, handleFirestoreError, OperationType, isQuotaError, isQuotaExceeded,
 import { FALLBACK_ALERTS } from '../data/fallbackAlerts';
 import { BlogPost } from '../types';
 
+const resolveLocalizedText = (
+  value: string | { en?: string; ar?: string; ur?: string } | undefined | null,
+  lang: 'en' | 'ar' | 'ur'
+): string => {
+  if (!value) return '';
+  if (typeof value === 'string') return value;
+  return value[lang] || value.en || value.ar || value.ur || '';
+};
+
 const Home: React.FC = () => {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
@@ -45,7 +54,15 @@ const Home: React.FC = () => {
   }, []);
 
   const allPosts = useMemo(() => {
-    const combined = [...dynamicPosts, ...staticPosts.filter(sp => !dynamicPosts.some(dp => dp.id === sp.id))];
+    const normalizedDynamic = dynamicPosts.map((dp, idx) => ({
+      ...dp,
+      id: dp.id || `dynamic-post-${idx}`,
+      author: dp.author || 'KSA Insights Editorial Desk',
+      category: dp.category || 'Market Insights',
+      date: dp.date || '2026',
+      images: Array.isArray(dp.images) ? dp.images : [],
+    }));
+    const combined = [...normalizedDynamic, ...staticPosts.filter(sp => !normalizedDynamic.some(dp => dp.id === sp.id))];
     const seen = new Set<string>();
     return combined.filter((p, i) => {
       const id = p.id || `post-${i}`;
@@ -372,7 +389,7 @@ const Home: React.FC = () => {
                     transition={{ delay: idx * 0.1 }}
                     viewport={{ once: true }}
                     className="bg-white p-6 rounded-[2rem] border border-gray-100 premium-shadow group hover:border-secondary transition-all flex flex-col h-full cursor-pointer"
-                    onClick={() => window.location.href = '/news'}
+                    onClick={() => navigate('/news')}
                   >
                     <div className="flex items-center justify-between mb-4">
                       <span className={cn(
@@ -396,10 +413,10 @@ const Home: React.FC = () => {
                     </div>
 
                     <h3 className="text-lg font-serif font-bold text-primary mb-3 group-hover:text-secondary transition-colors line-clamp-2">
-                      {alert.title[currentLang] || alert.title.en}
+                      {resolveLocalizedText(alert.title, currentLang)}
                     </h3>
                     <p className="text-xs text-gray-500 font-light leading-relaxed line-clamp-3 mb-6 flex-grow">
-                      {alert.summary[currentLang] || alert.summary.en}
+                      {resolveLocalizedText(alert.summary, currentLang)}
                     </p>
                     <div className="pt-4 border-t border-gray-50 flex items-center justify-between">
                       <span className="text-[9px] font-bold text-primary uppercase tracking-widest group-hover:text-secondary transition-colors">
@@ -516,7 +533,7 @@ const Home: React.FC = () => {
                   <div className="relative h-72 overflow-hidden">
                     <img 
                       src={post.images?.[0] || 'https://picsum.photos/seed/ksa-blog/1200/800'} 
-                      alt={post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || ''} 
+                      alt={resolveLocalizedText(post.title as any, currentLang)} 
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                       referrerPolicy="no-referrer"
                     />
@@ -530,7 +547,7 @@ const Home: React.FC = () => {
                       {post.date}
                     </div>
                     <h3 className="text-2xl font-bold text-primary mb-6 leading-tight group-hover:text-secondary transition-colors line-clamp-2 font-serif">
-                      {post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || ''}
+                      {resolveLocalizedText(post.title as any, currentLang)}
                     </h3>
                     <div className="mt-auto pt-8 border-t border-gray-50 flex justify-between items-center">
                       <div className="text-primary font-bold text-sm flex items-center gap-2 group/link">
@@ -580,7 +597,7 @@ const Home: React.FC = () => {
                     <div className="flex-grow">
                       <div className="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] mb-2">{post.category}</div>
                       <h3 className="text-xl font-bold text-primary group-hover:text-secondary transition-colors leading-tight font-serif">
-                        {post.title?.[currentLang] || post.title?.en || post.title?.ar || post.title?.ur || ''}
+                        {resolveLocalizedText(post.title as any, currentLang)}
                       </h3>
                     </div>
                     <div className="w-12 h-12 rounded-full border border-gray-100 flex items-center justify-center text-gray-300 group-hover:border-secondary group-hover:text-secondary transition-all">

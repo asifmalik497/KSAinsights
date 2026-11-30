@@ -19,6 +19,7 @@ import {
   Search,
   Sparkles
 } from 'lucide-react';
+import QiwaTransferDiagnosticTool from './QiwaTransferDiagnosticTool';
 
 interface TrilingualKeyword {
   id: string;
@@ -236,6 +237,9 @@ export const QiwaLaborInteractiveHub: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {/* Flagship Interactive Diagnostic: Qiwa Transfer Eligibility & Statutory Notice Calculator */}
+      <QiwaTransferDiagnosticTool />
 
       {/* Interactive Tool 1: Age Slab Regulations */}
       <div className="bg-white rounded-3xl p-8 md:p-10 border border-emerald-900/10 shadow-xl space-y-8">
