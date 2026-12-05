@@ -11,6 +11,8 @@ interface SEOProps {
   ogImage?: string;
   twitterCard?: string;
   jsonLd?: object | object[];
+  robots?: string;
+  noindex?: boolean;
 }
 
 const DEFAULT_KEYWORDS = {
@@ -28,6 +30,8 @@ const SEO: React.FC<SEOProps> = ({
   ogImage = 'https://picsum.photos/seed/riyadh/1200/630',
   twitterCard = 'summary_large_image',
   jsonLd,
+  robots,
+  noindex = false,
 }) => {
   const { t, i18n } = useTranslation();
   
@@ -79,6 +83,10 @@ const SEO: React.FC<SEOProps> = ({
 
   // Process JSON-LD to ensure it's always an array for mapping
   const jsonLdArray = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+  const effectiveRobots = noindex
+    ? (robots || 'noindex, nofollow')
+    : (robots || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  const isNoindex = noindex || effectiveRobots.toLowerCase().includes('noindex');
 
   // Remove static SSR SEO tags on hydration and keep HTML lang/dir synced without duplicating tags
   React.useLayoutEffect(() => {
@@ -95,12 +103,12 @@ const SEO: React.FC<SEOProps> = ({
       <title>{fullTitle}</title>
       <meta name="description" content={fullDescription} />
       <meta name="keywords" content={activeKeywords} />
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-      <link rel="canonical" href={cleanCanonical} />
+      <meta name="robots" content={effectiveRobots} />
+      {!isNoindex && <link rel="canonical" href={cleanCanonical} />}
 
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={cleanCanonical} />
+      {!isNoindex && <meta property="og:url" content={cleanCanonical} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={fullDescription} />
       <meta property="og:image" content={resolvedOgImage} />
@@ -108,19 +116,19 @@ const SEO: React.FC<SEOProps> = ({
 
       {/* Twitter */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:url" content={cleanCanonical} />
+      {!isNoindex && <meta name="twitter:url" content={cleanCanonical} />}
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={fullDescription} />
       <meta name="twitter:image" content={resolvedOgImage} />
 
       {/* Hreflang tags for multilingual SEO (Google Webmaster Compliant) */}
-      <link rel="alternate" hrefLang="en" href={pageRoot} />
-      <link rel="alternate" hrefLang="ar" href={arUrl} />
-      <link rel="alternate" hrefLang="ur" href={urUrl} />
-      <link rel="alternate" hrefLang="x-default" href={pageRoot} />
+      {!isNoindex && <link rel="alternate" hrefLang="en" href={pageRoot} />}
+      {!isNoindex && <link rel="alternate" hrefLang="ar" href={arUrl} />}
+      {!isNoindex && <link rel="alternate" hrefLang="ur" href={urUrl} />}
+      {!isNoindex && <link rel="alternate" hrefLang="x-default" href={pageRoot} />}
 
       {/* Structured Data (JSON-LD) */}
-      {jsonLdArray.map((ld, index) => (
+      {!isNoindex && jsonLdArray.map((ld, index) => (
         <script key={`seo-jsonld-${index}`} type="application/ld+json">
           {JSON.stringify(ld)}
         </script>

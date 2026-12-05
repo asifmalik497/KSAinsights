@@ -1,5 +1,5 @@
 import express from "express";
-import { createServer as createViteServer } from "vite";
+import type { ViteDevServer } from "vite";
 import path from "path";
 import axios from "axios";
 import * as cheerio from "cheerio";
@@ -26,6 +26,7 @@ import {
 } from "firebase/firestore";
 import fs from "fs";
 import { blogPosts as staticPosts } from "./src/data/posts";
+import { ZATCA_WAIVER_FAQS } from "./src/data/zatcaPenaltyWaiverPost";
 import { FALLBACK_ALERTS } from "./src/data/fallbackAlerts";
 
 dotenv.config();
@@ -516,13 +517,13 @@ async function startServer() {
     });
   }, 3 * 60 * 60 * 1000);
 
-  // Initialization pulse on server startup
+  // Initialization pulse on server startup (deferred so port 3000 & Vite boot stay snappy)
   setTimeout(() => {
     console.log("[Engine] Initial boot pulse triggering...");
     generateStrategicAlert(true).catch(err => {
       console.warn("[Engine] Startup pulse encountered error:", err?.message || err);
     });
-  }, 3000);
+  }, 15000);
 
   // Public endpoint for latest strategic alerts
   app.get("/api/news/latest", async (req, res) => {
@@ -1520,7 +1521,7 @@ Sitemap: ${domain}/sitemap.xml`;
     return plain.length > maxLen ? `${plain.slice(0, maxLen).trim()}...` : plain;
   }
 
-  function injectMetadata(html: string, reqOriginalUrl: string, domain: string): string {
+  function injectMetadata(html: string, reqOriginalUrl: string, domain: string): { html: string; status: number } {
     let parsedUrl: URL;
     try {
       parsedUrl = new URL(reqOriginalUrl || "/", domain);
@@ -1548,6 +1549,7 @@ Sitemap: ${domain}/sitemap.xml`;
       : "Saudi Vision 2030, MISA investment license, Mawzoonah calculator 1448H, Saudi university admissions 2026, Qiwa labor law";
     let image = `${domain}/images/saudi_airshow_formation_1789755150950.jpg`;
     let isBlogArticle = false;
+    let isUnknownBlogSlug = false;
     let matchedPost: (typeof staticPosts)[number] | undefined;
 
     if (cleanPath.startsWith('/blog/')) {
@@ -1575,6 +1577,18 @@ Sitemap: ${domain}/sitemap.xml`;
             keywords = Array.from(new Set([...(kw[lang] || []), ...(kw.en || []), ...(kw.ar || [])])).join(', ');
           }
         }
+      } else {
+        isUnknownBlogSlug = true;
+        title = lang === 'ar'
+          ? 'المقال غير موجود | رؤى السعودية'
+          : lang === 'ur'
+          ? 'مضمون دستیاب نہیں ہے | KSA Insights'
+          : 'Article Not Found | KSA Insights';
+        description = lang === 'ar'
+          ? 'تعذر العثور على المقال المطلوب في أرشيف رؤى السعودية.'
+          : lang === 'ur'
+          ? 'مطلوبہ مضمون کے ایس اے انسائٹس کے آرکائیو میں دستیاب نہیں ہے۔'
+          : 'The requested article could not be found in the KSA Insights archive.';
       }
     } else if (PAGE_METADATA[cleanPath]) {
       const meta = PAGE_METADATA[cleanPath];
@@ -1611,6 +1625,14 @@ Sitemap: ${domain}/sitemap.xml`;
           ${relatedLinks}
           </ul>
         </section>
+      </main>`;
+    } else if (isUnknownBlogSlug) {
+      const backLabel = lang === 'ar' ? 'العودة إلى المدونة' : lang === 'ur' ? 'تمام مضامین دیکھیں' : 'Back to All Insights';
+      noscriptSectionHtml = `
+      <main lang="${lang}" dir="${dir}">
+        <h1>${escapeHtml(title)}</h1>
+        <p>${escapeHtml(description)}</p>
+        <p><a href="/blog">${escapeHtml(backLabel)}</a></p>
       </main>`;
     } else if (cleanPath === '/blog') {
       const articleList = staticPosts
@@ -1699,7 +1721,18 @@ Sitemap: ${domain}/sitemap.xml`;
                 { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${domain}/blog` },
                 { "@type": "ListItem", "position": 3, "name": title, "item": canonicalUrl }
               ]
-            }
+            },
+            ...(matchedPost.id === 'zatca-penalty-waiver-december-31-2026-guide' ? [{
+              "@type": "FAQPage",
+              "mainEntity": (ZATCA_WAIVER_FAQS[lang] || ZATCA_WAIVER_FAQS.en).map(faq => ({
+                "@type": "Question",
+                "name": faq.q,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.a
+                }
+              }))
+            }] : [])
           ]
         }
       : {
@@ -1753,7 +1786,12 @@ Sitemap: ${domain}/sitemap.xml`;
       .replace(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>\s*/gi, '')
       .replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '');
 
-    const seoHeadTags = `
+    const seoHeadTags = isUnknownBlogSlug
+      ? `
+    <title data-ssr-seo="true">${escapeHtml(title)}</title>
+    <meta data-ssr-seo="true" name="description" content="${escapeHtml(description)}" />
+    <meta data-ssr-seo="true" name="robots" content="noindex, nofollow" />`
+      : `
     <title data-ssr-seo="true">${escapeHtml(title)}</title>
     <meta data-ssr-seo="true" name="description" content="${escapeHtml(description)}" />
     <meta data-ssr-seo="true" name="keywords" content="${escapeHtml(keywords)}" />
@@ -1784,20 +1822,46 @@ Sitemap: ${domain}/sitemap.xml`;
     if (cleaned.includes('<div id="root"></div>')) {
       cleaned = cleaned.replace('<div id="root"></div>', `<div id="root"></div>\n    ${noscriptHtml}`);
     }
-    return cleaned;
+    return {
+      html: cleaned,
+      status: isUnknownBlogSlug ? 404 : 200,
+    };
   }
 
   // --- Vite Middleware ---
 
   if (process.env.NODE_ENV !== "production") {
-    const vite = await createViteServer({
-      server: {
-        middlewareMode: true,
-        hmr: false,
-      },
-      appType: "spa",
+    let viteInstance: ViteDevServer | null = null;
+    let viteError: any = null;
+    const viteReady = import("vite")
+      .then(({ createServer }) =>
+        createServer({
+          server: {
+            middlewareMode: true,
+            hmr: false,
+            ws: false,
+          },
+          appType: "spa",
+        })
+      )
+      .then((v) => {
+        viteInstance = v;
+        return v;
+      })
+      .catch((err) => {
+        viteError = err;
+        console.error("[Vite] Failed to initialize dev middleware:", err);
+        throw err;
+      });
+
+    app.use(async (req, res, next) => {
+      try {
+        const v = viteInstance || (await viteReady);
+        return v.middlewares(req, res, next);
+      } catch (err) {
+        return next(viteError || err);
+      }
     });
-    app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), 'dist');
     const indexHtmlPath = path.join(distPath, 'index.html');
@@ -1811,9 +1875,8 @@ Sitemap: ${domain}/sitemap.xml`;
         }
         if (cachedIndexHtml) {
           const domain = getRequestDomain(req);
-          const enhancedHtml = injectMetadata(cachedIndexHtml, req.originalUrl, domain);
-          res.type("text/html");
-          return res.send(enhancedHtml);
+          const { html: enhancedHtml, status } = injectMetadata(cachedIndexHtml, req.originalUrl, domain);
+          return res.status(status).type("text/html").send(enhancedHtml);
         }
       } catch (err) {
         console.error("[SSR Meta] Failed to inject dynamic metadata:", err);

@@ -1,9 +1,11 @@
 import { BlogPost } from '../types';
+import { zatcaPenaltyWaiverPost } from './zatcaPenaltyWaiverPost';
 import { nationalDayEventGuidePost } from './nationalDayEventGuidePost';
 import { qiwaLaborLawIqamaGuidePost } from './qiwaLaborLawIqamaGuidePost';
 import { kingAbdulazizModernSaudiPost } from './kingAbdulazizModernSaudiPost';
 
 export const blogPosts: BlogPost[] = [
+  zatcaPenaltyWaiverPost,
   kingAbdulazizModernSaudiPost,
   qiwaLaborLawIqamaGuidePost,
   nationalDayEventGuidePost,
@@ -322,9 +324,9 @@ In accordance with **Article 127 of the Saudi Labor Law** and directives issued 
     author: 'Sports Intelligence & Tactical Desk',
     date: 'September 16, 2026',
     images: [
-      '/src/assets/images/saudi_squad_stadium_1789579644100.jpg',
-      '/src/assets/images/saudi_falcons_pitch_1789579665804.jpg',
-      '/src/assets/images/saudi_tactical_board_1789579706742.jpg'
+      '/images/saudi_squad_stadium_1789579644100.jpg',
+      '/images/saudi_falcons_pitch_1789579665804.jpg',
+      '/images/saudi_tactical_board_1789579706742.jpg'
     ],
     title: {
       en: 'Saudi Arabia’s 26-Man Squad for Arabian Gulf Cup 27 (Jeddah): Tactical Blueprint, Club Breakdown, and Shock Exclusions Analyzed',

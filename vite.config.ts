@@ -43,6 +43,7 @@ export default defineConfig(({mode}) => {
     server: {
       allowedHosts: true,
       hmr: false,
+      ws: false,
     },
   };
 });

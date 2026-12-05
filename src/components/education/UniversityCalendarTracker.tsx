@@ -896,7 +896,7 @@ export const UniversityCalendarTracker: React.FC<UniversityCalendarTrackerProps>
           <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-lg flex flex-col group hover:shadow-xl transition-all">
             <div className="relative aspect-video overflow-hidden bg-gray-100">
               <img
-                src="/src/assets/images/saudi_university_campus_1790710468947.jpg"
+                src="/images/saudi_university_campus_1790710468947.jpg"
                 alt="Modern Saudi university campus architecture with palm courtyards and limestone archways"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
@@ -927,7 +927,7 @@ export const UniversityCalendarTracker: React.FC<UniversityCalendarTrackerProps>
           <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-lg flex flex-col group hover:shadow-xl transition-all">
             <div className="relative aspect-video overflow-hidden bg-gray-100">
               <img
-                src="/src/assets/images/saudi_student_studying_1790710483668.jpg"
+                src="/images/saudi_student_studying_1790710483668.jpg"
                 alt="Saudi university student in traditional dress reviewing academic calendar on a digital tablet in a modern library"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"
@@ -958,7 +958,7 @@ export const UniversityCalendarTracker: React.FC<UniversityCalendarTrackerProps>
           <div className="bg-white rounded-3xl overflow-hidden border border-gray-100 shadow-lg flex flex-col group hover:shadow-xl transition-all">
             <div className="relative aspect-video overflow-hidden bg-gray-100">
               <img
-                src="/src/assets/images/lecture_hall_meeting_1790710495135.jpg"
+                src="/images/lecture_hall_meeting_1790710495135.jpg"
                 alt="State of the art amphitheater lecture hall in a Saudi university with tiered seating and digital presentation screens"
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 referrerPolicy="no-referrer"

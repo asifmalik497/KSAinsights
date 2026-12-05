@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm';
 import { collection, query, onSnapshot } from 'firebase/firestore';
 import { db, isQuotaError, setQuotaExceeded, isQuotaExceeded } from '../firebase';
 import { blogPosts as staticPosts } from '../data/posts';
+import { ZATCA_WAIVER_FAQS } from '../data/zatcaPenaltyWaiverPost';
 import { useDevice } from '../contexts/DeviceContext';
 import { BlogPost } from '../types';
 import { useSearchParams, useParams, useNavigate, Link } from 'react-router-dom';
@@ -21,6 +22,9 @@ const AirShowLiveTelecastHub = lazy(() =>
 );
 const QiwaLaborInteractiveHub = lazy(() =>
   import('../components/QiwaLaborInteractiveHub').then(m => ({ default: m.QiwaLaborInteractiveHub }))
+);
+const ZatcaWaiverInteractiveHub = lazy(() =>
+  import('../components/ZatcaWaiverInteractiveHub').then(m => ({ default: m.ZatcaWaiverInteractiveHub }))
 );
 
 type LocalizedValue = string | { en?: string; ar?: string; ur?: string } | undefined | null;
@@ -305,6 +309,18 @@ const Blog: React.FC = () => {
         "duration": "PT36S",
         "contentUrl": `${origin}/blog/${post.id}`,
         "embedUrl": `${origin}/blog/${post.id}`
+      }] : []),
+      ...(post.id === 'zatca-penalty-waiver-december-31-2026-guide' ? [{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": (ZATCA_WAIVER_FAQS[currentLang] || ZATCA_WAIVER_FAQS.en).map(faq => ({
+          "@type": "Question",
+          "name": faq.q,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.a
+          }
+        }))
       }] : [])
     ];
   };
@@ -375,9 +391,27 @@ const Blog: React.FC = () => {
   // Dedicated Full-Page Article View when /blog/:id is active
   if (id) {
     if (!selectedPost) {
+      const notFoundTitle =
+        currentLang === 'ar'
+          ? 'المقال غير موجود'
+          : currentLang === 'ur'
+          ? 'مضمون دستیاب نہیں ہے'
+          : 'Article Not Found';
+      const notFoundDescription =
+        currentLang === 'ar'
+          ? 'تعذر العثور على المقال المطلوب. يمكنك استكشاف جميع المقالات والتقارير الاستراتيجية في المدونة.'
+          : currentLang === 'ur'
+          ? 'مطلوبہ مضمون نہیں ملا۔ آپ بلاگ کے مرکزی صفحے پر تمام تحقیقی رپورٹس دیکھ سکتے ہیں۔'
+          : 'The requested insight could not be located. Explore all published reports in the KSA Insights archive.';
+
       return (
         <div className="bg-paper min-h-screen py-24 px-4">
-          <SEO title={t('blog.title')} description={t('blog.subtitle')} jsonLd={blogListingJsonLd} />
+          <SEO
+            title={notFoundTitle}
+            description={notFoundDescription}
+            noindex
+            robots="noindex, nofollow"
+          />
           <div className="max-w-3xl mx-auto bg-white rounded-[2.5rem] p-10 md:p-16 text-center premium-shadow border border-gray-100">
             <AlertCircle className="w-12 h-12 text-secondary mx-auto mb-6" />
             <h1 className="text-3xl md:text-4xl font-serif font-bold text-primary mb-4">
@@ -503,6 +537,12 @@ const Blog: React.FC = () => {
                   {selectedPost.id === 'complete-qiwa-labor-law-iqama-guide-2026' && (
                     <div className="mb-12">
                       <QiwaLaborInteractiveHub />
+                    </div>
+                  )}
+
+                  {selectedPost.id === 'zatca-penalty-waiver-december-31-2026-guide' && (
+                    <div className="mb-12">
+                      <ZatcaWaiverInteractiveHub />
                     </div>
                   )}
                 </Suspense>
